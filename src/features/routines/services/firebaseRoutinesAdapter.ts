@@ -84,7 +84,7 @@ export class FirebaseRoutinesAdapter implements IRoutinesPort {
 
   // --- Routines CRUD ---
 
-  async getRoutines(_teamId: string = 'urs-gamara'): Promise<Routine[]> {
+  async getRoutines(_teamId: string = 'completos-gaming'): Promise<Routine[]> {
     if (db) {
       try {
         const q = collection(db, 'routines');
@@ -107,7 +107,7 @@ export class FirebaseRoutinesAdapter implements IRoutinesPort {
 
     const routine: Routine = {
       id: routineId,
-      teamId: routineData.teamId || teamId || 'urs-gamara',
+      teamId: routineData.teamId || teamId || 'completos-gaming',
       title: routineData.title || 'Nueva Rutina',
       description: routineData.description || '',
       videoUrl: routineData.videoUrl || '',
@@ -142,11 +142,11 @@ export class FirebaseRoutinesAdapter implements IRoutinesPort {
     return routine;
   }
 
-  async createRoutine(routineData: Partial<Routine>, teamId: string = 'urs-gamara'): Promise<Routine> {
+  async createRoutine(routineData: Partial<Routine>, teamId: string = 'completos-gaming'): Promise<Routine> {
     return this.saveRoutine(teamId, routineData);
   }
 
-  async updateRoutine(routineId: string, routineData: Partial<Routine>, teamId: string = 'urs-gamara'): Promise<Routine> {
+  async updateRoutine(routineId: string, routineData: Partial<Routine>, teamId: string = 'completos-gaming'): Promise<Routine> {
     return this.saveRoutine(teamId, { ...routineData, id: routineId });
   }
 

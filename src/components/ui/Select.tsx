@@ -28,12 +28,12 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           <select
             id={selectId}
             ref={ref}
-            className={`w-full bg-[#180d29] border rounded-xl py-2.5 sm:py-3 text-sm sm:text-base text-gray-100 focus:outline-none transition-all duration-200 cursor-pointer ${
+            className={`w-full bg-[#18121B] border rounded-xl py-2.5 sm:py-3 text-sm sm:text-base text-gray-100 focus:outline-none transition-all duration-200 cursor-pointer ${
               leftIcon ? 'pl-10 sm:pl-11' : 'pl-3.5 sm:pl-4'
             } pr-10 ${
               error
                 ? 'border-red-500/80 focus:border-red-500 focus:ring-1 focus:ring-red-500'
-                : 'border-[#522B80]/60 focus:border-[#8B44F7] focus:ring-1 focus:ring-[#8B44F7] hover:border-[#8B44F7]/60 hover:bg-[#180d29]'
+                : 'border-[#8C124A]/55 focus:border-[#E6196A] focus:ring-1 focus:ring-[#E6196A] hover:border-[#E6196A]/60 hover:bg-[#18121B]'
             } ${className}`}
             {...props}
           >

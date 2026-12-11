@@ -108,7 +108,7 @@ const getTeamColor = (team: TacticalTeam): string => {
     case 'defense':
       return '#06B6D4'; // Cyan Defensa
     default:
-      return '#E2B86E'; // Oro Neutral / Spike
+      return '#FF5C9E'; // Oro Neutral / Spike
   }
 };
 
@@ -236,7 +236,7 @@ const TacticalTokenNode: React.FC<{
               y={-baseRadius}
               width={baseRadius * 2}
               height={baseRadius * 2}
-              fill="#140b21"
+              fill="#120E14"
             />
             {tokenImage ? (
               <KonvaImage
@@ -515,7 +515,7 @@ const TacticalTextNode: React.FC<{
         y={0}
         width={boxWidth}
         height={boxHeight}
-        fill="rgba(12, 8, 20, 0.92)"
+        fill="rgba(10, 9, 12, 0.92)"
         stroke={isHovered ? '#FFFFFF' : teamColor}
         strokeWidth={isHovered ? 2 : 1.4}
         cornerRadius={6}
@@ -870,7 +870,7 @@ export const TacticalBoardCanvas: React.FC<TacticalBoardCanvasProps> = ({
   return (
     <div ref={wrapperRef} className="w-full flex items-center justify-center">
       <div
-        className={`relative rounded-2xl overflow-hidden border border-[#26143E] bg-[#07040D] shadow-2xl flex items-center justify-center ${cursorClass}`}
+        className={`relative rounded-2xl overflow-hidden border border-[#24111D] bg-[#060508] shadow-2xl flex items-center justify-center ${cursorClass}`}
         style={{ width: `${dimensions.width}px`, height: `${dimensions.height}px` }}
         onDragOver={(e) => {
           e.preventDefault();
@@ -916,7 +916,7 @@ export const TacticalBoardCanvas: React.FC<TacticalBoardCanvasProps> = ({
               y={0}
               width={dimensions.width}
               height={dimensions.height}
-              fill="#090513"
+              fill="#08070A"
             />
 
             {mapImage && (
@@ -1079,7 +1079,7 @@ export const TacticalBoardCanvas: React.FC<TacticalBoardCanvasProps> = ({
 
         return (
           <div
-            className="absolute z-40 bg-[#120B21]/95 border border-[#8B44F7] rounded-xl p-3 shadow-2xl backdrop-blur-md w-72 max-w-[90%]"
+            className="absolute z-40 bg-[#110D14]/95 border border-[#E6196A] rounded-xl p-3 shadow-2xl backdrop-blur-md w-72 max-w-[90%]"
             style={{
               left: `${Math.min(72, Math.max(28, editingToken.x))}%`,
               top: `${Math.min(72, Math.max(24, editingToken.y))}%`,
@@ -1089,9 +1089,9 @@ export const TacticalBoardCanvas: React.FC<TacticalBoardCanvasProps> = ({
             onMouseDown={(e) => e.stopPropagation()}
           >
             {/* Barra superior: Tamaños H1/H2/H3, Formato B/I/U y Bando */}
-            <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#26143E]">
+            <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#24111D]">
               {/* Selector de Tamaño: H1, H2, H3 */}
-              <div className="flex items-center bg-[#0C0614] rounded-lg p-0.5 border border-[#26143E]">
+              <div className="flex items-center bg-[#0A080C] rounded-lg p-0.5 border border-[#24111D]">
                 {(['H1', 'H2', 'H3'] as const).map((lvl) => (
                   <button
                     key={lvl}
@@ -1099,7 +1099,7 @@ export const TacticalBoardCanvas: React.FC<TacticalBoardCanvasProps> = ({
                     onClick={() => onUpdateToken?.(editingToken.id, { textLevel: lvl })}
                     className={`px-2 py-0.5 rounded text-[11px] font-bold transition-all cursor-pointer ${
                       (editingToken.textLevel || 'H2') === lvl
-                        ? 'bg-[#8B44F7] text-white shadow-sm'
+                        ? 'bg-[#E6196A] text-white shadow-sm'
                         : 'text-gray-400 hover:text-white'
                     }`}
                   >
@@ -1116,8 +1116,8 @@ export const TacticalBoardCanvas: React.FC<TacticalBoardCanvasProps> = ({
                   title="Negrita"
                   className={`w-6 h-6 rounded flex items-center justify-center font-black text-xs transition-all cursor-pointer ${
                     editingToken.isBold
-                      ? 'bg-[#E2B86E] text-black shadow-sm'
-                      : 'bg-[#0C0614] border border-[#26143E] text-gray-300 hover:text-white'
+                      ? 'bg-[#FF5C9E] text-black shadow-sm'
+                      : 'bg-[#0A080C] border border-[#24111D] text-gray-300 hover:text-white'
                   }`}
                 >
                   B
@@ -1129,8 +1129,8 @@ export const TacticalBoardCanvas: React.FC<TacticalBoardCanvasProps> = ({
                   title="Cursiva"
                   className={`w-6 h-6 rounded flex items-center justify-center italic font-serif text-xs transition-all cursor-pointer ${
                     editingToken.isItalic
-                      ? 'bg-[#E2B86E] text-black shadow-sm'
-                      : 'bg-[#0C0614] border border-[#26143E] text-gray-300 hover:text-white'
+                      ? 'bg-[#FF5C9E] text-black shadow-sm'
+                      : 'bg-[#0A080C] border border-[#24111D] text-gray-300 hover:text-white'
                   }`}
                 >
                   I
@@ -1142,8 +1142,8 @@ export const TacticalBoardCanvas: React.FC<TacticalBoardCanvasProps> = ({
                   title="Subrayado"
                   className={`w-6 h-6 rounded flex items-center justify-center underline text-xs font-semibold transition-all cursor-pointer ${
                     editingToken.isUnderline
-                      ? 'bg-[#E2B86E] text-black shadow-sm'
-                      : 'bg-[#0C0614] border border-[#26143E] text-gray-300 hover:text-white'
+                      ? 'bg-[#FF5C9E] text-black shadow-sm'
+                      : 'bg-[#0A080C] border border-[#24111D] text-gray-300 hover:text-white'
                   }`}
                 >
                   U
@@ -1176,7 +1176,7 @@ export const TacticalBoardCanvas: React.FC<TacticalBoardCanvasProps> = ({
                   type="button"
                   onClick={() => onUpdateToken?.(editingToken.id, { team: 'neutral' })}
                   title="Oro Neutral"
-                  className={`w-3.5 h-3.5 rounded-full bg-[#E2B86E] border transition-transform cursor-pointer ${
+                  className={`w-3.5 h-3.5 rounded-full bg-[#FF5C9E] border transition-transform cursor-pointer ${
                     editingToken.team === 'neutral'
                       ? 'scale-125 border-white ring-1 ring-amber-300'
                       : 'border-transparent opacity-60 hover:opacity-100'
@@ -1199,7 +1199,7 @@ export const TacticalBoardCanvas: React.FC<TacticalBoardCanvasProps> = ({
               }}
               placeholder="Escribe tu nota táctica..."
               rows={3}
-              className={`w-full bg-[#0C0614] border border-[#26143E] focus:border-[#8B44F7] rounded-lg p-2 text-white placeholder-gray-500 outline-none resize-none transition-all ${
+              className={`w-full bg-[#0A080C] border border-[#24111D] focus:border-[#E6196A] rounded-lg p-2 text-white placeholder-gray-500 outline-none resize-none transition-all ${
                 editingToken.textLevel === 'H1'
                   ? 'text-base font-bold'
                   : editingToken.textLevel === 'H3'
@@ -1227,7 +1227,7 @@ export const TacticalBoardCanvas: React.FC<TacticalBoardCanvasProps> = ({
                 <button
                   type="button"
                   onClick={() => setEditingTextId(null)}
-                  className="px-3 py-1 rounded bg-gradient-to-r from-[#8B44F7] to-[#602ca6] text-[11px] font-bold text-white shadow-md hover:from-[#9c58ff] hover:to-[#6d32be] transition-all cursor-pointer"
+                  className="px-3 py-1 rounded bg-gradient-to-r from-[#E6196A] to-[#9B114D] text-[11px] font-bold text-white shadow-md hover:from-[#FF3B8D] hover:to-[#A81252] transition-all cursor-pointer"
                 >
                   Listo ✓
                 </button>
@@ -1238,15 +1238,15 @@ export const TacticalBoardCanvas: React.FC<TacticalBoardCanvasProps> = ({
       })()}
 
       {/* Indicador de mapa cargado en la esquina superior izquierda */}
-      <div className="absolute top-2.5 left-3 pointer-events-none select-none flex items-center space-x-2 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-lg border border-[#26143E]">
-        <div className="w-2 h-2 rounded-full bg-[#E2B86E] animate-pulse" />
+      <div className="absolute top-2.5 left-3 pointer-events-none select-none flex items-center space-x-2 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-lg border border-[#24111D]">
+        <div className="w-2 h-2 rounded-full bg-[#FF5C9E] animate-pulse" />
         <span className="text-[11px] font-bold tracking-wider text-gray-200 uppercase">
           {mapName || 'Mapa'}
         </span>
       </div>
 
       {/* Controles de Escala / Zoom del mapa en la esquina superior derecha */}
-      <div className="absolute top-2.5 right-3 select-none flex items-center space-x-1.5 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-lg border border-[#26143E] z-20">
+      <div className="absolute top-2.5 right-3 select-none flex items-center space-x-1.5 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-lg border border-[#24111D] z-20">
         <span className="text-[10px] text-gray-400 font-bold uppercase hidden sm:inline">Escala:</span>
         <button
           type="button"
@@ -1255,11 +1255,11 @@ export const TacticalBoardCanvas: React.FC<TacticalBoardCanvasProps> = ({
             setMapZoom((prev) => Math.max(0.75, Math.round((prev - 0.05) * 100) / 100));
           }}
           title="Reducir escala del mapa"
-          className="w-5 h-5 flex items-center justify-center rounded bg-[#180E2B] hover:bg-[#2A1545] border border-white/10 text-gray-300 hover:text-white transition-all cursor-pointer font-bold text-xs"
+          className="w-5 h-5 flex items-center justify-center rounded bg-[#18121B] hover:bg-[#291321] border border-white/10 text-gray-300 hover:text-white transition-all cursor-pointer font-bold text-xs"
         >
           -
         </button>
-        <span className="text-[10px] font-mono font-extrabold text-[#E2B86E] px-1 min-w-[36px] text-center">
+        <span className="text-[10px] font-mono font-extrabold text-[#FF5C9E] px-1 min-w-[36px] text-center">
           {Math.round(mapZoom * 100)}%
         </span>
         <button
@@ -1269,7 +1269,7 @@ export const TacticalBoardCanvas: React.FC<TacticalBoardCanvasProps> = ({
             setMapZoom((prev) => Math.min(1.35, Math.round((prev + 0.05) * 100) / 100));
           }}
           title="Aumentar escala del mapa"
-          className="w-5 h-5 flex items-center justify-center rounded bg-[#180E2B] hover:bg-[#2A1545] border border-white/10 text-gray-300 hover:text-white transition-all cursor-pointer font-bold text-xs"
+          className="w-5 h-5 flex items-center justify-center rounded bg-[#18121B] hover:bg-[#291321] border border-white/10 text-gray-300 hover:text-white transition-all cursor-pointer font-bold text-xs"
         >
           +
         </button>

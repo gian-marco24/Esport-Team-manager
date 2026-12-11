@@ -15,16 +15,16 @@ const SPECIAL_ICONS = {
         <stop offset="100%" stop-color="#B45309"/>
       </radialGradient>
       <linearGradient id="spikeMetal" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#2D1F3D"/>
-        <stop offset="100%" stop-color="#140B1E"/>
+        <stop offset="0%" stop-color="#2B1522"/>
+        <stop offset="100%" stop-color="#120E14"/>
       </linearGradient>
     </defs>
     <!-- Base circular oscura con anillo de oro brillante -->
-    <circle cx="50" cy="50" r="46" fill="#120A1D" stroke="#F59E0B" stroke-width="3.5"/>
+    <circle cx="50" cy="50" r="46" fill="#110D13" stroke="#F59E0B" stroke-width="3.5"/>
     <!-- Diamante / Rombo oficial de la Spike de Valorant -->
     <polygon points="50,14 84,50 50,86 16,50" fill="url(#spikeMetal)" stroke="#FFE066" stroke-width="2.5" stroke-linejoin="round"/>
     <!-- Bisel interior tecnológico -->
-    <polygon points="50,22 76,50 50,78 24,50" fill="#0C0614" stroke="#D97706" stroke-width="1.5"/>
+    <polygon points="50,22 76,50 50,78 24,50" fill="#0A080C" stroke="#D97706" stroke-width="1.5"/>
     <!-- Núcleo radiante de Radianita -->
     <polygon points="50,30 68,50 50,70 32,50" fill="url(#spikeGlow)" stroke="#FFF" stroke-width="1.5"/>
     <!-- Centro energético y detalles tecnológicos -->
@@ -42,9 +42,9 @@ const SPECIAL_ICONS = {
     <circle cx="50" cy="66" r="4.5" fill="#EF4444"/>
   </svg>`),
   vision: createSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-    <circle cx="50" cy="50" r="46" fill="#1B0E2E" stroke="#A855F7" stroke-width="4"/>
-    <path d="M18,50 C30,30 70,30 82,50 C70,70 30,70 18,50 Z" fill="none" stroke="#C084FC" stroke-width="6" stroke-linejoin="round"/>
-    <circle cx="50" cy="50" r="14" fill="#A855F7"/>
+    <circle cx="50" cy="50" r="46" fill="#1C111E" stroke="#F43F85" stroke-width="4"/>
+    <path d="M18,50 C30,30 70,30 82,50 C70,70 30,70 18,50 Z" fill="none" stroke="#FF85B8" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="50" cy="50" r="14" fill="#F43F85"/>
     <circle cx="50" cy="50" r="7" fill="#FFFFFF"/>
   </svg>`),
 };
@@ -217,17 +217,17 @@ export const AgentPalette: React.FC<AgentPaletteProps> = ({
   return (
     <div
       ref={paletteRef}
-      className="relative bg-[#0D0914] border border-[#26143E] rounded-xl p-3.5 space-y-3 shadow-xl flex flex-col h-full"
+      className="relative bg-[#0A090C] border border-[#24111D] rounded-xl p-3.5 space-y-3 shadow-xl flex flex-col h-full"
     >
       {/* Selector de Bando: Ataque vs Defensa */}
-      <div className="grid grid-cols-2 gap-2 border-b border-[#26143E] pb-3 shrink-0">
+      <div className="grid grid-cols-2 gap-2 border-b border-[#24111D] pb-3 shrink-0">
         <button
           type="button"
           onClick={() => setSelectedTeam('attack')}
           className={`py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-1.5 whitespace-nowrap overflow-hidden cursor-pointer ${
             selectedTeam === 'attack'
               ? 'bg-red-950/80 border border-red-500/80 text-red-200 shadow-md shadow-red-950/50 ring-1 ring-red-500/40'
-              : 'bg-[#140b21] border border-[#26143E] text-gray-400 hover:text-white'
+              : 'bg-[#120E14] border border-[#24111D] text-gray-400 hover:text-white'
           }`}
         >
           <Swords className="w-3.5 h-3.5 text-red-400 shrink-0" />
@@ -240,7 +240,7 @@ export const AgentPalette: React.FC<AgentPaletteProps> = ({
           className={`py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-1.5 whitespace-nowrap overflow-hidden cursor-pointer ${
             selectedTeam === 'defense'
               ? 'bg-cyan-950/80 border border-cyan-500/80 text-cyan-200 shadow-md shadow-cyan-950/50 ring-1 ring-cyan-500/40'
-              : 'bg-[#140b21] border border-[#26143E] text-gray-400 hover:text-white'
+              : 'bg-[#120E14] border border-[#24111D] text-gray-400 hover:text-white'
           }`}
         >
           <Shield className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
@@ -266,9 +266,9 @@ export const AgentPalette: React.FC<AgentPaletteProps> = ({
           }}
           onClick={() => handleSpawnSpecialItem('Spike', 'spike', SPECIAL_ICONS.spike)}
           title="Arrastra o haz click para colocar la Spike"
-          className="flex items-center justify-center space-x-1 px-1.5 py-1.5 rounded-lg bg-amber-950/60 border border-amber-500/50 text-[11px] font-bold text-[#E2B86E] hover:bg-amber-900/60 transition-all cursor-grab active:cursor-grabbing whitespace-nowrap overflow-hidden select-none"
+          className="flex items-center justify-center space-x-1 px-1.5 py-1.5 rounded-lg bg-amber-950/60 border border-amber-500/50 text-[11px] font-bold text-[#FF5C9E] hover:bg-amber-900/60 transition-all cursor-grab active:cursor-grabbing whitespace-nowrap overflow-hidden select-none"
         >
-          <Sparkles className="w-3 h-3 text-[#E2B86E] shrink-0" />
+          <Sparkles className="w-3 h-3 text-[#FF5C9E] shrink-0" />
           <span className="truncate">+ Spike</span>
         </button>
 
@@ -310,9 +310,9 @@ export const AgentPalette: React.FC<AgentPaletteProps> = ({
           }}
           onClick={() => handleSpawnSpecialItem('Visión', 'ping', SPECIAL_ICONS.vision)}
           title="Arrastra o haz click para colocar Visión"
-          className="flex items-center justify-center space-x-1 px-1.5 py-1.5 rounded-lg bg-purple-950/60 border border-purple-500/50 text-[11px] font-bold text-purple-300 hover:bg-purple-900/60 transition-all cursor-grab active:cursor-grabbing whitespace-nowrap overflow-hidden select-none"
+          className="flex items-center justify-center space-x-1 px-1.5 py-1.5 rounded-lg bg-[#24111D]/60 border border-[#E6196A]/50 text-[11px] font-bold text-pink-300 hover:bg-[#8C124A]/60 transition-all cursor-grab active:cursor-grabbing whitespace-nowrap overflow-hidden select-none"
         >
-          <Eye className="w-3 h-3 text-purple-400 shrink-0" />
+          <Eye className="w-3 h-3 text-pink-400 shrink-0" />
           <span className="truncate">+ Visión</span>
         </button>
 
@@ -336,9 +336,9 @@ export const AgentPalette: React.FC<AgentPaletteProps> = ({
           }}
           onClick={handleSpawnTextItem}
           title="Arrastra o haz click para colocar Cuadro de Texto"
-          className="flex items-center justify-center space-x-1 px-1.5 py-1.5 rounded-lg bg-[#26143E] border border-[#8B44F7]/60 text-[11px] font-bold text-[#E2B86E] hover:bg-[#341b54] transition-all cursor-grab active:cursor-grabbing shadow-sm whitespace-nowrap overflow-hidden select-none"
+          className="flex items-center justify-center space-x-1 px-1.5 py-1.5 rounded-lg bg-[#24111D] border border-[#E6196A]/60 text-[11px] font-bold text-[#FF5C9E] hover:bg-[#521030] transition-all cursor-grab active:cursor-grabbing shadow-sm whitespace-nowrap overflow-hidden select-none"
         >
-          <Type className="w-3 h-3 text-[#E2B86E] shrink-0" />
+          <Type className="w-3 h-3 text-[#FF5C9E] shrink-0" />
           <span className="truncate">+ Texto</span>
         </button>
       </div>
@@ -352,14 +352,14 @@ export const AgentPalette: React.FC<AgentPaletteProps> = ({
             placeholder="Buscar agente..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-[#140b21] border border-[#26143E] rounded-lg pl-8 pr-2 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#8B44F7]"
+            className="w-full bg-[#120E14] border border-[#24111D] rounded-lg pl-8 pr-2 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#E6196A]"
           />
         </div>
 
         <select
           value={selectedRole}
           onChange={(e) => setSelectedRole(e.target.value)}
-          className="bg-[#140b21] border border-[#26143E] rounded-lg px-2 py-1.5 text-xs text-gray-300 focus:outline-none focus:border-[#8B44F7] cursor-pointer shrink-0"
+          className="bg-[#120E14] border border-[#24111D] rounded-lg px-2 py-1.5 text-xs text-gray-300 focus:outline-none focus:border-[#E6196A] cursor-pointer shrink-0"
         >
           <option value="all">Todos los roles</option>
           <option value="duelist">Duelistas</option>
@@ -370,7 +370,7 @@ export const AgentPalette: React.FC<AgentPaletteProps> = ({
       </div>
 
       {/* Filtro Todos vs En el mapa [R] */}
-      <div className="flex items-center space-x-1.5 bg-[#140b21] p-1 rounded-lg border border-[#26143E] shrink-0">
+      <div className="flex items-center space-x-1.5 bg-[#120E14] p-1 rounded-lg border border-[#24111D] shrink-0">
         <button
           type="button"
           onClick={() => {
@@ -378,7 +378,7 @@ export const AgentPalette: React.FC<AgentPaletteProps> = ({
           }}
           className={`flex-1 py-1 px-2 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
             !onlyInMap
-              ? 'bg-[#26143E] text-white shadow-sm'
+              ? 'bg-[#24111D] text-white shadow-sm'
               : 'text-gray-400 hover:text-white'
           }`}
         >
@@ -392,14 +392,14 @@ export const AgentPalette: React.FC<AgentPaletteProps> = ({
           title="Filtrar agentes que están en el mapa o cuyas habilidades están desplegadas (Presiona [R] para alternar)"
           className={`flex-1 py-1 px-2 rounded-md text-[11px] font-bold transition-all flex items-center justify-center space-x-1.5 cursor-pointer ${
             onlyInMap
-              ? 'bg-[#8B44F7] text-white shadow-md shadow-[#8B44F7]/40 ring-1 ring-[#E2B86E]/40'
+              ? 'bg-[#E6196A] text-white shadow-md shadow-[#E6196A]/40 ring-1 ring-[#FF5C9E]/40'
               : 'text-gray-400 hover:text-white'
           }`}
         >
           <span>En el mapa</span>
-          <kbd className="px-1 py-0.2 rounded bg-black/40 text-[9px] text-[#E2B86E] font-mono border border-white/10">R</kbd>
+          <kbd className="px-1 py-0.2 rounded bg-black/40 text-[9px] text-[#FF5C9E] font-mono border border-white/10">R</kbd>
           {agentsOnMapCount > 0 && (
-            <span className="px-1.5 py-0.2 rounded-full bg-[#E2B86E]/20 text-[#E2B86E] text-[10px] font-extrabold">
+            <span className="px-1.5 py-0.2 rounded-full bg-[#FF5C9E]/20 text-[#FF5C9E] text-[10px] font-extrabold">
               {agentsOnMapCount}
             </span>
           )}
@@ -407,7 +407,7 @@ export const AgentPalette: React.FC<AgentPaletteProps> = ({
       </div>
 
       {/* Catálogo de Agentes en Cuadrícula de 2 Columnas (No crece el contenedor) */}
-      <div className="flex-1 min-h-[300px] overflow-y-auto pr-1 scrollbar-thin scrollbar-thumb-[#522B80]">
+      <div className="flex-1 min-h-[300px] overflow-y-auto pr-1 scrollbar-thin scrollbar-thumb-[#8C124A]">
         {filteredAgents.length === 0 ? (
           <div className="h-full flex items-center justify-center p-4">
             <p className="text-center text-xs text-gray-500">
@@ -443,10 +443,10 @@ export const AgentPalette: React.FC<AgentPaletteProps> = ({
                   onMouseLeave={handleCardMouseLeave}
                   onClick={() => handleSpawnAgent(agent)}
                   title={`Arrastra al mapa o haz click para colocar a ${agent.displayName}`}
-                  className={`bg-[#140b21] border rounded-xl p-2 transition-all cursor-grab active:cursor-grabbing select-none group flex items-center space-x-2 ${
+                  className={`bg-[#120E14] border rounded-xl p-2 transition-all cursor-grab active:cursor-grabbing select-none group flex items-center space-x-2 ${
                     isSelected
-                      ? 'border-[#8B44F7] bg-[#1a0e2e] shadow-lg shadow-[#8B44F7]/20 ring-1 ring-[#8B44F7]/50'
-                      : 'border-[#26143E] hover:border-[#8B44F7]/70 hover:bg-[#180e2b]'
+                      ? 'border-[#E6196A] bg-[#1B121E] shadow-lg shadow-[#E6196A]/20 ring-1 ring-[#E6196A]/50'
+                      : 'border-[#24111D] hover:border-[#E6196A]/70 hover:bg-[#18121B]'
                   }`}
                 >
                   <img
@@ -459,7 +459,7 @@ export const AgentPalette: React.FC<AgentPaletteProps> = ({
                     }`}
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold text-white truncate leading-tight group-hover:text-purple-200 transition-colors">
+                    <p className="text-xs font-bold text-white truncate leading-tight group-hover:text-pink-200 transition-colors">
                       {agent.displayName}
                     </p>
                     <p className="text-[10px] text-gray-400 truncate">
@@ -479,10 +479,10 @@ export const AgentPalette: React.FC<AgentPaletteProps> = ({
           style={{ top: `${flyoutTop}px` }}
           onMouseEnter={handleFlyoutMouseEnter}
           onMouseLeave={handleFlyoutMouseLeave}
-          className="absolute right-[calc(100%+10px)] z-50 w-60 bg-[#0E071A]/95 backdrop-blur-md border border-[#8B44F7]/60 rounded-xl p-3 shadow-2xl shadow-purple-950/90 animate-in fade-in zoom-in-95 duration-150 before:absolute before:-right-3 before:top-0 before:w-3 before:h-full"
+          className="absolute right-[calc(100%+10px)] z-50 w-60 bg-[#0E0B10]/95 backdrop-blur-md border border-[#E6196A]/60 rounded-xl p-3 shadow-2xl shadow-[#24111D]/90 animate-in fade-in zoom-in-95 duration-150 before:absolute before:-right-3 before:top-0 before:w-3 before:h-full"
         >
           {/* Cabecera del bloque flotante */}
-          <div className="flex items-center space-x-2 pb-2 mb-2 border-b border-[#26143E]">
+          <div className="flex items-center space-x-2 pb-2 mb-2 border-b border-[#24111D]">
             <img
               src={flyoutAgent.displayIcon}
               alt={flyoutAgent.displayName}
@@ -493,7 +493,7 @@ export const AgentPalette: React.FC<AgentPaletteProps> = ({
               }`}
             />
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-extrabold text-[#E2B86E] truncate leading-tight">
+              <p className="text-xs font-extrabold text-[#FF5C9E] truncate leading-tight">
                 Habilidades de {flyoutAgent.displayName}
               </p>
               <p className="text-[10px] text-gray-400 truncate">
@@ -529,7 +529,7 @@ export const AgentPalette: React.FC<AgentPaletteProps> = ({
                   handleSpawnAbility(flyoutAgent, ab);
                 }}
                 title={`Arrastra o haz click para desplegar ${ab.displayName} (${ab.slot}) en el mapa`}
-                className={`w-full flex items-center justify-between p-1.5 rounded-lg bg-[#150a24] border transition-all text-xs text-gray-200 hover:text-white cursor-grab active:cursor-grabbing hover:scale-[1.02] select-none ${
+                className={`w-full flex items-center justify-between p-1.5 rounded-lg bg-[#140F17] border transition-all text-xs text-gray-200 hover:text-white cursor-grab active:cursor-grabbing hover:scale-[1.02] select-none ${
                   selectedTeam === 'attack'
                     ? 'border-red-950/70 hover:border-red-500/60 hover:bg-red-950/40'
                     : 'border-cyan-950/70 hover:border-cyan-500/60 hover:bg-cyan-950/40'
@@ -543,7 +543,7 @@ export const AgentPalette: React.FC<AgentPaletteProps> = ({
                   />
                   <span className="truncate text-[11px] font-semibold text-gray-100">{ab.displayName}</span>
                 </div>
-                <span className="px-1.5 py-0.5 rounded bg-black/50 text-[9px] text-[#E2B86E] font-mono font-bold uppercase shrink-0 border border-white/5 ml-1">
+                <span className="px-1.5 py-0.5 rounded bg-black/50 text-[9px] text-[#FF5C9E] font-mono font-bold uppercase shrink-0 border border-white/5 ml-1">
                   {ab.slot.replace('Ability', 'Hab ')}
                 </span>
               </button>

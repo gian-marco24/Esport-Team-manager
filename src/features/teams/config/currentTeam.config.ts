@@ -7,35 +7,35 @@ export interface TeamBranding {
   description: string;
   logoUrl?: string;
   colors: {
-    neonPurple: string;
-    royalViolet: string;
-    deepViolet: string;
-    illuminatedGold: string;
-    antiqueGold: string;
-    onyxBlack: string;
+    magenta: string;
+    crimson: string;
+    deepPlum: string;
+    brightPink: string;
+    roseAccent: string;
+    obsidianBlack: string;
   };
   game: string;
   establishedYear: number;
 }
 
-export const URS_GAMARA_TEAM: TeamBranding = {
-  id: 'urs-gamara',
-  name: 'URS Gamara',
-  shortName: 'Gamara',
-  tag: 'UG',
-  slogan: 'Crown of Glory & Valor',
+export const COMPLETOS_GAMING_TEAM: TeamBranding = {
+  id: 'completos-gaming',
+  name: 'Completos Gaming',
+  shortName: 'Completos',
+  tag: 'CG',
+  slogan: 'Play Hard, Stay Complete',
   description: 'Equipo profesional de Esports de alto rendimiento especializado en competencias estratégicas y tácticas.',
   colors: {
-    neonPurple: '#8B44F7',
-    royalViolet: '#522B80',
-    deepViolet: '#26143E',
-    illuminatedGold: '#E2B86E',
-    antiqueGold: '#A88144',
-    onyxBlack: '#0D0914',
+    magenta: '#E6196A',
+    crimson: '#8C124A',
+    deepPlum: '#24111D',
+    brightPink: '#FF5C9E',
+    roseAccent: '#B81458',
+    obsidianBlack: '#0A090C',
   },
   logoUrl: '/logo.png',
   game: 'VALORANT / League of Legends',
   establishedYear: 2024,
 };
 
-export const CURRENT_TEAM = URS_GAMARA_TEAM;
+export const CURRENT_TEAM = COMPLETOS_GAMING_TEAM;

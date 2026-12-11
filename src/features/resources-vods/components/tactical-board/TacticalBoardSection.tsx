@@ -54,7 +54,7 @@ export const TacticalBoardSection: React.FC<TacticalBoardSectionProps> = ({
   }, []);
 
   const [currentTool, setCurrentTool] = useState<TacticalTool>('select');
-  const [currentColor, setCurrentColor] = useState<string>('#E2B86E');
+  const [currentColor, setCurrentColor] = useState<string>('#FF5C9E');
   const [currentWidth, setCurrentWidth] = useState<number>(3);
   const [onlyInMap, setOnlyInMap] = useState<boolean>(false);
 
@@ -276,18 +276,18 @@ export const TacticalBoardSection: React.FC<TacticalBoardSectionProps> = ({
     <div className="w-full mt-6 mb-8">
       {!isOpen ? (
         /* Tarjeta / Banner de Acceso Manual (Ahorro de recursos y desconexión por defecto) */
-        <div className="bg-gradient-to-r from-[#140b21] via-[#1a0f2b] to-[#140b21] border border-[#26143E] hover:border-[#8B44F7]/60 rounded-2xl p-6 shadow-xl transition-all">
+        <div className="bg-gradient-to-r from-[#120E14] via-[#1B121E] to-[#120E14] border border-[#24111D] hover:border-[#E6196A]/60 rounded-2xl p-6 shadow-xl transition-all">
           <div className="flex flex-col md:flex-row items-center justify-between gap-5">
             <div className="flex items-start space-x-4">
-              <div className="w-12 h-12 rounded-xl bg-[#522B80]/30 border border-[#8B44F7]/40 flex items-center justify-center shrink-0 shadow-inner">
-                <Compass className="w-6 h-6 text-[#E2B86E]" />
+              <div className="w-12 h-12 rounded-xl bg-[#8C124A]/30 border border-[#E6196A]/40 flex items-center justify-center shrink-0 shadow-inner">
+                <Compass className="w-6 h-6 text-[#FF5C9E]" />
               </div>
               <div className="space-y-1">
                 <div className="flex items-center space-x-2">
                   <h3 className="text-base font-bold text-white tracking-wide">
                     Pizarra Táctica de Análisis
                   </h3>
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#E2B86E]/20 text-[#E2B86E] border border-[#E2B86E]/30">
+                  <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#FF5C9E]/20 text-[#FF5C9E] border border-[#FF5C9E]/30">
                     Multijugador en vivo
                   </span>
                 </div>
@@ -301,16 +301,16 @@ export const TacticalBoardSection: React.FC<TacticalBoardSectionProps> = ({
               type="button"
               onClick={handleOpenBoard}
               disabled={isLoading}
-              className="w-full md:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-[#8B44F7] to-[#602ca6] hover:from-[#9c58ff] hover:to-[#6d32be] text-white font-bold text-xs shadow-lg shadow-[#8B44F7]/30 border border-[#E2B86E]/40 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center space-x-2 shrink-0 cursor-pointer disabled:opacity-50"
+              className="w-full md:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-[#E6196A] to-[#9B114D] hover:from-[#FF3B8D] hover:to-[#A81252] text-white font-bold text-xs shadow-lg shadow-[#E6196A]/30 border border-[#FF5C9E]/40 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center space-x-2 shrink-0 cursor-pointer disabled:opacity-50"
             >
               {isLoading ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-[#E2B86E]" />
+                  <Loader2 className="w-4 h-4 animate-spin text-[#FF5C9E]" />
                   <span>Cargando recursos tácticos...</span>
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-4 h-4 text-[#E2B86E]" />
+                  <Sparkles className="w-4 h-4 text-[#FF5C9E]" />
                   <span>Entrar a la Pizarra Táctica</span>
                 </>
               )}
@@ -319,12 +319,12 @@ export const TacticalBoardSection: React.FC<TacticalBoardSectionProps> = ({
         </div>
       ) : (
         /* Pizarra Táctica Activa y Conectada */
-        <div className="bg-[#0B0713] border border-[#26143E] rounded-2xl shadow-2xl p-4 sm:p-5 space-y-4">
+        <div className="bg-[#0A080C] border border-[#24111D] rounded-2xl shadow-2xl p-4 sm:p-5 space-y-4">
           {/* Barra Superior de Estado y Controles */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#26143E] pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#24111D] pb-3">
             <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 rounded-lg bg-[#522B80]/40 border border-[#8B44F7]/40 flex items-center justify-center">
-                <Compass className="w-4 h-4 text-[#E2B86E]" />
+              <div className="w-8 h-8 rounded-lg bg-[#8C124A]/40 border border-[#E6196A]/40 flex items-center justify-center">
+                <Compass className="w-4 h-4 text-[#FF5C9E]" />
               </div>
               <div>
                 <h3 className="text-sm font-bold text-white flex items-center space-x-2">
@@ -351,7 +351,7 @@ export const TacticalBoardSection: React.FC<TacticalBoardSectionProps> = ({
                     const m = sortedMaps.find((x) => x.uuid === e.target.value);
                     if (m) handleSelectMap(m);
                   }}
-                  className="bg-[#140b21] border border-[#26143E] text-xs font-semibold text-white pl-3 pr-8 py-1.5 rounded-lg appearance-none cursor-pointer focus:outline-none focus:border-[#8B44F7]"
+                  className="bg-[#120E14] border border-[#24111D] text-xs font-semibold text-white pl-3 pr-8 py-1.5 rounded-lg appearance-none cursor-pointer focus:outline-none focus:border-[#E6196A]"
                 >
                   {sortedMaps.map((m) => (
                     <option key={m.uuid} value={m.uuid}>
@@ -426,7 +426,7 @@ export const TacticalBoardSection: React.FC<TacticalBoardSectionProps> = ({
             >
               <div className="mb-2 flex items-center justify-between shrink-0">
                 <span className="text-xs font-bold text-gray-300 flex items-center space-x-1">
-                  <Layers className="w-3.5 h-3.5 text-[#E2B86E]" />
+                  <Layers className="w-3.5 h-3.5 text-[#FF5C9E]" />
                   <span>Roster y Despliegue</span>
                 </span>
                 <span className="text-[10px] text-gray-500">

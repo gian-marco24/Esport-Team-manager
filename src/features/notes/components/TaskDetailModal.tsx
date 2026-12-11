@@ -200,17 +200,17 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/85 backdrop-blur-md animate-fade-in">
       <div
-        className="bg-[#12091c] border border-[#3c1e5e] rounded-2xl sm:rounded-3xl w-full max-w-5xl 2xl:max-w-6xl h-[94vh] max-h-[960px] 2xl:max-h-[1120px] flex flex-col shadow-2xl overflow-hidden animate-scale-up"
+        className="bg-[#110D13] border border-[#631138] rounded-2xl sm:rounded-3xl w-full max-w-5xl 2xl:max-w-6xl h-[94vh] max-h-[960px] 2xl:max-h-[1120px] flex flex-col shadow-2xl overflow-hidden animate-scale-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Compact Header */}
-        <div className="px-4 py-3 sm:px-6 sm:py-3.5 bg-gradient-to-r from-[#170c27] via-[#210f38] to-[#170c27] border-b border-[#3c1e5e]/80 flex flex-col gap-2.5 shrink-0">
+        <div className="px-4 py-3 sm:px-6 sm:py-3.5 bg-gradient-to-r from-[#161019] via-[#231225] to-[#161019] border-b border-[#631138]/80 flex flex-col gap-2.5 shrink-0">
           {/* Top Row: Category + Priority + Status pills + Action buttons */}
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             {/* Left Badges */}
             <div className="flex items-center flex-wrap gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wider bg-[#522B80]/90 text-[#E2B86E] border border-[#E2B86E]/40 flex items-center gap-1 shadow-sm">
-                <Sparkles className="w-3 h-3 text-[#E2B86E]" />
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wider bg-[#8C124A]/90 text-[#FF5C9E] border border-[#FF5C9E]/40 flex items-center gap-1 shadow-sm">
+                <Sparkles className="w-3 h-3 text-[#FF5C9E]" />
                 Tarea / Análisis
               </span>
 
@@ -219,13 +219,13 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
               </span>
 
               {/* Assignment Pill */}
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-medium bg-[#1d0e33] text-gray-200 border border-[#522B80]/60 flex items-center gap-1.5 shadow-sm">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-medium bg-[#1F1121] text-gray-200 border border-[#8C124A]/60 flex items-center gap-1.5 shadow-sm">
                 {task.assignedScope === 'both' ? (
-                  <Users className="w-3 h-3 text-[#E2B86E]" />
+                  <Users className="w-3 h-3 text-[#FF5C9E]" />
                 ) : (
-                  <UserCheck className="w-3 h-3 text-[#E2B86E]" />
+                  <UserCheck className="w-3 h-3 text-[#FF5C9E]" />
                 )}
-                <span>Asignado a: <strong className="text-[#E2B86E] font-bold">{assigneeDisplay}</strong></span>
+                <span>Asignado a: <strong className="text-[#FF5C9E] font-bold">{assigneeDisplay}</strong></span>
               </span>
 
               {task.deadline && (
@@ -239,7 +239,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
             {/* Right Controls: Status switch + Edit toggle + Close */}
             <div className="flex items-center gap-2">
               {/* Status Switcher (Compact Segmented) */}
-              <div className="inline-flex rounded-lg p-0.5 bg-[#09040e] border border-[#3c1e5e] shadow-sm">
+              <div className="inline-flex rounded-lg p-0.5 bg-[#08070A] border border-[#631138] shadow-sm">
                 <button
                   type="button"
                   onClick={() => handleStatusChange('pending')}
@@ -281,8 +281,8 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                 onClick={() => setIsEditingRequirements(!isEditingRequirements)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-all flex items-center gap-1.5 shadow-sm ${
                   isEditingRequirements
-                    ? 'bg-[#E2B86E] text-black border-[#E2B86E]'
-                    : 'bg-[#180d29] text-gray-300 border-[#522B80] hover:bg-[#26143E] hover:text-white'
+                    ? 'bg-[#FF5C9E] text-black border-[#FF5C9E]'
+                    : 'bg-[#18121B] text-gray-300 border-[#8C124A] hover:bg-[#24111D] hover:text-white'
                 }`}
                 title="Modificar requisitos, VOD link o fecha límite"
               >
@@ -292,7 +292,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
 
               <button
                 onClick={onClose}
-                className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-[#26143E] border border-transparent hover:border-[#522B80] transition-colors"
+                className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-[#24111D] border border-transparent hover:border-[#8C124A] transition-colors"
                 title="Cerrar modal"
               >
                 <X className="w-5 h-5" />
@@ -315,9 +315,9 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
         <div className="flex-1 flex flex-col p-3 sm:p-5 gap-3 sm:gap-4 overflow-hidden min-h-0">
           {/* Requirements Editor (Toggled Mode) */}
           {isEditingRequirements ? (
-            <div className="p-3.5 sm:p-4 bg-[#09040e] border border-[#E2B86E]/50 rounded-2xl space-y-3 shrink-0 shadow-lg animate-fade-in">
-              <div className="flex items-center justify-between border-b border-[#26143E] pb-2">
-                <span className="text-xs sm:text-sm font-bold text-[#E2B86E] flex items-center gap-1.5">
+            <div className="p-3.5 sm:p-4 bg-[#08070A] border border-[#FF5C9E]/50 rounded-2xl space-y-3 shrink-0 shadow-lg animate-fade-in">
+              <div className="flex items-center justify-between border-b border-[#24111D] pb-2">
+                <span className="text-xs sm:text-sm font-bold text-[#FF5C9E] flex items-center gap-1.5">
                   <Edit3 className="w-3.5 h-3.5" />
                   Editar Requisitos, Enlaces y Plazo de la Tarea
                 </span>
@@ -331,7 +331,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                     rows={2}
                     value={reqTitle}
                     onChange={(e) => setReqTitle(e.target.value)}
-                    className="w-full bg-[#140b21] border border-[#522B80]/70 rounded-xl p-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-[#E2B86E] leading-relaxed resize-none"
+                    className="w-full bg-[#120E14] border border-[#8C124A]/70 rounded-xl p-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-[#FF5C9E] leading-relaxed resize-none"
                   />
                 </div>
                 <div className="md:col-span-6 space-y-2">
@@ -342,7 +342,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                       value={reqMaterials}
                       onChange={(e) => setReqMaterials(e.target.value)}
                       placeholder="https://..."
-                      className="w-full bg-[#140b21] border border-[#522B80]/70 rounded-xl px-3 py-1.5 text-xs sm:text-sm text-white focus:outline-none focus:border-[#E2B86E]"
+                      className="w-full bg-[#120E14] border border-[#8C124A]/70 rounded-xl px-3 py-1.5 text-xs sm:text-sm text-white focus:outline-none focus:border-[#FF5C9E]"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-2">
@@ -352,7 +352,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                         type="date"
                         value={reqDeadlineDate}
                         onChange={(e) => setReqDeadlineDate(e.target.value)}
-                        className="w-full bg-[#140b21] border border-[#522B80]/70 rounded-xl px-2.5 py-1 text-xs text-white focus:outline-none focus:border-[#E2B86E] cursor-pointer"
+                        className="w-full bg-[#120E14] border border-[#8C124A]/70 rounded-xl px-2.5 py-1 text-xs text-white focus:outline-none focus:border-[#FF5C9E] cursor-pointer"
                       />
                     </div>
                     <div>
@@ -360,11 +360,11 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                       <select
                         value={reqPriority}
                         onChange={(e) => setReqPriority(e.target.value as any)}
-                        className="w-full bg-[#140b21] border border-[#522B80]/70 rounded-xl px-2.5 py-1 text-xs text-white focus:outline-none focus:border-[#E2B86E] cursor-pointer font-bold"
+                        className="w-full bg-[#120E14] border border-[#8C124A]/70 rounded-xl px-2.5 py-1 text-xs text-white focus:outline-none focus:border-[#FF5C9E] cursor-pointer font-bold"
                       >
-                        <option value="high" className="bg-[#140b21] text-rose-400">Alta</option>
-                        <option value="medium" className="bg-[#140b21] text-amber-400">Media</option>
-                        <option value="low" className="bg-[#140b21] text-cyan-400">Baja</option>
+                        <option value="high" className="bg-[#120E14] text-rose-400">Alta</option>
+                        <option value="medium" className="bg-[#120E14] text-amber-400">Media</option>
+                        <option value="low" className="bg-[#120E14] text-cyan-400">Baja</option>
                       </select>
                     </div>
                   </div>
@@ -376,7 +376,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                           type="checkbox"
                           checked={reqIncludeTime}
                           onChange={(e) => setReqIncludeTime(e.target.checked)}
-                          className="rounded border-[#522B80] text-[#E2B86E] focus:ring-0 bg-[#140b21] w-3.5 h-3.5"
+                          className="rounded border-[#8C124A] text-[#FF5C9E] focus:ring-0 bg-[#120E14] w-3.5 h-3.5"
                         />
                         <span>Hora</span>
                       </label>
@@ -385,7 +385,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                           type="time"
                           value={reqDeadlineTime}
                           onChange={(e) => setReqDeadlineTime(e.target.value)}
-                          className="bg-[#140b21] border border-[#522B80]/70 rounded-lg px-2 py-0.5 text-xs text-white focus:outline-none focus:border-[#E2B86E]"
+                          className="bg-[#120E14] border border-[#8C124A]/70 rounded-lg px-2 py-0.5 text-xs text-white focus:outline-none focus:border-[#FF5C9E]"
                         />
                       )}
                     </div>
@@ -393,7 +393,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                 </div>
               </div>
 
-              <div className="flex justify-end space-x-2 pt-2 border-t border-[#26143E]">
+              <div className="flex justify-end space-x-2 pt-2 border-t border-[#24111D]">
                 <Button variant="outline" size="sm" onClick={() => setIsEditingRequirements(false)} className="text-xs">
                   Cancelar
                 </Button>
@@ -410,15 +410,15 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
             </div>
           ) : (
             /* Streamlined & Compact Task Context Bar (Takes minimal height) */
-            <div className="bg-[#09040e]/90 border border-[#2d1547] rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5 shrink-0 shadow-sm">
+            <div className="bg-[#08070A]/90 border border-[#2E1424] rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5 shrink-0 shadow-sm">
               {/* Left: Requisito / Descripción */}
               <div className="flex-1 min-w-0 flex items-start sm:items-center gap-2.5">
-                <div className="p-1.5 rounded-lg bg-[#200f36] border border-[#522B80]/60 shrink-0 text-[#8B44F7]">
+                <div className="p-1.5 rounded-lg bg-[#221224] border border-[#8C124A]/60 shrink-0 text-[#E6196A]">
                   <FileText className="w-4 h-4" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#E2B86E]">Objetivo / Requisito</span>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF5C9E]">Objetivo / Requisito</span>
                     {task.description && (
                       <span className="text-[10px] text-gray-400 font-mono">Con detalles adicionales</span>
                     )}
@@ -430,11 +430,11 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
               </div>
 
               {/* Right: VOD / Materiales Link Preview */}
-              <div className="flex items-center gap-2 shrink-0 border-t md:border-t-0 md:border-l border-[#2d1547] pt-2 md:pt-0 md:pl-4">
+              <div className="flex items-center gap-2 shrink-0 border-t md:border-t-0 md:border-l border-[#2E1424] pt-2 md:pt-0 md:pl-4">
                 {task.materials ? (
                   <div className="flex items-center gap-2">
-                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#140b21] border border-[#522B80]/60 text-xs text-purple-200 max-w-[220px] sm:max-w-[280px]">
-                      <LinkIcon className="w-3.5 h-3.5 text-[#E2B86E] shrink-0" />
+                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#120E14] border border-[#8C124A]/60 text-xs text-pink-200 max-w-[220px] sm:max-w-[280px]">
+                      <LinkIcon className="w-3.5 h-3.5 text-[#FF5C9E] shrink-0" />
                       <span className="truncate font-mono text-[11px]" title={task.materials}>
                         {task.materials}
                       </span>
@@ -445,16 +445,16 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                         href={firstUrlMatch}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-1.5 bg-[#1f1035] hover:bg-[#321757] border border-[#522B80] rounded-lg text-gray-200 hover:text-white transition-colors"
+                        className="p-1.5 bg-[#211223] hover:bg-[#4C102D] border border-[#8C124A] rounded-lg text-gray-200 hover:text-white transition-colors"
                         title="Abrir enlace"
                       >
-                        <ExternalLink className="w-3.5 h-3.5 text-[#E2B86E]" />
+                        <ExternalLink className="w-3.5 h-3.5 text-[#FF5C9E]" />
                       </a>
                     )}
 
                     <button
                       onClick={copyMaterials}
-                      className="px-2 py-1 bg-[#1f1035] hover:bg-[#321757] border border-[#522B80] rounded-lg text-xs text-gray-300 hover:text-white flex items-center gap-1 transition-colors font-medium"
+                      className="px-2 py-1 bg-[#211223] hover:bg-[#4C102D] border border-[#8C124A] rounded-lg text-xs text-gray-300 hover:text-white flex items-center gap-1 transition-colors font-medium"
                       title="Copiar enlace"
                     >
                       {hasCopiedUrl ? <CheckCheck className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
@@ -472,16 +472,16 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
           )}
 
           {/* Bottom Section: Anotaciones Block that fills all remaining space comfortably */}
-          <div className="flex-1 flex flex-col bg-[#09040e] border border-[#3c1e5e] rounded-2xl overflow-hidden shadow-inner min-h-[350px]">
+          <div className="flex-1 flex flex-col bg-[#08070A] border border-[#631138] rounded-2xl overflow-hidden shadow-inner min-h-[350px]">
             {/* Toolbar: Sleek, compact and responsive */}
-            <div className="px-3.5 py-2 sm:px-4 sm:py-2.5 bg-[#170c27] border-b border-[#2d1547] flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <div className="px-3.5 py-2 sm:px-4 sm:py-2.5 bg-[#161019] border-b border-[#2E1424] flex flex-wrap items-center justify-between gap-2 shrink-0">
               {/* Title & Badge */}
               <div className="flex items-center space-x-2">
-                <Edit3 className="w-4 h-4 text-[#E2B86E]" />
+                <Edit3 className="w-4 h-4 text-[#FF5C9E]" />
                 <h3 className="text-xs sm:text-sm font-bold text-white tracking-wide">
                   Anotaciones & Libreta de Análisis
                 </h3>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#2a1445] text-[#E2B86E] border border-[#E2B86E]/30 hidden sm:inline-block">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#291321] text-[#FF5C9E] border border-[#FF5C9E]/30 hidden sm:inline-block">
                   Espacio Amplio
                 </span>
               </div>
@@ -495,25 +495,25 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleInsertHelper('**Ronda 1:** ')}
-                        className="px-2 py-1 bg-[#13091f] hover:bg-[#281340] border border-[#482370] rounded-md text-[11px] text-gray-200 hover:text-white transition-all font-mono font-semibold flex items-center gap-1 shadow-sm"
+                        className="px-2 py-1 bg-[#110D14] hover:bg-[#26121F] border border-[#7A1042] rounded-md text-[11px] text-gray-200 hover:text-white transition-all font-mono font-semibold flex items-center gap-1 shadow-sm"
                         title="Insertar encabezado de ronda"
                       >
-                        <ListPlus className="w-3 h-3 text-purple-300" />
+                        <ListPlus className="w-3 h-3 text-pink-300" />
                         <span>+ Ronda</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => handleInsertHelper('> Conclusión táctica: ')}
-                        className="px-2 py-1 bg-[#13091f] hover:bg-[#281340] border border-[#482370] rounded-md text-[11px] text-[#E2B86E] hover:text-amber-200 transition-all font-mono font-semibold flex items-center gap-1 shadow-sm"
+                        className="px-2 py-1 bg-[#110D14] hover:bg-[#26121F] border border-[#7A1042] rounded-md text-[11px] text-[#FF5C9E] hover:text-amber-200 transition-all font-mono font-semibold flex items-center gap-1 shadow-sm"
                         title="Insertar bloque de conclusión"
                       >
-                        <Quote className="w-3 h-3 text-[#E2B86E]" />
+                        <Quote className="w-3 h-3 text-[#FF5C9E]" />
                         <span>+ Conclusión</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => handleInsertHelper('[00:00] Timemark: ')}
-                        className="px-2 py-1 bg-[#13091f] hover:bg-[#281340] border border-[#482370] rounded-md text-[11px] text-cyan-300 hover:text-cyan-100 transition-all font-mono font-semibold flex items-center gap-1 shadow-sm"
+                        className="px-2 py-1 bg-[#110D14] hover:bg-[#26121F] border border-[#7A1042] rounded-md text-[11px] text-cyan-300 hover:text-cyan-100 transition-all font-mono font-semibold flex items-center gap-1 shadow-sm"
                         title="Insertar minuto del VOD"
                       >
                         <Timer className="w-3 h-3 text-cyan-400" />
@@ -523,13 +523,13 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                   )}
 
                   {/* Switcher [Editar] / [Vista Previa] */}
-                  <div className="inline-flex rounded-lg p-0.5 bg-[#0e0618] border border-[#3c1e5e] shadow-sm">
+                  <div className="inline-flex rounded-lg p-0.5 bg-[#0D0A0F] border border-[#631138] shadow-sm">
                     <button
                       type="button"
                       onClick={() => setActiveTab('edit')}
                       className={`px-3 py-1 rounded-md text-xs font-bold flex items-center gap-1.5 transition-all ${
                         activeTab === 'edit'
-                          ? 'bg-[#522B80] text-white shadow-sm ring-1 ring-[#E2B86E]/50'
+                          ? 'bg-[#8C124A] text-white shadow-sm ring-1 ring-[#FF5C9E]/50'
                           : 'text-gray-400 hover:text-gray-200'
                       }`}
                     >
@@ -541,35 +541,35 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                       onClick={() => setActiveTab('preview')}
                       className={`px-3 py-1 rounded-md text-xs font-bold flex items-center gap-1.5 transition-all ${
                         activeTab === 'preview'
-                          ? 'bg-[#7c3aed] text-white shadow-sm ring-1 ring-[#E2B86E]/50'
+                          ? 'bg-[#D11560] text-white shadow-sm ring-1 ring-[#FF5C9E]/50'
                           : 'text-gray-400 hover:text-gray-200'
                       }`}
                     >
-                      <Eye className="w-3 h-3 text-[#E2B86E]" />
+                      <Eye className="w-3 h-3 text-[#FF5C9E]" />
                       <span>Vista Previa</span>
                     </button>
                   </div>
                 </div>
               ) : (
                 /* Read-Only Notice Badge for Non-Assignee */
-                <div className="flex items-center space-x-1.5 px-2.5 py-1 bg-[#140b21] border border-[#522B80]/70 rounded-lg text-xs text-gray-200 shadow-sm">
-                  <Eye className="w-3.5 h-3.5 text-[#E2B86E]" />
+                <div className="flex items-center space-x-1.5 px-2.5 py-1 bg-[#120E14] border border-[#8C124A]/70 rounded-lg text-xs text-gray-200 shadow-sm">
+                  <Eye className="w-3.5 h-3.5 text-[#FF5C9E]" />
                   <span>Vista Previa • Asignado a: <strong className="text-white font-bold">{assigneeDisplay}</strong></span>
                 </div>
               )}
             </div>
 
             {/* Main Full-Height Editor OR Live Markdown Preview */}
-            <div className="flex-1 relative flex flex-col min-h-0 bg-[#12091c] p-3 sm:p-4">
+            <div className="flex-1 relative flex flex-col min-h-0 bg-[#110D13] p-3 sm:p-4">
               {canEditAnnotations && activeTab === 'edit' ? (
                 <textarea
                   value={annotations}
                   onChange={(e) => setAnnotations(e.target.value)}
                   placeholder="Escribe aquí las notas y análisis de la tarea o VOD... (Soporta múltiples líneas, listas, formato markdown como **negrita**, > citas, y [00:00] marcas de tiempo)."
-                  className="w-full h-full p-3.5 sm:p-4 bg-[#0d0614] border border-[#3c1e5e]/80 rounded-xl text-xs sm:text-sm md:text-base text-gray-100 placeholder-gray-500 focus:outline-none focus:border-[#E2B86E] focus:ring-1 focus:ring-[#E2B86E]/40 font-sans leading-relaxed resize-none overflow-y-auto"
+                  className="w-full h-full p-3.5 sm:p-4 bg-[#0A090C] border border-[#631138]/80 rounded-xl text-xs sm:text-sm md:text-base text-gray-100 placeholder-gray-500 focus:outline-none focus:border-[#FF5C9E] focus:ring-1 focus:ring-[#FF5C9E]/40 font-sans leading-relaxed resize-none overflow-y-auto"
                 />
               ) : (
-                <div className="w-full h-full p-3.5 sm:p-4 bg-[#0d0614] border border-[#3c1e5e]/80 rounded-xl overflow-y-auto select-text">
+                <div className="w-full h-full p-3.5 sm:p-4 bg-[#0A090C] border border-[#631138]/80 rounded-xl overflow-y-auto select-text">
                   {annotations.trim().length > 0 ? (
                     <div className="text-xs sm:text-sm md:text-base text-gray-100 leading-relaxed">
                       <MarkdownContent content={annotations} className="text-xs sm:text-sm md:text-base leading-relaxed" />
@@ -594,7 +594,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
         </div>
 
         {/* Compact Footer */}
-        <div className="px-4 py-3 sm:px-6 sm:py-3.5 bg-[#09040e] border-t border-[#26143E] flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div className="px-4 py-3 sm:px-6 sm:py-3.5 bg-[#08070A] border-t border-[#24111D] flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div className="flex items-center space-x-3">
             {onDeleteTask && (
               <button

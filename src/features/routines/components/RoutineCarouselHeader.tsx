@@ -53,9 +53,9 @@ export const RoutineCarouselHeader: React.FC<RoutineCarouselHeaderProps> = ({
 
   if (!currentRoutine) {
     return (
-      <div className="bg-[#140b21] border border-[#522B80]/50 rounded-3xl p-8 text-center space-y-4 shadow-xl">
-        <div className="w-12 h-12 rounded-2xl bg-[#522B80]/30 border border-[#8B44F7]/40 flex items-center justify-center text-[#E2B86E] mx-auto shadow-md">
-          <Dumbbell className="w-6 h-6 text-[#E2B86E]" />
+      <div className="bg-[#120E14] border border-[#8C124A]/50 rounded-3xl p-8 text-center space-y-4 shadow-xl">
+        <div className="w-12 h-12 rounded-2xl bg-[#8C124A]/30 border border-[#E6196A]/40 flex items-center justify-center text-[#FF5C9E] mx-auto shadow-md">
+          <Dumbbell className="w-6 h-6 text-[#FF5C9E]" />
         </div>
         <div className="space-y-1">
           <h4 className="text-base font-bold text-white">No hay rutinas creadas</h4>
@@ -69,7 +69,7 @@ export const RoutineCarouselHeader: React.FC<RoutineCarouselHeaderProps> = ({
             size="sm"
             onClick={onOpenCreateModal}
             leftIcon={<Plus className="w-4 h-4" />}
-            className="shadow-lg shadow-[#E2B86E]/20"
+            className="shadow-lg shadow-[#FF5C9E]/20"
           >
             Crear Primera Rutina
           </Button>
@@ -94,11 +94,11 @@ export const RoutineCarouselHeader: React.FC<RoutineCarouselHeaderProps> = ({
 
   return (
     <>
-      <div className="relative bg-gradient-to-br from-[#180d29] via-[#1b0c30] to-[#140b21] border border-[#522B80]/60 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4">
+      <div className="relative bg-gradient-to-br from-[#18121B] via-[#1C111E] to-[#120E14] border border-[#8C124A]/60 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4">
         {/* Top Header Bar */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-[#26143E]">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-[#24111D]">
           <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-xl bg-[#522B80]/40 border border-[#8B44F7]/40 flex items-center justify-center text-[#E2B86E] shadow-lg">
+            <div className="w-9 h-9 rounded-xl bg-[#8C124A]/40 border border-[#E6196A]/40 flex items-center justify-center text-[#FF5C9E] shadow-lg">
               <Dumbbell className="w-5 h-5" />
             </div>
             <div>
@@ -119,20 +119,20 @@ export const RoutineCarouselHeader: React.FC<RoutineCarouselHeaderProps> = ({
           {/* Carousel Navigation Arrows & Management Actions */}
           <div className="flex items-center space-x-2 shrink-0">
             {/* Carousel Arrows */}
-            <div className="flex items-center space-x-1 bg-[#0D0914] border border-[#522B80]/60 rounded-xl p-0.5">
+            <div className="flex items-center space-x-1 bg-[#0A090C] border border-[#8C124A]/60 rounded-xl p-0.5">
               <button
                 onClick={handlePrev}
-                className="p-1.5 rounded-lg hover:bg-[#26143E] text-gray-300 hover:text-white transition-colors"
+                className="p-1.5 rounded-lg hover:bg-[#24111D] text-gray-300 hover:text-white transition-colors"
                 title="Rutina anterior"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <span className="text-xs font-mono font-bold text-[#E2B86E] px-2 select-none">
+              <span className="text-xs font-mono font-bold text-[#FF5C9E] px-2 select-none">
                 {currentIndex + 1} / {routines.length}
               </span>
               <button
                 onClick={handleNext}
-                className="p-1.5 rounded-lg hover:bg-[#26143E] text-gray-300 hover:text-white transition-colors"
+                className="p-1.5 rounded-lg hover:bg-[#24111D] text-gray-300 hover:text-white transition-colors"
                 title="Siguiente rutina"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -141,10 +141,10 @@ export const RoutineCarouselHeader: React.FC<RoutineCarouselHeaderProps> = ({
 
             {/* Coach / CEO Actions */}
             {canManage && (
-              <div className="flex items-center space-x-1.5 pl-2 border-l border-[#26143E]">
+              <div className="flex items-center space-x-1.5 pl-2 border-l border-[#24111D]">
                 <button
                   onClick={() => onOpenEditModal(currentRoutine)}
-                  className="p-2 rounded-xl bg-[#140b21] hover:bg-[#26143E] border border-[#522B80]/60 text-gray-300 hover:text-[#E2B86E] transition-colors"
+                  className="p-2 rounded-xl bg-[#120E14] hover:bg-[#24111D] border border-[#8C124A]/60 text-gray-300 hover:text-[#FF5C9E] transition-colors"
                   title="Editar rutina"
                 >
                   <Edit3 className="w-4 h-4" />
@@ -155,17 +155,17 @@ export const RoutineCarouselHeader: React.FC<RoutineCarouselHeaderProps> = ({
                       onDeleteRoutine(currentRoutine.id);
                     }
                   }}
-                  className="p-2 rounded-xl bg-[#140b21] hover:bg-red-950/40 border border-[#522B80]/60 text-gray-300 hover:text-red-400 transition-colors"
+                  className="p-2 rounded-xl bg-[#120E14] hover:bg-red-950/40 border border-[#8C124A]/60 text-gray-300 hover:text-red-400 transition-colors"
                   title="Eliminar rutina"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
                 <button
                   onClick={onOpenCreateModal}
-                  className="py-1.5 px-3 rounded-xl bg-[#522B80] hover:bg-[#8B44F7] border border-[#E2B86E]/50 text-white text-xs font-bold flex items-center gap-1 shadow-md shadow-[#8B44F7]/20 transition-all"
+                  className="py-1.5 px-3 rounded-xl bg-[#8C124A] hover:bg-[#E6196A] border border-[#FF5C9E]/50 text-white text-xs font-bold flex items-center gap-1 shadow-md shadow-[#E6196A]/20 transition-all"
                   title="Crear nueva rutina"
                 >
-                  <Plus className="w-3.5 h-3.5 text-[#E2B86E]" />
+                  <Plus className="w-3.5 h-3.5 text-[#FF5C9E]" />
                   <span className="hidden sm:inline">Nueva Rutina</span>
                 </button>
               </div>
@@ -184,23 +184,23 @@ export const RoutineCarouselHeader: React.FC<RoutineCarouselHeaderProps> = ({
           </div>
 
           {/* Right: Detailed Description, Extra Config Images & Resources */}
-          <div className="lg:col-span-7 xl:col-span-7 bg-[#0D0914] border border-[#26143E] rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4 h-full">
+          <div className="lg:col-span-7 xl:col-span-7 bg-[#0A090C] border border-[#24111D] rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4 h-full">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
                 {currentRoutine.duration && (
-                  <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-950/40 text-[#E2B86E] border border-amber-500/40">
+                  <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-950/40 text-[#FF5C9E] border border-amber-500/40">
                     <Clock className="w-3 h-3 text-amber-400" />
                     <span>Duración: {currentRoutine.duration}</span>
                   </span>
                 )}
 
-                <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#522B80]/40 text-purple-200 border border-[#8B44F7]/40">
-                  <Layers className="w-3 h-3 text-[#8B44F7]" />
+                <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#8C124A]/40 text-pink-200 border border-[#E6196A]/40">
+                  <Layers className="w-3 h-3 text-[#E6196A]" />
                   <span>{currentRoutine.exercises.length} Ejercicios</span>
                 </span>
 
                 {images.length > 0 && (
-                  <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#8B44F7]/20 text-[#E2B86E] border border-[#8B44F7]/50">
+                  <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#E6196A]/20 text-[#FF5C9E] border border-[#E6196A]/50">
                     <ImageIcon className="w-3 h-3" />
                     <span>{images.length} {images.length === 1 ? 'Ajuste Extra' : 'Ajustes Extras'}</span>
                   </span>
@@ -213,7 +213,7 @@ export const RoutineCarouselHeader: React.FC<RoutineCarouselHeaderProps> = ({
                   <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
                     Instrucciones & Detalle:
                   </span>
-                  <div className="max-h-40 sm:max-h-48 overflow-y-auto pr-2 rounded-xl bg-[#140b21]/70 border border-[#26143E] p-3 text-xs sm:text-sm text-gray-200 leading-relaxed font-sans whitespace-pre-wrap">
+                  <div className="max-h-40 sm:max-h-48 overflow-y-auto pr-2 rounded-xl bg-[#120E14]/70 border border-[#24111D] p-3 text-xs sm:text-sm text-gray-200 leading-relaxed font-sans whitespace-pre-wrap">
                     {currentRoutine.description}
                   </div>
                 </div>
@@ -227,7 +227,7 @@ export const RoutineCarouselHeader: React.FC<RoutineCarouselHeaderProps> = ({
               {images.length > 0 && (
                 <div className="space-y-1.5 pt-1.5 border-t border-white/[0.06]">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold text-[#E2B86E] uppercase tracking-wider flex items-center gap-1">
+                    <span className="text-[10px] font-bold text-[#FF5C9E] uppercase tracking-wider flex items-center gap-1">
                       <ImageIcon className="w-3 h-3" />
                       <span>Ajustes / Configuración Extra ({images.length}):</span>
                     </span>
@@ -239,7 +239,7 @@ export const RoutineCarouselHeader: React.FC<RoutineCarouselHeaderProps> = ({
                       <div
                         key={idx}
                         onClick={() => setSelectedLightboxIndex(idx)}
-                        className="group relative h-16 sm:h-18 rounded-xl overflow-hidden border border-[#522B80]/80 hover:border-[#E2B86E] cursor-pointer bg-[#140b21] transition-all shadow-md hover:scale-[1.03]"
+                        className="group relative h-16 sm:h-18 rounded-xl overflow-hidden border border-[#8C124A]/80 hover:border-[#FF5C9E] cursor-pointer bg-[#120E14] transition-all shadow-md hover:scale-[1.03]"
                         title="Ver ajuste en tamaño completo"
                       >
                         <img
@@ -250,7 +250,7 @@ export const RoutineCarouselHeader: React.FC<RoutineCarouselHeaderProps> = ({
                         <div className="absolute inset-0 bg-black/40 group-hover:bg-black/0 transition-colors flex items-center justify-center">
                           <Maximize2 className="w-3.5 h-3.5 text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-md" />
                         </div>
-                        <span className="absolute bottom-1 left-1 px-1.5 py-0.2 bg-black/80 rounded text-[9px] font-mono text-[#E2B86E] font-bold">
+                        <span className="absolute bottom-1 left-1 px-1.5 py-0.2 bg-black/80 rounded text-[9px] font-mono text-[#FF5C9E] font-bold">
                           #{idx + 1}
                         </span>
                       </div>
@@ -268,7 +268,7 @@ export const RoutineCarouselHeader: React.FC<RoutineCarouselHeaderProps> = ({
                   {categories.map((cat) => (
                     <span
                       key={cat}
-                      className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#140b21] border border-[#522B80] text-[#E2B86E]"
+                      className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#120E14] border border-[#8C124A] text-[#FF5C9E]"
                     >
                       {cat}
                     </span>
@@ -284,10 +284,10 @@ export const RoutineCarouselHeader: React.FC<RoutineCarouselHeaderProps> = ({
                   href={currentRoutine.externalLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#522B80] to-[#26143E] hover:from-[#8B44F7] hover:to-[#522B80] text-white text-xs font-bold border border-[#E2B86E]/40 transition-all shadow-md group"
+                  className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#8C124A] to-[#24111D] hover:from-[#E6196A] hover:to-[#8C124A] text-white text-xs font-bold border border-[#FF5C9E]/40 transition-all shadow-md group"
                 >
                   <span>{currentRoutine.externalLinkLabel || 'Abrir Playlist en Aimlab'}</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-[#E2B86E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <ExternalLink className="w-3.5 h-3.5 text-[#FF5C9E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </a>
                 <span className="text-[10px] text-gray-500 font-mono">Enlace verificado</span>
               </div>
@@ -303,13 +303,13 @@ export const RoutineCarouselHeader: React.FC<RoutineCarouselHeaderProps> = ({
           onClick={() => setSelectedLightboxIndex(null)}
         >
           <div
-            className="relative max-w-5xl w-full max-h-[92vh] bg-[#140b21] border border-[#522B80] rounded-3xl overflow-hidden shadow-2xl flex flex-col animate-scale-up"
+            className="relative max-w-5xl w-full max-h-[92vh] bg-[#120E14] border border-[#8C124A] rounded-3xl overflow-hidden shadow-2xl flex flex-col animate-scale-up"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Lightbox Header */}
-            <div className="p-4 bg-[#180d29] border-b border-[#26143E] flex items-center justify-between shrink-0">
+            <div className="p-4 bg-[#18121B] border-b border-[#24111D] flex items-center justify-between shrink-0">
               <div className="flex items-center space-x-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#522B80]/40 border border-[#8B44F7]/40 flex items-center justify-center text-[#E2B86E]">
+                <div className="w-8 h-8 rounded-lg bg-[#8C124A]/40 border border-[#E6196A]/40 flex items-center justify-center text-[#FF5C9E]">
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
@@ -327,14 +327,14 @@ export const RoutineCarouselHeader: React.FC<RoutineCarouselHeaderProps> = ({
                   href={images[selectedLightboxIndex]}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-[#0D0914] text-gray-300 hover:text-white border border-[#522B80]/60 transition-colors flex items-center gap-1 text-xs"
+                  className="p-2 rounded-xl bg-[#0A090C] text-gray-300 hover:text-white border border-[#8C124A]/60 transition-colors flex items-center gap-1 text-xs"
                   title="Abrir imagen en pestaña nueva"
                 >
                   <ExternalLink className="w-4 h-4" />
                 </a>
                 <button
                   onClick={() => setSelectedLightboxIndex(null)}
-                  className="p-2 rounded-xl bg-[#0D0914] text-gray-300 hover:text-white border border-[#522B80]/60 transition-colors"
+                  className="p-2 rounded-xl bg-[#0A090C] text-gray-300 hover:text-white border border-[#8C124A]/60 transition-colors"
                   title="Cerrar visor"
                 >
                   <X className="w-4 h-4" />
@@ -343,11 +343,11 @@ export const RoutineCarouselHeader: React.FC<RoutineCarouselHeaderProps> = ({
             </div>
 
             {/* Lightbox Image Stage with Next/Prev navigation */}
-            <div className="relative flex-1 bg-[#090510] flex items-center justify-center p-4 overflow-hidden min-h-[300px]">
+            <div className="relative flex-1 bg-[#08070A] flex items-center justify-center p-4 overflow-hidden min-h-[300px]">
               {images.length > 1 && (
                 <button
                   onClick={handleLightboxPrev}
-                  className="absolute left-4 z-10 p-2.5 rounded-full bg-black/70 hover:bg-[#522B80] text-white border border-white/20 transition-all shadow-xl backdrop-blur-sm"
+                  className="absolute left-4 z-10 p-2.5 rounded-full bg-black/70 hover:bg-[#8C124A] text-white border border-white/20 transition-all shadow-xl backdrop-blur-sm"
                   title="Imagen anterior"
                 >
                   <ChevronLeft className="w-5 h-5" />
@@ -363,7 +363,7 @@ export const RoutineCarouselHeader: React.FC<RoutineCarouselHeaderProps> = ({
               {images.length > 1 && (
                 <button
                   onClick={handleLightboxNext}
-                  className="absolute right-4 z-10 p-2.5 rounded-full bg-black/70 hover:bg-[#522B80] text-white border border-white/20 transition-all shadow-xl backdrop-blur-sm"
+                  className="absolute right-4 z-10 p-2.5 rounded-full bg-black/70 hover:bg-[#8C124A] text-white border border-white/20 transition-all shadow-xl backdrop-blur-sm"
                   title="Imagen siguiente"
                 >
                   <ChevronRight className="w-5 h-5" />
@@ -372,8 +372,8 @@ export const RoutineCarouselHeader: React.FC<RoutineCarouselHeaderProps> = ({
             </div>
 
             {/* Lightbox Footer */}
-            <div className="p-3 bg-[#0D0914] border-t border-[#26143E] flex items-center justify-between text-xs text-gray-400 shrink-0">
-              <span className="text-[11px] font-mono text-[#E2B86E]">
+            <div className="p-3 bg-[#0A090C] border-t border-[#24111D] flex items-center justify-between text-xs text-gray-400 shrink-0">
+              <span className="text-[11px] font-mono text-[#FF5C9E]">
                 Configuración / Ajuste complementario al video tutorial
               </span>
               <span className="font-mono text-gray-400">

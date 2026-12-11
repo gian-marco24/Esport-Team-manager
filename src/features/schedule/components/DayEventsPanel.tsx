@@ -49,13 +49,13 @@ export const DayEventsPanel: React.FC<DayEventsPanelProps> = ({
   const formattedDate = formatDateTitle(selectedDate);
 
   return (
-    <div className="bg-[#140b21] border border-[#26143E] rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col h-full space-y-4 relative">
+    <div className="bg-[#120E14] border border-[#24111D] rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col h-full space-y-4 relative">
       {/* PANEL HEADER */}
-      <div className="flex items-center justify-between border-b border-[#26143E] pb-4">
+      <div className="flex items-center justify-between border-b border-[#24111D] pb-4">
         <div>
           <div className="flex items-center space-x-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#E2B86E] animate-pulse" />
-            <p className="text-xs text-[#E2B86E] font-bold uppercase tracking-widest">Eventos del Día</p>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#FF5C9E] animate-pulse" />
+            <p className="text-xs text-[#FF5C9E] font-bold uppercase tracking-widest">Eventos del Día</p>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-white mt-1">{formattedDate}</h3>
         </div>
@@ -72,7 +72,7 @@ export const DayEventsPanel: React.FC<DayEventsPanelProps> = ({
       </div>
 
       {/* EVENT LIST */}
-      <div className="flex-1 overflow-y-auto space-y-3.5 pr-1 scrollbar-thin scrollbar-thumb-[#522B80]">
+      <div className="flex-1 overflow-y-auto space-y-3.5 pr-1 scrollbar-thin scrollbar-thumb-[#8C124A]">
         {events.length > 0 ? (
           events.map((evt) => {
             const cfg = EVENT_TYPES_CONFIG[evt.type] || EVENT_TYPES_CONFIG.other;
@@ -81,7 +81,7 @@ export const DayEventsPanel: React.FC<DayEventsPanelProps> = ({
               <Card
                 key={evt.id}
                 glow={evt.type === 'tournament' ? 'gold' : 'purple'}
-                className="p-4 sm:p-5 space-y-3 bg-[#0D0914]/80 border-[#26143E] hover:border-[#8B44F7]/40 transition-all"
+                className="p-4 sm:p-5 space-y-3 bg-[#0A090C]/80 border-[#24111D] hover:border-[#E6196A]/40 transition-all"
               >
                 {/* Header de la tarjeta de evento */}
                 <div className="flex items-start justify-between gap-2">
@@ -107,7 +107,7 @@ export const DayEventsPanel: React.FC<DayEventsPanelProps> = ({
                 <div>
                   <h4 className="text-sm sm:text-base font-bold text-white leading-snug">{evt.title}</h4>
                   {evt.type !== 'absence' && (evt.startTime || evt.endTime) && (
-                    <div className="flex items-center space-x-1.5 text-xs sm:text-sm text-[#E2B86E] mt-1 font-semibold">
+                    <div className="flex items-center space-x-1.5 text-xs sm:text-sm text-[#FF5C9E] mt-1 font-semibold">
                       <Clock className="w-4 h-4" />
                       <span>
                         {evt.startTime && evt.endTime
@@ -122,22 +122,22 @@ export const DayEventsPanel: React.FC<DayEventsPanelProps> = ({
 
                 {/* Descripción */}
                 {evt.description && (
-                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed bg-[#140b21]/60 p-3 rounded-xl border border-[#26143E]/60">
+                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed bg-[#120E14]/60 p-3 rounded-xl border border-[#24111D]/60">
                     {evt.description}
                   </p>
                 )}
 
                 {/* Alcance */}
-                <div className="flex items-center justify-between text-xs pt-1.5 border-t border-[#26143E]">
+                <div className="flex items-center justify-between text-xs pt-1.5 border-t border-[#24111D]">
                   <div className="flex items-center space-x-1.5 text-gray-400">
                     {evt.scope === 'all' ? (
-                      <span className="flex items-center space-x-1 text-purple-300 font-medium">
-                        <Users className="w-3.5 h-3.5 text-[#8B44F7]" />
+                      <span className="flex items-center space-x-1 text-pink-300 font-medium">
+                        <Users className="w-3.5 h-3.5 text-[#E6196A]" />
                         <span>Todo el Roster</span>
                       </span>
                     ) : (
                       <span className="flex items-center space-x-1 text-amber-300 font-medium">
-                        <UserCheck className="w-3.5 h-3.5 text-[#E2B86E]" />
+                        <UserCheck className="w-3.5 h-3.5 text-[#FF5C9E]" />
                         <span>
                           Target: {evt.targetMembers?.join(', ') || 'Miembros asignados'}
                         </span>
@@ -173,7 +173,7 @@ export const DayEventsPanel: React.FC<DayEventsPanelProps> = ({
                   <div className="flex items-center justify-between gap-2 text-xs pt-1">
                     {evt.location && (
                       <span className="flex items-center space-x-1 text-gray-400 truncate">
-                        <MapPin className="w-3.5 h-3.5 text-[#8B44F7] shrink-0" />
+                        <MapPin className="w-3.5 h-3.5 text-[#E6196A] shrink-0" />
                         <span className="truncate">{evt.location}</span>
                       </span>
                     )}
@@ -182,7 +182,7 @@ export const DayEventsPanel: React.FC<DayEventsPanelProps> = ({
                         href={evt.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center space-x-1 text-[#E2B86E] hover:underline font-semibold text-[11px] shrink-0"
+                        className="flex items-center space-x-1 text-[#FF5C9E] hover:underline font-semibold text-[11px] shrink-0"
                       >
                         <span>Abrir Enlace</span>
                         <ExternalLink className="w-3 h-3" />
@@ -194,9 +194,9 @@ export const DayEventsPanel: React.FC<DayEventsPanelProps> = ({
             );
           })
         ) : (
-          <div className="h-full min-h-[300px] flex flex-col items-center justify-center text-center p-6 space-y-3 bg-[#0D0914]/40 border border-dashed border-[#522B80]/40 rounded-xl">
-            <div className="w-12 h-12 rounded-full bg-[#522B80]/40 flex items-center justify-center text-gray-400">
-              <CalendarIcon className="w-6 h-6 text-[#E2B86E]" />
+          <div className="h-full min-h-[300px] flex flex-col items-center justify-center text-center p-6 space-y-3 bg-[#0A090C]/40 border border-dashed border-[#8C124A]/40 rounded-xl">
+            <div className="w-12 h-12 rounded-full bg-[#8C124A]/40 flex items-center justify-center text-gray-400">
+              <CalendarIcon className="w-6 h-6 text-[#FF5C9E]" />
             </div>
             <div>
               <p className="text-sm font-bold text-white">Sin eventos agendados</p>
@@ -219,7 +219,7 @@ export const DayEventsPanel: React.FC<DayEventsPanelProps> = ({
       {/* MODAL DE CONFIRMACIÓN DE ELIMINACIÓN */}
       {eventToDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-          <div className="relative w-full max-w-md bg-[#140b21] border border-[#522B80] rounded-2xl shadow-2xl overflow-hidden p-6 space-y-4">
+          <div className="relative w-full max-w-md bg-[#120E14] border border-[#8C124A] rounded-2xl shadow-2xl overflow-hidden p-6 space-y-4">
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 rounded-xl bg-red-950/80 border border-red-500/40 flex items-center justify-center text-red-400 shrink-0">
                 <AlertTriangle className="w-5 h-5" />
@@ -230,9 +230,9 @@ export const DayEventsPanel: React.FC<DayEventsPanelProps> = ({
               </div>
             </div>
 
-            <div className="bg-[#0D0914] p-3.5 rounded-xl border border-[#26143E] space-y-1 text-xs">
+            <div className="bg-[#0A090C] p-3.5 rounded-xl border border-[#24111D] space-y-1 text-xs">
               <p className="font-bold text-white truncate">{eventToDelete.title}</p>
-              <p className="text-[#E2B86E] font-medium text-[11px]">
+              <p className="text-[#FF5C9E] font-medium text-[11px]">
                 {EVENT_TYPES_CONFIG[eventToDelete.type]?.label || 'Evento'} • {eventToDelete.date}
               </p>
             </div>

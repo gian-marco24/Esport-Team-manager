@@ -132,21 +132,21 @@ export const AssignRosterModal: React.FC<AssignRosterModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-lg bg-[#140b21] border border-[#522B80] rounded-2xl shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-lg bg-[#120E14] border border-[#8C124A] rounded-2xl shadow-2xl overflow-hidden">
         {/* Modal Header */}
-        <div className="p-5 border-b border-[#26143E] flex items-center justify-between bg-[#1d0f30]">
+        <div className="p-5 border-b border-[#24111D] flex items-center justify-between bg-[#1F1221]">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-full bg-[#522B80] border border-[#8B44F7]/40 flex items-center justify-center text-white font-bold">
+            <div className="w-10 h-10 rounded-full bg-[#8C124A] border border-[#E6196A]/40 flex items-center justify-center text-white font-bold">
               {member.displayName.charAt(0).toUpperCase()}
             </div>
             <div>
               <h3 className="text-lg font-black text-white">{member.displayName}</h3>
-              <p className="text-xs text-[#E2B86E] font-semibold">Rol de equipo: {member.teamRole}</p>
+              <p className="text-xs text-[#FF5C9E] font-semibold">Rol de equipo: {member.teamRole}</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-[#26143E] transition-colors"
+            className="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-[#24111D] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -188,7 +188,7 @@ export const AssignRosterModal: React.FC<AssignRosterModalProps> = ({
               </div>
 
               {assignments.length === 0 ? (
-                <div className="p-4 bg-[#180d29]/60 border border-dashed border-[#522B80] rounded-xl text-center text-xs text-gray-400">
+                <div className="p-4 bg-[#18121B]/60 border border-dashed border-[#8C124A] rounded-xl text-center text-xs text-gray-400">
                   Sin escuadra asignada. Haz clic en "Asignar a Roster" arriba para vincular a un roster competitivo.
                 </div>
               ) : (
@@ -196,7 +196,7 @@ export const AssignRosterModal: React.FC<AssignRosterModalProps> = ({
                   {assignments.map((asg, index) => (
                     <div
                       key={index}
-                      className="p-3.5 bg-[#180d29] border border-[#522B80]/60 rounded-xl space-y-3"
+                      className="p-3.5 bg-[#18121B] border border-[#8C124A]/60 rounded-xl space-y-3"
                     >
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <Select
@@ -205,7 +205,7 @@ export const AssignRosterModal: React.FC<AssignRosterModalProps> = ({
                           onChange={(e) => handleUpdateAssignmentRoster(index, e.target.value)}
                         >
                           {rosters.map((r) => (
-                            <option key={r.id} value={r.id} className="bg-[#140b21] text-white">
+                            <option key={r.id} value={r.id} className="bg-[#120E14] text-white">
                               {r.name} ({r.game})
                             </option>
                           ))}
@@ -223,13 +223,13 @@ export const AssignRosterModal: React.FC<AssignRosterModalProps> = ({
                         >
                           {role === 'Player' &&
                             PLAYER_SUBROLES.map((sr) => (
-                              <option key={sr} value={sr} className="bg-[#140b21] text-white">
+                              <option key={sr} value={sr} className="bg-[#120E14] text-white">
                                 {sr}
                               </option>
                             ))}
                           {role === 'Coach' &&
                             COACH_SUBROLES.map((sr) => (
-                              <option key={sr} value={sr} className="bg-[#140b21] text-white">
+                              <option key={sr} value={sr} className="bg-[#120E14] text-white">
                                 {sr} {sr === 'Head coach' ? '(Único por Roster)' : ''}
                               </option>
                             ))}
@@ -237,22 +237,22 @@ export const AssignRosterModal: React.FC<AssignRosterModalProps> = ({
                             <>
                               <optgroup label="Cuerpo Técnico / Coaches">
                                 {COACH_SUBROLES.map((sr) => (
-                                  <option key={sr} value={sr} className="bg-[#140b21] text-white">
+                                  <option key={sr} value={sr} className="bg-[#120E14] text-white">
                                     {sr}
                                   </option>
                                 ))}
                               </optgroup>
                               <optgroup label="Jugadores">
                                 {PLAYER_SUBROLES.map((sr) => (
-                                  <option key={sr} value={sr} className="bg-[#140b21] text-white">
+                                  <option key={sr} value={sr} className="bg-[#120E14] text-white">
                                     {sr}
                                   </option>
                                 ))}
                               </optgroup>
                               <optgroup label="Staff & Gestión">
-                                <option value="Head coach" className="bg-[#140b21] text-white">Coach / Entrenador</option>
-                                <option value="Manager deportivo" className="bg-[#140b21] text-white">Manager deportivo</option>
-                                <option value="Staff" className="bg-[#140b21] text-white">Staff de Roster</option>
+                                <option value="Head coach" className="bg-[#120E14] text-white">Coach / Entrenador</option>
+                                <option value="Manager deportivo" className="bg-[#120E14] text-white">Manager deportivo</option>
+                                <option value="Staff" className="bg-[#120E14] text-white">Staff de Roster</option>
                               </optgroup>
                             </>
                           )}
@@ -285,7 +285,7 @@ export const AssignRosterModal: React.FC<AssignRosterModalProps> = ({
             >
               <option value="">Sin función específica</option>
               {MANAGER_SUBROLES.map((sr) => (
-                <option key={sr} value={sr} className="bg-[#140b21] text-white">
+                <option key={sr} value={sr} className="bg-[#120E14] text-white">
                   {sr}
                 </option>
               ))}
@@ -301,7 +301,7 @@ export const AssignRosterModal: React.FC<AssignRosterModalProps> = ({
             >
               <option value="">Sin función específica</option>
               {STAFF_SUBROLES.map((sr) => (
-                <option key={sr} value={sr} className="bg-[#140b21] text-white">
+                <option key={sr} value={sr} className="bg-[#120E14] text-white">
                   {sr}
                 </option>
               ))}
@@ -310,7 +310,7 @@ export const AssignRosterModal: React.FC<AssignRosterModalProps> = ({
 
           {/* Creador de contenido info */}
           {role === 'Creador de contenido' && (
-            <p className="text-xs text-gray-400 bg-[#180d29] p-3 rounded-xl border border-[#522B80]/40">
+            <p className="text-xs text-gray-400 bg-[#18121B] p-3 rounded-xl border border-[#8C124A]/40">
               Los Creadores de contenido forman parte de la plantilla general del equipo sin pertenecer a un roster competitivo específico.
             </p>
           )}
@@ -318,7 +318,7 @@ export const AssignRosterModal: React.FC<AssignRosterModalProps> = ({
           {/* CEO info and title */}
           {role === 'CEO' && (
             <div className="p-3 bg-amber-950/30 rounded-xl border border-amber-500/30 space-y-2">
-              <div className="flex items-center space-x-2 text-xs text-[#E2B86E] font-semibold">
+              <div className="flex items-center space-x-2 text-xs text-[#FF5C9E] font-semibold">
                 <Crown className="w-4 h-4 text-amber-400 shrink-0" />
                 <span>Privilegios de CEO & Fundador</span>
               </div>

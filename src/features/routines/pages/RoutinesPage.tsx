@@ -97,7 +97,7 @@ export const RoutinesPage: React.FC = () => {
       try {
         const [fetchedRoutines, fetchedMembers] = await Promise.all([
           routinesService.getRoutines(),
-          teamService.getMembers(user?.teamId || 'urs-gamara'),
+          teamService.getMembers(user?.teamId || 'completos-gaming'),
         ]);
 
         if (!isMounted) return;
@@ -273,7 +273,7 @@ export const RoutinesPage: React.FC = () => {
         </div>
         <h2 className="text-xl font-bold text-white mb-2">Módulo Restringido</h2>
         <p className="text-sm text-gray-400 max-w-md">
-          El módulo de Check-in de Rutina está disponible exclusivamente para Jugadores, Coaches, CEOs y Managers de URS Gamara.
+          El módulo de Check-in de Rutina está disponible exclusivamente para Jugadores, Coaches, CEOs y Managers de COMPLETOS GAMING.
         </p>
       </div>
     );
@@ -282,12 +282,12 @@ export const RoutinesPage: React.FC = () => {
   return (
     <div className="space-y-6 w-full pb-12 animate-fade-in">
       {/* Top Header Banner */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-[#1E0F35] via-[#26143E] to-[#140b21] border border-[#522B80]/60 rounded-2xl p-6 sm:p-8 shadow-2xl">
-        <div className="absolute -right-12 -top-12 w-64 h-64 bg-[#8B44F7]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="relative overflow-hidden bg-gradient-to-r from-[#201222] via-[#24111D] to-[#120E14] border border-[#8C124A]/60 rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <div className="absolute -right-12 -top-12 w-64 h-64 bg-[#E6196A]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div className="space-y-1.5">
             <div className="flex items-center space-x-2">
-              <div className="p-2.5 rounded-xl bg-[#522B80]/60 border border-[#E2B86E]/40 text-[#E2B86E]">
+              <div className="p-2.5 rounded-xl bg-[#8C124A]/60 border border-[#FF5C9E]/40 text-[#FF5C9E]">
                 <Dumbbell className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <Badge variant="gold" className="text-xs font-black uppercase tracking-wider">
@@ -298,7 +298,7 @@ export const RoutinesPage: React.FC = () => {
               Check-in de Rutina
             </h1>
             <p className="text-sm text-gray-300 max-w-3xl">
-              Visualiza las rutinas oficiales de URS Gamara, reproduce los entrenamientos guiados y registra tu progreso diario en la plantilla estilo Excel.
+              Visualiza las rutinas oficiales de COMPLETOS GAMING, reproduce los entrenamientos guiados y registra tu progreso diario en la plantilla estilo Excel.
             </p>
           </div>
 
@@ -308,7 +308,7 @@ export const RoutinesPage: React.FC = () => {
                 variant="gold"
                 onClick={handleOpenCreateModal}
                 leftIcon={<Plus className="w-4.5 h-4.5" />}
-                className="text-sm font-bold shadow-lg shadow-[#E2B86E]/20"
+                className="text-sm font-bold shadow-lg shadow-[#FF5C9E]/20"
               >
                 Nueva Rutina
               </Button>
@@ -321,7 +321,7 @@ export const RoutinesPage: React.FC = () => {
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
           <div className="flex items-center space-x-2">
-            <Sparkles className="w-4 h-4 text-[#E2B86E]" />
+            <Sparkles className="w-4 h-4 text-[#FF5C9E]" />
             <h2 className="text-sm font-bold text-white uppercase tracking-wider">
               Rutinas Disponibles
             </h2>
@@ -351,13 +351,13 @@ export const RoutinesPage: React.FC = () => {
       <div className="space-y-3 pt-2">
         <div className="flex items-center justify-between px-1">
           <div className="flex items-center space-x-2">
-            <Layers className="w-4 h-4 text-[#8B44F7]" />
+            <Layers className="w-4 h-4 text-[#E6196A]" />
             <h2 className="text-sm font-bold text-white uppercase tracking-wider">
               Planilla de Seguimiento Mensual
             </h2>
           </div>
           {isCoachOrManagerView && (
-            <span className="text-xs text-[#E2B86E] flex items-center space-x-1 font-medium">
+            <span className="text-xs text-[#FF5C9E] flex items-center space-x-1 font-medium">
               <span>Panel de Coach / CEO</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </span>
@@ -378,8 +378,8 @@ export const RoutinesPage: React.FC = () => {
             {/* Right Excel Sheet Check-in Grid */}
             <div className="lg:col-span-8 xl:col-span-9 min-w-0">
               {isGridLoading ? (
-                <div className="bg-[#140b21] border border-[#26143E] rounded-2xl p-12 flex flex-col items-center justify-center space-y-3">
-                  <div className="w-8 h-8 border-2 border-[#8B44F7] border-t-transparent rounded-full animate-spin" />
+                <div className="bg-[#120E14] border border-[#24111D] rounded-2xl p-12 flex flex-col items-center justify-center space-y-3">
+                  <div className="w-8 h-8 border-2 border-[#E6196A] border-t-transparent rounded-full animate-spin" />
                   <p className="text-xs text-gray-400">Cargando check-ins del jugador...</p>
                 </div>
               ) : (
@@ -402,8 +402,8 @@ export const RoutinesPage: React.FC = () => {
           /* Player View: Full width check-in grid */
           <div className="w-full min-w-0">
             {isGridLoading ? (
-              <div className="bg-[#140b21] border border-[#26143E] rounded-2xl p-12 flex flex-col items-center justify-center space-y-3">
-                <div className="w-8 h-8 border-2 border-[#8B44F7] border-t-transparent rounded-full animate-spin" />
+              <div className="bg-[#120E14] border border-[#24111D] rounded-2xl p-12 flex flex-col items-center justify-center space-y-3">
+                <div className="w-8 h-8 border-2 border-[#E6196A] border-t-transparent rounded-full animate-spin" />
                 <p className="text-xs text-gray-400">Cargando tu progreso mensual...</p>
               </div>
             ) : (

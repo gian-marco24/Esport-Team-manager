@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, ShieldPlus, Trophy, Info, AlertCircle, Upload, Image as ImageIcon, Trash2 } from 'lucide-react';
 import { teamService } from '../services/teamService';
 import { GAME_PRESETS } from '../types';
-import { URS_GAMARA_TEAM } from '../config/currentTeam.config';
+import { COMPLETOS_GAMING_TEAM } from '../config/currentTeam.config';
 import { uploadImageToBackend } from '../../scrims-tournaments/services/uploadService';
 import { Input } from '../../../components/ui/Input';
 import { Select } from '../../../components/ui/Select';
@@ -69,10 +69,10 @@ export const CreateRosterModal: React.FC<CreateRosterModalProps> = ({
     setIsSubmitting(true);
 
     try {
-      const defaultName = `${URS_GAMARA_TEAM.name} - ${currentGamePreset.name}`;
+      const defaultName = `${COMPLETOS_GAMING_TEAM.name} - ${currentGamePreset.name}`;
       const finalName = customName.trim() ? customName.trim() : defaultName;
 
-      await teamService.createRoster(URS_GAMARA_TEAM.id, {
+      await teamService.createRoster(COMPLETOS_GAMING_TEAM.id, {
         name: finalName,
         game: currentGamePreset.name,
         maxMainPlayers,
@@ -90,11 +90,11 @@ export const CreateRosterModal: React.FC<CreateRosterModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-lg bg-[#140b21] border border-[#522B80] rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div className="relative w-full max-w-lg bg-[#120E14] border border-[#8C124A] rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
         {/* Header */}
-        <div className="p-5 border-b border-[#26143E] flex items-center justify-between bg-[#1d0f30]">
+        <div className="p-5 border-b border-[#24111D] flex items-center justify-between bg-[#1F1221]">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-[#522B80]/60 border border-[#8B44F7]/40 flex items-center justify-center text-[#E2B86E]">
+            <div className="w-10 h-10 rounded-xl bg-[#8C124A]/60 border border-[#E6196A]/40 flex items-center justify-center text-[#FF5C9E]">
               <ShieldPlus className="w-5 h-5" />
             </div>
             <div>
@@ -104,7 +104,7 @@ export const CreateRosterModal: React.FC<CreateRosterModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-[#26143E] transition-colors"
+            className="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-[#24111D] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -121,12 +121,12 @@ export const CreateRosterModal: React.FC<CreateRosterModalProps> = ({
 
           <Select
             label="Juego / E-Sport"
-            leftIcon={<Trophy className="w-4 h-4 text-[#E2B86E]" />}
+            leftIcon={<Trophy className="w-4 h-4 text-[#FF5C9E]" />}
             value={selectedGameId}
             onChange={(e) => setSelectedGameId(e.target.value)}
           >
             {GAME_PRESETS.map((preset) => (
-              <option key={preset.id} value={preset.id} className="bg-[#140b21] text-white">
+              <option key={preset.id} value={preset.id} className="bg-[#120E14] text-white">
                 {preset.name} ({preset.defaultMainPlayers} Titulares)
               </option>
             ))}
@@ -135,24 +135,24 @@ export const CreateRosterModal: React.FC<CreateRosterModalProps> = ({
           <Input
             label="Nombre del Roster (Opcional)"
             type="text"
-            placeholder={`Por defecto: "${URS_GAMARA_TEAM.name} - ${currentGamePreset.name}"`}
+            placeholder={`Por defecto: "${COMPLETOS_GAMING_TEAM.name} - ${currentGamePreset.name}"`}
             value={customName}
             onChange={(e) => setCustomName(e.target.value)}
             helperText="Si lo dejas en blanco se usará el formato predefinido: El equipo - Juego"
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="p-3 bg-[#26143E]/50 border border-[#8B44F7]/20 rounded-xl space-y-1">
+            <div className="p-3 bg-[#24111D]/50 border border-[#E6196A]/20 rounded-xl space-y-1">
               <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Titulares</span>
-              <span className="text-lg font-black text-[#E2B86E]">{maxMainPlayers} Jugadores</span>
+              <span className="text-lg font-black text-[#FF5C9E]">{maxMainPlayers} Jugadores</span>
             </div>
 
-            <div className="p-3 bg-[#26143E]/50 border border-[#8B44F7]/20 rounded-xl space-y-1">
+            <div className="p-3 bg-[#24111D]/50 border border-[#E6196A]/20 rounded-xl space-y-1">
               <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Suplentes Max</span>
-              <span className="text-lg font-black text-purple-300">Hasta 3</span>
+              <span className="text-lg font-black text-pink-300">Hasta 3</span>
             </div>
 
-            <div className="p-3 bg-[#26143E]/50 border border-[#8B44F7]/20 rounded-xl space-y-1">
+            <div className="p-3 bg-[#24111D]/50 border border-[#E6196A]/20 rounded-xl space-y-1">
               <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Coaches Max</span>
               <span className="text-lg font-black text-amber-300">0 a 3</span>
             </div>
@@ -176,9 +176,9 @@ export const CreateRosterModal: React.FC<CreateRosterModalProps> = ({
             </label>
 
             {logoUrl ? (
-              <div className="p-3 bg-[#180d29] border border-[#8B44F7]/40 rounded-xl flex items-center justify-between">
+              <div className="p-3 bg-[#18121B] border border-[#E6196A]/40 rounded-xl flex items-center justify-between">
                 <div className="flex items-center space-x-3">
-                  <img src={logoUrl} alt="Preview Logo" className="w-12 h-12 rounded-xl object-contain bg-[#0D0914] p-1 border border-[#522B80]" />
+                  <img src={logoUrl} alt="Preview Logo" className="w-12 h-12 rounded-xl object-contain bg-[#0A090C] p-1 border border-[#8C124A]" />
                   <div>
                     <span className="text-xs font-bold text-emerald-400 flex items-center gap-1">
                       <ImageIcon className="w-3.5 h-3.5" /> Logo procesado
@@ -198,8 +198,8 @@ export const CreateRosterModal: React.FC<CreateRosterModalProps> = ({
                 </Button>
               </div>
             ) : (
-              <label className="border-2 border-dashed border-[#522B80]/80 hover:border-[#8B44F7] bg-[#180d29]/60 hover:bg-[#180d29] rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer transition-colors group">
-                <Upload className="w-6 h-6 text-[#E2B86E] mb-2 group-hover:scale-110 transition-transform" />
+              <label className="border-2 border-dashed border-[#8C124A]/80 hover:border-[#E6196A] bg-[#18121B]/60 hover:bg-[#18121B] rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer transition-colors group">
+                <Upload className="w-6 h-6 text-[#FF5C9E] mb-2 group-hover:scale-110 transition-transform" />
                 <span className="text-xs font-bold text-white">
                   {isUploading ? 'Procesando y subiendo logo...' : 'Seleccionar imagen para el Roster'}
                 </span>
@@ -215,8 +215,8 @@ export const CreateRosterModal: React.FC<CreateRosterModalProps> = ({
             )}
           </div>
 
-          <div className="p-3 bg-[#1d0f30] border border-[#522B80]/40 rounded-xl text-xs text-gray-400 flex items-start space-x-2">
-            <Info className="w-4 h-4 text-[#8B44F7] shrink-0 mt-0.5" />
+          <div className="p-3 bg-[#1F1221] border border-[#8C124A]/40 rounded-xl text-xs text-gray-400 flex items-start space-x-2">
+            <Info className="w-4 h-4 text-[#E6196A] shrink-0 mt-0.5" />
             <span>
               Una vez creado, podrás asignar jugadores titulares, suplentes, Head Coach y coaches asistentes desde la tabla de integrantes.
             </span>

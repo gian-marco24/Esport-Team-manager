@@ -53,14 +53,14 @@ export const RosterDetailModal: React.FC<RosterDetailModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-2xl bg-[#140b21] border border-[#522B80] rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div className="relative w-full max-w-2xl bg-[#120E14] border border-[#8C124A] rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
         {/* Modal Header */}
-        <div className="p-6 border-b border-[#26143E] flex items-center justify-between bg-gradient-to-r from-[#1d0f30] via-[#26143E]/50 to-[#1d0f30]">
+        <div className="p-6 border-b border-[#24111D] flex items-center justify-between bg-gradient-to-r from-[#1F1221] via-[#24111D]/50 to-[#1F1221]">
           <div className="flex items-center space-x-4">
             <img
               src={roster.logoUrl || '/logo.png'}
               alt={roster.name}
-              className="w-14 h-14 rounded-2xl object-contain bg-[#140b21] p-1 border border-[#8B44F7]/50 shadow-lg"
+              className="w-14 h-14 rounded-2xl object-contain bg-[#120E14] p-1 border border-[#E6196A]/50 shadow-lg"
             />
             <div>
               <div className="flex items-center space-x-2">
@@ -69,7 +69,7 @@ export const RosterDetailModal: React.FC<RosterDetailModalProps> = ({
                   {isComplete ? 'Completo' : 'Incompleto'}
                 </Badge>
               </div>
-              <p className="text-xs text-[#8B44F7] font-semibold flex items-center space-x-1.5 mt-0.5">
+              <p className="text-xs text-[#E6196A] font-semibold flex items-center space-x-1.5 mt-0.5">
                 <Gamepad2 className="w-3.5 h-3.5" />
                 <span>Escuadra oficial de {roster.game}</span>
               </p>
@@ -78,7 +78,7 @@ export const RosterDetailModal: React.FC<RosterDetailModalProps> = ({
 
           <button
             onClick={onClose}
-            className="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-[#26143E] transition-colors"
+            className="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-[#24111D] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -88,7 +88,7 @@ export const RosterDetailModal: React.FC<RosterDetailModalProps> = ({
         <div className="p-6 overflow-y-auto space-y-6 flex-1">
           {/* Summary Person Icon Indicators Grid */}
           <div className="grid grid-cols-3 gap-3">
-            <div className="p-3 bg-[#180d29] border border-[#522B80]/40 rounded-xl flex flex-col items-center justify-center space-y-1.5">
+            <div className="p-3 bg-[#18121B] border border-[#8C124A]/40 rounded-xl flex flex-col items-center justify-center space-y-1.5">
               <span className="text-[10px] text-gray-400 uppercase font-bold tracking-wider block">
                 Titulares ({mainPlayers.length}/{roster.maxMainPlayers})
               </span>
@@ -102,29 +102,29 @@ export const RosterDetailModal: React.FC<RosterDetailModalProps> = ({
               />
             </div>
 
-            <div className="p-3 bg-[#180d29] border border-[#522B80]/40 rounded-xl flex flex-col items-center justify-center space-y-1.5">
-              <span className="text-[10px] text-purple-300 uppercase font-bold tracking-wider block">
+            <div className="p-3 bg-[#18121B] border border-[#8C124A]/40 rounded-xl flex flex-col items-center justify-center space-y-1.5">
+              <span className="text-[10px] text-pink-300 uppercase font-bold tracking-wider block">
                 Suplentes ({substitutePlayers.length}/{roster.maxSubstitutes})
               </span>
               <PersonIconsIndicator
                 total={roster.maxSubstitutes}
                 count={substitutePlayers.length}
-                activeColorClass="text-purple-300 drop-shadow-[0_0_6px_rgba(168,85,247,0.7)]"
-                inactiveColorClass="text-purple-950/40"
+                activeColorClass="text-pink-300 drop-shadow-[0_0_6px_rgba(244, 63, 133,0.7)]"
+                inactiveColorClass="text-pink-950/40"
                 iconSizeClass="w-4 h-4"
                 gapClass="space-x-1"
               />
             </div>
 
-            <div className="p-3 bg-[#180d29] border border-[#522B80]/40 rounded-xl flex flex-col items-center justify-center space-y-1.5">
-              <span className="text-[10px] text-[#E2B86E] uppercase font-bold tracking-wider block">
+            <div className="p-3 bg-[#18121B] border border-[#8C124A]/40 rounded-xl flex flex-col items-center justify-center space-y-1.5">
+              <span className="text-[10px] text-[#FF5C9E] uppercase font-bold tracking-wider block">
                 Coaches ({coaches.length}/{roster.maxCoaches})
               </span>
               <PersonIconsIndicator
                 total={roster.maxCoaches}
                 count={coaches.length}
-                activeColorClass="text-[#E2B86E] drop-shadow-[0_0_8px_rgba(226,184,110,0.7)]"
-                inactiveColorClass="text-[#E2B86E]/20"
+                activeColorClass="text-[#FF5C9E] drop-shadow-[0_0_8px_rgba(255, 92, 158,0.7)]"
+                inactiveColorClass="text-[#FF5C9E]/20"
                 iconSizeClass="w-4 h-4"
                 gapClass="space-x-1"
               />
@@ -133,19 +133,19 @@ export const RosterDetailModal: React.FC<RosterDetailModalProps> = ({
 
           {/* Cuerpo Técnico / Coaches Section */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-[#E2B86E] uppercase tracking-wider flex items-center space-x-2">
+            <h4 className="text-xs font-bold text-[#FF5C9E] uppercase tracking-wider flex items-center space-x-2">
               <Crown className="w-4 h-4 text-amber-400" />
               <span>Cuerpo Técnico (Coaches & Analistas)</span>
             </h4>
 
             {coaches.length === 0 ? (
-              <p className="text-xs text-gray-500 italic p-3 bg-[#180d29]/40 rounded-xl border border-dashed border-[#26143E]">
+              <p className="text-xs text-gray-500 italic p-3 bg-[#18121B]/40 rounded-xl border border-dashed border-[#24111D]">
                 No hay coaches o analistas asignados a esta escuadra aún.
               </p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {headCoach && (
-                  <div className="p-3.5 bg-gradient-to-r from-amber-950/40 to-[#180d29] border border-amber-500/50 rounded-xl flex items-center space-x-3 shadow-md">
+                  <div className="p-3.5 bg-gradient-to-r from-amber-950/40 to-[#18121B] border border-amber-500/50 rounded-xl flex items-center space-x-3 shadow-md">
                     <div className="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400 flex items-center justify-center font-bold text-amber-300">
                       <Crown className="w-5 h-5 text-amber-400" />
                     </div>
@@ -162,9 +162,9 @@ export const RosterDetailModal: React.FC<RosterDetailModalProps> = ({
                 {otherCoaches.map((item) => (
                   <div
                     key={`${item.member.id}-${item.subrole}`}
-                    className="p-3 bg-[#180d29] border border-[#522B80]/40 rounded-xl flex items-center space-x-3"
+                    className="p-3 bg-[#18121B] border border-[#8C124A]/40 rounded-xl flex items-center space-x-3"
                   >
-                    <div className="w-9 h-9 rounded-full bg-[#522B80] border border-[#8B44F7]/30 flex items-center justify-center text-purple-300 font-bold text-xs">
+                    <div className="w-9 h-9 rounded-full bg-[#8C124A] border border-[#E6196A]/30 flex items-center justify-center text-pink-300 font-bold text-xs">
                       {item.member.displayName.charAt(0).toUpperCase()}
                     </div>
                     <div>
@@ -181,13 +181,13 @@ export const RosterDetailModal: React.FC<RosterDetailModalProps> = ({
 
           {/* Main Players Section */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-[#E2B86E] uppercase tracking-wider flex items-center space-x-2">
-              <Users className="w-4 h-4 text-[#8B44F7]" />
+            <h4 className="text-xs font-bold text-[#FF5C9E] uppercase tracking-wider flex items-center space-x-2">
+              <Users className="w-4 h-4 text-[#E6196A]" />
               <span>Jugadores Titulares ({mainPlayers.length}/{roster.maxMainPlayers})</span>
             </h4>
 
             {mainPlayers.length === 0 ? (
-              <p className="text-xs text-gray-500 italic p-3 bg-[#180d29]/40 rounded-xl border border-dashed border-[#26143E]">
+              <p className="text-xs text-gray-500 italic p-3 bg-[#18121B]/40 rounded-xl border border-dashed border-[#24111D]">
                 Sin jugadores titulares asignados.
               </p>
             ) : (
@@ -195,10 +195,10 @@ export const RosterDetailModal: React.FC<RosterDetailModalProps> = ({
                 {mainPlayers.map((item) => (
                   <div
                     key={item.member.id}
-                    className="p-3 bg-[#180d29] border border-[#522B80]/40 rounded-xl flex items-center justify-between"
+                    className="p-3 bg-[#18121B] border border-[#8C124A]/40 rounded-xl flex items-center justify-between"
                   >
                     <div className="flex items-center space-x-3">
-                      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#8B44F7] to-[#522B80] flex items-center justify-center text-white font-bold text-xs shadow">
+                      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#E6196A] to-[#8C124A] flex items-center justify-center text-white font-bold text-xs shadow">
                         {item.member.displayName.charAt(0).toUpperCase()}
                       </div>
                       <div>
@@ -217,13 +217,13 @@ export const RosterDetailModal: React.FC<RosterDetailModalProps> = ({
 
           {/* Substitute Players Section */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-purple-300 uppercase tracking-wider flex items-center space-x-2">
-              <UserCheck className="w-4 h-4 text-purple-400" />
+            <h4 className="text-xs font-bold text-pink-300 uppercase tracking-wider flex items-center space-x-2">
+              <UserCheck className="w-4 h-4 text-pink-400" />
               <span>Jugadores Suplentes ({substitutePlayers.length}/{roster.maxSubstitutes})</span>
             </h4>
 
             {substitutePlayers.length === 0 ? (
-              <p className="text-xs text-gray-500 italic p-3 bg-[#180d29]/40 rounded-xl border border-dashed border-[#26143E]">
+              <p className="text-xs text-gray-500 italic p-3 bg-[#18121B]/40 rounded-xl border border-dashed border-[#24111D]">
                 Sin suplentes asignados.
               </p>
             ) : (
@@ -231,10 +231,10 @@ export const RosterDetailModal: React.FC<RosterDetailModalProps> = ({
                 {substitutePlayers.map((item) => (
                   <div
                     key={item.member.id}
-                    className="p-3 bg-[#180d29] border border-[#522B80]/40 rounded-xl flex items-center justify-between"
+                    className="p-3 bg-[#18121B] border border-[#8C124A]/40 rounded-xl flex items-center justify-between"
                   >
                     <div className="flex items-center space-x-3">
-                      <div className="w-9 h-9 rounded-full bg-[#26143E] border border-[#8B44F7]/30 flex items-center justify-center text-gray-300 font-bold text-xs">
+                      <div className="w-9 h-9 rounded-full bg-[#24111D] border border-[#E6196A]/30 flex items-center justify-center text-gray-300 font-bold text-xs">
                         {item.member.displayName.charAt(0).toUpperCase()}
                       </div>
                       <div>
@@ -253,7 +253,7 @@ export const RosterDetailModal: React.FC<RosterDetailModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 border-t border-[#26143E] bg-[#140b21] flex justify-between items-center">
+        <div className="p-4 border-t border-[#24111D] bg-[#120E14] flex justify-between items-center">
           {isCeo ? (
             <Button
               variant="danger"

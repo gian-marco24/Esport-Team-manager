@@ -19,7 +19,7 @@ export const LoginForm: React.FC = () => {
       <Input
         label="Correo Electrónico"
         type="email"
-        placeholder="jugador@ursgamara.gg"
+        placeholder="jugador@completosgaming.gg"
         leftIcon={<Mail className="w-4 h-4" />}
         error={errors.email?.message}
         {...register('email')}
@@ -38,12 +38,12 @@ export const LoginForm: React.FC = () => {
         <label className="flex items-center space-x-2 cursor-pointer">
           <input
             type="checkbox"
-            className="rounded border-[#522B80] bg-[#180d29] text-[#8B44F7] focus:ring-[#8B44F7]"
+            className="rounded border-[#8C124A] bg-[#18121B] text-[#E6196A] focus:ring-[#E6196A]"
             {...register('rememberMe')}
           />
           <span>Recordarme</span>
         </label>
-        <a href="#forgot" className="text-[#E2B86E] hover:underline font-medium">
+        <a href="#forgot" className="text-[#FF5C9E] hover:underline font-medium">
           ¿Olvidaste tu contraseña?
         </a>
       </div>

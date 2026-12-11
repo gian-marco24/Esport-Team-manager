@@ -21,7 +21,7 @@ import {
 import { matchService } from '../services/matchService';
 import type { Match, MatchMapResult, MatchPlayerStats } from '../types';
 import { teamService } from '../../teams/services/teamService';
-import { URS_GAMARA_TEAM } from '../../teams/config/currentTeam.config';
+import { COMPLETOS_GAMING_TEAM } from '../../teams/config/currentTeam.config';
 import type { TeamMember } from '../../teams/types';
 import { valorantApiService, type ValorantAgent, type ValorantMapData } from '../../../services/valorantApiService';
 import { statsCalculationService, type PlayerMapComparison } from '../../stats-analytics/services/statsCalculationService';
@@ -53,7 +53,7 @@ export const MatchStatsDetailPage: React.FC = () => {
         const [targetMatch, matchesList, members, agents, maps] = await Promise.all([
           matchService.getMatchById(id),
           matchService.getMatches(),
-          teamService.getMembers(URS_GAMARA_TEAM.id),
+          teamService.getMembers(COMPLETOS_GAMING_TEAM.id),
           valorantApiService.getAgents(),
           valorantApiService.getMaps(),
         ]);
@@ -172,19 +172,19 @@ export const MatchStatsDetailPage: React.FC = () => {
   return (
     <div className="space-y-6 animate-fadeIn pb-12">
       {/* Header & Back Action */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#26143E] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#24111D] pb-5">
         <div className="space-y-1.5">
           <div className="flex items-center space-x-3">
             <Link
               to="/dashboard/scrims"
-              className="p-2 2xl:p-2.5 rounded-xl bg-[#180d29] hover:bg-[#26143E] text-gray-300 hover:text-white transition-colors border border-[#522B80]/40 shadow-sm"
+              className="p-2 2xl:p-2.5 rounded-xl bg-[#18121B] hover:bg-[#24111D] text-gray-300 hover:text-white transition-colors border border-[#8C124A]/40 shadow-sm"
               title="Volver a lista de partidos"
             >
               <ArrowLeft className="w-5 h-5" />
             </Link>
             <h1 className="text-2xl sm:text-3xl 2xl:text-4xl font-black text-white tracking-wide flex items-center gap-2.5">
               <span>AnÃƒÂ¡lisis de EstadÃƒÂ­sticas del Partido</span>
-              <Sparkles className="w-6 h-6 2xl:w-7 2xl:h-7 text-[#E2B86E]" />
+              <Sparkles className="w-6 h-6 2xl:w-7 2xl:h-7 text-[#FF5C9E]" />
             </h1>
           </div>
           <p className="text-sm 2xl:text-base text-gray-300">
@@ -196,7 +196,7 @@ export const MatchStatsDetailPage: React.FC = () => {
 
         <div className="flex items-center space-x-3">
           <Link to={`/dashboard/scrims/edit/${match.id}`}>
-            <Button variant="outline" size="md" className="px-4 py-2.5 2xl:px-5 2xl:py-3 text-sm 2xl:text-base font-bold shadow-md" leftIcon={<Edit3 className="w-4 h-4 2xl:w-5 2xl:h-5 text-[#E2B86E]" />}>
+            <Button variant="outline" size="md" className="px-4 py-2.5 2xl:px-5 2xl:py-3 text-sm 2xl:text-base font-bold shadow-md" leftIcon={<Edit3 className="w-4 h-4 2xl:w-5 2xl:h-5 text-[#FF5C9E]" />}>
               Editar Partido / Cargar Stats
             </Button>
           </Link>
@@ -206,7 +206,7 @@ export const MatchStatsDetailPage: React.FC = () => {
       {/* Match Overview Banner */}
       <Card
         glow={match.type === 'tournament' ? 'gold' : 'purple'}
-        className="p-6 2xl:p-8 relative overflow-hidden bg-gradient-to-r from-[#140b21] via-[#1a0f2e] to-[#140b21] rounded-2xl"
+        className="p-6 2xl:p-8 relative overflow-hidden bg-gradient-to-r from-[#120E14] via-[#1B121E] to-[#120E14] rounded-2xl"
       >
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 relative z-10">
           <div className="space-y-2.5">
@@ -215,33 +215,33 @@ export const MatchStatsDetailPage: React.FC = () => {
                 {match.type === 'tournament' ? 'Torneo Oficial' : isTryout ? 'Tryouts' : 'Scrim'}
               </Badge>
               <span className="text-sm 2xl:text-base text-gray-300 flex items-center gap-1.5 font-medium">
-                <Calendar className="w-4 h-4 2xl:w-5 2xl:h-5 text-[#E2B86E]" /> {match.date}
+                <Calendar className="w-4 h-4 2xl:w-5 2xl:h-5 text-[#FF5C9E]" /> {match.date}
               </span>
               {match.game && (
-                <span className="text-xs 2xl:text-sm px-2.5 py-1 bg-[#26143E] text-[#E2B86E] rounded-lg font-bold border border-[#522B80]/40">
+                <span className="text-xs 2xl:text-sm px-2.5 py-1 bg-[#24111D] text-[#FF5C9E] rounded-lg font-bold border border-[#8C124A]/40">
                   {match.game}
                 </span>
               )}
             </div>
 
             {match.type === 'tournament' && match.tournamentName && (
-              <h3 className="text-base 2xl:text-lg font-bold text-[#E2B86E] flex items-center gap-2 pt-1">
-                <Trophy className="w-5 h-5 text-[#E2B86E] shrink-0" />
+              <h3 className="text-base 2xl:text-lg font-bold text-[#FF5C9E] flex items-center gap-2 pt-1">
+                <Trophy className="w-5 h-5 text-[#FF5C9E] shrink-0" />
                 <span>{match.tournamentName}</span>
               </h3>
             )}
           </div>
 
           {/* Versus Banner */}
-          <div className="flex items-center space-x-5 bg-[#0D0914]/90 p-4 px-7 2xl:p-5 2xl:px-8 rounded-2xl border border-[#522B80]/50 shadow-2xl self-start lg:self-auto">
+          <div className="flex items-center space-x-5 bg-[#0A090C]/90 p-4 px-7 2xl:p-5 2xl:px-8 rounded-2xl border border-[#8C124A]/50 shadow-2xl self-start lg:self-auto">
             <div className="text-right min-w-[110px] 2xl:min-w-[130px]">
-              <p className="text-sm 2xl:text-base font-extrabold text-white truncate">{URS_GAMARA_TEAM.name}</p>
-              <p className="text-3xl sm:text-4xl 2xl:text-5xl font-black text-[#E2B86E] tracking-tight">
+              <p className="text-sm 2xl:text-base font-extrabold text-white truncate">{COMPLETOS_GAMING_TEAM.name}</p>
+              <p className="text-3xl sm:text-4xl 2xl:text-5xl font-black text-[#FF5C9E] tracking-tight">
                 {match.overallScore.split('-')[0]?.trim() || '0'}
               </p>
             </div>
 
-            <div className="px-3 py-1.5 bg-[#26143E] text-[#8B44F7] font-black text-xs 2xl:text-sm rounded-xl border border-[#8B44F7]/40 shadow-inner">
+            <div className="px-3 py-1.5 bg-[#24111D] text-[#E6196A] font-black text-xs 2xl:text-sm rounded-xl border border-[#E6196A]/40 shadow-inner">
               VS
             </div>
 
@@ -252,7 +252,7 @@ export const MatchStatsDetailPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="pl-4 border-l border-[#26143E]">
+            <div className="pl-4 border-l border-[#24111D]">
               <span
                 className={`text-xs 2xl:text-sm font-black px-3 py-1.5 rounded-xl uppercase tracking-wider shadow-sm ${
                   isWin
@@ -287,11 +287,11 @@ export const MatchStatsDetailPage: React.FC = () => {
                   onClick={() => setSelectedMapIndex(idx)}
                   className={`flex items-center space-x-3 px-4 py-3 2xl:px-5 2xl:py-3.5 rounded-xl text-xs 2xl:text-sm font-bold transition-all shrink-0 border ${
                     isSelected
-                      ? 'bg-[#522B80] border-[#8B44F7] text-white shadow-lg shadow-[#8B44F7]/25 ring-1 ring-[#8B44F7]'
-                      : 'bg-[#140b21] border-[#26143E] text-gray-400 hover:text-gray-200 hover:border-[#522B80]'
+                      ? 'bg-[#8C124A] border-[#E6196A] text-white shadow-lg shadow-[#E6196A]/25 ring-1 ring-[#E6196A]'
+                      : 'bg-[#120E14] border-[#24111D] text-gray-400 hover:text-gray-200 hover:border-[#8C124A]'
                   }`}
                 >
-                  <MapPin className={`w-4 h-4 2xl:w-5 2xl:h-5 ${isSelected ? 'text-[#E2B86E]' : 'text-gray-500'}`} />
+                  <MapPin className={`w-4 h-4 2xl:w-5 2xl:h-5 ${isSelected ? 'text-[#FF5C9E]' : 'text-gray-500'}`} />
                   <span>
                     Mapa {idx + 1}: {m.mapName}
                   </span>
@@ -315,7 +315,7 @@ export const MatchStatsDetailPage: React.FC = () => {
       )}
 
       {/* Active Map Detail Header */}
-      <div className="relative rounded-2xl overflow-hidden border border-[#522B80]/40 bg-[#140b21]">
+      <div className="relative rounded-2xl overflow-hidden border border-[#8C124A]/40 bg-[#120E14]">
         {/* Background Splash Image */}
         {mapMeta?.splash && (
           <div
@@ -323,7 +323,7 @@ export const MatchStatsDetailPage: React.FC = () => {
             style={{ backgroundImage: `url(${mapMeta.splash})` }}
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#140b21] via-[#140b21]/90 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#120E14] via-[#120E14]/90 to-transparent pointer-events-none" />
 
         <div className="relative z-10 p-6 2xl:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
           <div className="flex items-center space-x-4">
@@ -331,10 +331,10 @@ export const MatchStatsDetailPage: React.FC = () => {
               <img
                 src={mapMeta.displayIcon}
                 alt={currentMap.mapName}
-                className="w-14 h-14 2xl:w-16 2xl:h-16 object-contain bg-[#26143E]/80 p-2 rounded-2xl border border-[#8B44F7]/40 shadow-md"
+                className="w-14 h-14 2xl:w-16 2xl:h-16 object-contain bg-[#24111D]/80 p-2 rounded-2xl border border-[#E6196A]/40 shadow-md"
               />
             ) : (
-              <div className="w-14 h-14 2xl:w-16 2xl:h-16 bg-[#26143E] rounded-2xl flex items-center justify-center text-[#E2B86E] font-black shadow-md">
+              <div className="w-14 h-14 2xl:w-16 2xl:h-16 bg-[#24111D] rounded-2xl flex items-center justify-center text-[#FF5C9E] font-black shadow-md">
                 <MapPin className="w-7 h-7 2xl:w-8 2xl:h-8" />
               </div>
             )}
@@ -364,19 +364,19 @@ export const MatchStatsDetailPage: React.FC = () => {
           {/* Quick Map KPIs */}
           <div className="flex items-center gap-3 flex-wrap">
             {mapMvp && (
-              <div className="flex items-center space-x-3 px-4 py-2.5 2xl:px-5 2xl:py-3 bg-[#26143E]/90 border border-[#E2B86E]/50 rounded-2xl shadow-md">
-                <Flame className="w-5 h-5 2xl:w-6 2xl:h-6 text-[#E2B86E]" />
+              <div className="flex items-center space-x-3 px-4 py-2.5 2xl:px-5 2xl:py-3 bg-[#24111D]/90 border border-[#FF5C9E]/50 rounded-2xl shadow-md">
+                <Flame className="w-5 h-5 2xl:w-6 2xl:h-6 text-[#FF5C9E]" />
                 <div>
                   <p className="text-[11px] 2xl:text-xs text-gray-400 font-bold uppercase tracking-wider">MVP del Mapa</p>
                   <p className="font-extrabold text-white text-sm 2xl:text-base">
-                    {formatPlayerNick(mapMvp.playerNick)} <span className="text-[#E2B86E]">({mapMvp.matchKills} Kills)</span>
+                    {formatPlayerNick(mapMvp.playerNick)} <span className="text-[#FF5C9E]">({mapMvp.matchKills} Kills)</span>
                   </p>
                 </div>
               </div>
             )}
 
-            <div className="flex items-center space-x-3 px-4 py-2.5 2xl:px-5 2xl:py-3 bg-[#26143E]/90 border border-[#8B44F7]/50 rounded-2xl shadow-md">
-              <Target className="w-5 h-5 2xl:w-6 2xl:h-6 text-[#8B44F7]" />
+            <div className="flex items-center space-x-3 px-4 py-2.5 2xl:px-5 2xl:py-3 bg-[#24111D]/90 border border-[#E6196A]/50 rounded-2xl shadow-md">
+              <Target className="w-5 h-5 2xl:w-6 2xl:h-6 text-[#E6196A]" />
               <div>
                 <p className="text-[11px] 2xl:text-xs text-gray-400 font-bold uppercase tracking-wider">Kills Totales</p>
                 <p className="font-extrabold text-white text-sm 2xl:text-base">
@@ -390,8 +390,8 @@ export const MatchStatsDetailPage: React.FC = () => {
 
       {/* Scoreboard & Historical Performance Table */}
       {comparisons.length === 0 ? (
-        <Card className="p-8 2xl:p-10 text-center space-y-4 bg-[#140b21] border-[#26143E] rounded-2xl">
-          <div className="w-14 h-14 2xl:w-16 2xl:h-16 rounded-2xl bg-[#522B80]/40 text-[#E2B86E] flex items-center justify-center mx-auto shadow-inner">
+        <Card className="p-8 2xl:p-10 text-center space-y-4 bg-[#120E14] border-[#24111D] rounded-2xl">
+          <div className="w-14 h-14 2xl:w-16 2xl:h-16 rounded-2xl bg-[#8C124A]/40 text-[#FF5C9E] flex items-center justify-center mx-auto shadow-inner">
             <HelpCircle className="w-7 h-7 2xl:w-8 2xl:h-8" />
           </div>
           <div className="space-y-1.5 max-w-lg mx-auto">
@@ -410,8 +410,8 @@ export const MatchStatsDetailPage: React.FC = () => {
       ) : (
         <div className="space-y-3.5">
           <div className="flex items-center justify-between flex-wrap gap-2">
-            <h3 className="text-xs 2xl:text-sm font-black uppercase tracking-wider text-[#E2B86E] flex items-center gap-2">
-              <Sparkles className="w-4 h-4 2xl:w-5 2xl:h-5 text-[#8B44F7]" />
+            <h3 className="text-xs 2xl:text-sm font-black uppercase tracking-wider text-[#FF5C9E] flex items-center gap-2">
+              <Sparkles className="w-4 h-4 2xl:w-5 2xl:h-5 text-[#E6196A]" />
               <span>
                 {isTryout
                   ? `Tabla de Rendimiento en Tryouts: ${currentMap.mapName}`
@@ -425,10 +425,10 @@ export const MatchStatsDetailPage: React.FC = () => {
             </span>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-[#26143E] bg-[#140b21] shadow-xl">
+          <div className="overflow-x-auto rounded-2xl border border-[#24111D] bg-[#120E14] shadow-xl">
             <table className="w-full text-left border-collapse text-xs 2xl:text-sm">
               <thead>
-                <tr className="bg-[#180d29] text-gray-300 uppercase text-[11px] 2xl:text-xs font-extrabold border-b border-[#26143E] tracking-wider">
+                <tr className="bg-[#18121B] text-gray-300 uppercase text-[11px] 2xl:text-xs font-extrabold border-b border-[#24111D] tracking-wider">
                   <th className="py-4 px-4 2xl:py-4.5 2xl:px-5">Jugador</th>
                   <th className="py-4 px-4 2xl:py-4.5 2xl:px-5">Agente en Partido</th>
                   <th className="py-4 px-4 2xl:py-4.5 2xl:px-5 text-center">Stats en Partido</th>
@@ -441,18 +441,18 @@ export const MatchStatsDetailPage: React.FC = () => {
                   )}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#26143E]/80 text-gray-300">
+              <tbody className="divide-y divide-[#24111D]/80 text-gray-300">
                 {comparisons.map((c, idx) => {
                   const cleanNick = formatPlayerNick(c.playerNick);
                   const isPositiveKda = c.kdaDelta > 0;
                   const isNegativeKda = c.kdaDelta < 0;
 
                   return (
-                    <tr key={idx} className="hover:bg-[#1f1035]/80 transition-colors">
+                    <tr key={idx} className="hover:bg-[#211223]/80 transition-colors">
                       {/* 1. Jugador */}
                       <td className="py-4 px-4 2xl:py-4.5 2xl:px-5">
                         <div className="flex items-center space-x-3">
-                          <div className="w-10 h-10 2xl:w-11 2xl:h-11 rounded-xl bg-[#26143E] border border-[#522B80]/50 flex items-center justify-center font-black text-xs 2xl:text-sm text-[#E2B86E] overflow-hidden shrink-0 shadow-sm">
+                          <div className="w-10 h-10 2xl:w-11 2xl:h-11 rounded-xl bg-[#24111D] border border-[#8C124A]/50 flex items-center justify-center font-black text-xs 2xl:text-sm text-[#FF5C9E] overflow-hidden shrink-0 shadow-sm">
                             {c.avatarUrl ? (
                               <img src={c.avatarUrl} alt={cleanNick} className="w-full h-full object-cover" />
                             ) : (
@@ -484,10 +484,10 @@ export const MatchStatsDetailPage: React.FC = () => {
                             <img
                               src={c.matchAgentIcon}
                               alt={c.matchAgent || 'Agente'}
-                              className="w-9 h-9 2xl:w-10 2xl:h-10 rounded-xl bg-[#26143E] p-0.5 border border-[#8B44F7]/50 object-contain shrink-0 shadow-sm"
+                              className="w-9 h-9 2xl:w-10 2xl:h-10 rounded-xl bg-[#24111D] p-0.5 border border-[#E6196A]/50 object-contain shrink-0 shadow-sm"
                             />
                           ) : (
-                            <div className="w-9 h-9 2xl:w-10 2xl:h-10 rounded-xl bg-[#26143E] flex items-center justify-center text-xs font-bold text-gray-400">
+                            <div className="w-9 h-9 2xl:w-10 2xl:h-10 rounded-xl bg-[#24111D] flex items-center justify-center text-xs font-bold text-gray-400">
                               ?
                             </div>
                           )}
@@ -498,7 +498,7 @@ export const MatchStatsDetailPage: React.FC = () => {
                                 <CheckCircle2 className="w-3 h-3 2xl:w-3.5 2xl:h-3.5" /> Pick Habitual
                               </span>
                             ) : !isTryout && c.historical.mostPlayedAgent ? (
-                              <span className="text-[11px] 2xl:text-xs text-purple-400 font-medium">Pick Secundario</span>
+                              <span className="text-[11px] 2xl:text-xs text-pink-400 font-medium">Pick Secundario</span>
                             ) : null}
                           </div>
                         </div>
@@ -506,7 +506,7 @@ export const MatchStatsDetailPage: React.FC = () => {
 
                       {/* 3. Stats en Partido */}
                       <td className="py-4 px-4 2xl:py-4.5 2xl:px-5 text-center">
-                        <p className="font-black text-[#E2B86E] text-sm 2xl:text-base tracking-wide">
+                        <p className="font-black text-[#FF5C9E] text-sm 2xl:text-base tracking-wide">
                           {c.matchKills} / {c.matchDeaths} / {c.matchAssists}
                         </p>
                         <p className="text-xs 2xl:text-sm text-gray-400 font-semibold mt-0.5">
@@ -527,7 +527,7 @@ export const MatchStatsDetailPage: React.FC = () => {
                               <img
                                 src={c.historical.mostPlayedAgentIcon}
                                 alt={c.historical.mostPlayedAgent}
-                                className="w-8 h-8 2xl:w-9 2xl:h-9 rounded-xl bg-[#26143E] p-0.5 border border-[#E2B86E]/40 object-contain shrink-0 shadow-sm"
+                                className="w-8 h-8 2xl:w-9 2xl:h-9 rounded-xl bg-[#24111D] p-0.5 border border-[#FF5C9E]/40 object-contain shrink-0 shadow-sm"
                               />
                             ) : null}
                             <div>
@@ -549,7 +549,7 @@ export const MatchStatsDetailPage: React.FC = () => {
                             <p className="font-extrabold text-gray-200 text-sm 2xl:text-base">{c.historical.formattedKda}</p>
                             <p className="text-xs 2xl:text-sm text-gray-400 font-medium mt-0.5">
                               KDA Hist: <span className="text-white font-black">{c.historical.kdaRatio.toFixed(2)}</span>{' '}
-                              • WR: <span className="text-[#E2B86E] font-black">{c.historical.winRate}%</span>
+                              • WR: <span className="text-[#FF5C9E] font-black">{c.historical.winRate}%</span>
                             </p>
                           </div>
                         ) : (
@@ -587,7 +587,7 @@ export const MatchStatsDetailPage: React.FC = () => {
                             </span>
                           </div>
                         ) : (
-                          <span className="text-xs 2xl:text-sm text-gray-400 px-2.5 py-1 bg-[#26143E] rounded-lg border border-gray-700 font-medium">
+                          <span className="text-xs 2xl:text-sm text-gray-400 px-2.5 py-1 bg-[#24111D] rounded-lg border border-gray-700 font-medium">
                             Base inicial
                           </span>
                         )}
@@ -606,9 +606,9 @@ export const MatchStatsDetailPage: React.FC = () => {
       {/* VODs & Screenshots Footer Section */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
         {/* VODs Card */}
-        <div className="p-5 2xl:p-6 bg-[#140b21] border border-[#26143E] rounded-2xl space-y-3 shadow-lg">
-          <h4 className="text-xs 2xl:text-sm font-black uppercase tracking-wider text-[#E2B86E] flex items-center gap-2">
-            <Video className="w-4 h-4 2xl:w-5 2xl:h-5 text-[#8B44F7]" />
+        <div className="p-5 2xl:p-6 bg-[#120E14] border border-[#24111D] rounded-2xl space-y-3 shadow-lg">
+          <h4 className="text-xs 2xl:text-sm font-black uppercase tracking-wider text-[#FF5C9E] flex items-center gap-2">
+            <Video className="w-4 h-4 2xl:w-5 2xl:h-5 text-[#E6196A]" />
             <span>VODs del Encuentro</span>
           </h4>
           {match.vods && match.vods.length > 0 ? (
@@ -619,7 +619,7 @@ export const MatchStatsDetailPage: React.FC = () => {
                   href={v.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between p-3.5 2xl:p-4 bg-[#180d29] hover:bg-[#26143E] border border-[#522B80]/40 rounded-xl text-xs 2xl:text-sm text-[#E2B86E] transition-all group font-bold shadow-sm"
+                  className="flex items-center justify-between p-3.5 2xl:p-4 bg-[#18121B] hover:bg-[#24111D] border border-[#8C124A]/40 rounded-xl text-xs 2xl:text-sm text-[#FF5C9E] transition-all group font-bold shadow-sm"
                 >
                   <span className="group-hover:text-white transition-colors">
                     {v.title ? `VOD: ${v.title}` : v.isFullMatch ? 'VOD: Partido Completo' : `VOD: ${v.mapName || 'Mapa'}`}
@@ -634,9 +634,9 @@ export const MatchStatsDetailPage: React.FC = () => {
         </div>
 
         {/* Screenshots Card */}
-        <div className="p-5 2xl:p-6 bg-[#140b21] border border-[#26143E] rounded-2xl space-y-3 shadow-lg">
-          <h4 className="text-xs 2xl:text-sm font-black uppercase tracking-wider text-[#E2B86E] flex items-center gap-2">
-            <ImageIcon className="w-4 h-4 2xl:w-5 2xl:h-5 text-[#8B44F7]" />
+        <div className="p-5 2xl:p-6 bg-[#120E14] border border-[#24111D] rounded-2xl space-y-3 shadow-lg">
+          <h4 className="text-xs 2xl:text-sm font-black uppercase tracking-wider text-[#FF5C9E] flex items-center gap-2">
+            <ImageIcon className="w-4 h-4 2xl:w-5 2xl:h-5 text-[#E6196A]" />
             <span>Capturas del Scoreboard</span>
           </h4>
           {match.screenshotUrls && match.screenshotUrls.length > 0 ? (
@@ -647,7 +647,7 @@ export const MatchStatsDetailPage: React.FC = () => {
                   href={url}
                   target="_blank"
                   rel="noreferrer"
-                  className="relative group rounded-xl overflow-hidden border border-[#522B80]/50 block aspect-video bg-black shadow-md"
+                  className="relative group rounded-xl overflow-hidden border border-[#8C124A]/50 block aspect-video bg-black shadow-md"
                 >
                   <img src={url} alt={`Captura ${idx + 1}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                   <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs 2xl:text-sm font-bold backdrop-blur-[1px]">

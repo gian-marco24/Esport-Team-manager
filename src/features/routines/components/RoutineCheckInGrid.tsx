@@ -106,15 +106,15 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
     totalPossibleChecks > 0 ? Math.round((totalChecked / totalPossibleChecks) * 100) : 0;
 
   return (
-    <div className="bg-[#140b21] border border-[#26143E] rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5 flex flex-col">
+    <div className="bg-[#120E14] border border-[#24111D] rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5 flex flex-col">
       {/* Grid Top Bar */}
-      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-[#26143E]">
+      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-[#24111D]">
         {/* Left: User & Routine Info */}
         <div className="space-y-1">
           <div className="flex items-center space-x-2">
             <span className="text-sm font-black text-white flex items-center gap-1.5">
               <span>Registro de Check-in:</span>
-              <strong className="text-[#E2B86E]">
+              <strong className="text-[#FF5C9E]">
                 {isSelfView ? 'Yo (Mis Registros)' : selectedUser?.displayName || 'Integrante'}
               </strong>
             </span>
@@ -124,7 +124,7 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
               </Badge>
             )}
             {!isSelfView && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-gray-400 bg-[#0D0914] px-2 py-0.5 rounded-md border border-[#522B80]/60">
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-gray-400 bg-[#0A090C] px-2 py-0.5 rounded-md border border-[#8C124A]/60">
                 <Lock className="w-3 h-3 text-amber-400" />
                 <span>Modo Lectura</span>
               </span>
@@ -141,8 +141,8 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
         <div className="flex flex-wrap items-center gap-3">
           {/* Routine Selector Dropdown (Entire container is interactive with seamless styling) */}
           {canAssignRoutine && routines.length > 0 ? (
-            <div className="relative group flex items-center bg-[#0D0914] hover:bg-[#180d29] border border-[#522B80]/80 hover:border-[#E2B86E] rounded-xl px-3.5 py-2 transition-all shadow-md cursor-pointer">
-              <Dumbbell className="w-4 h-4 text-[#E2B86E] mr-2.5 shrink-0 pointer-events-none group-hover:scale-110 transition-transform" />
+            <div className="relative group flex items-center bg-[#0A090C] hover:bg-[#18121B] border border-[#8C124A]/80 hover:border-[#FF5C9E] rounded-xl px-3.5 py-2 transition-all shadow-md cursor-pointer">
+              <Dumbbell className="w-4 h-4 text-[#FF5C9E] mr-2.5 shrink-0 pointer-events-none group-hover:scale-110 transition-transform" />
               <div className="flex flex-col pr-6 min-w-[170px] sm:min-w-[210px] pointer-events-none">
                 <span className="text-[9px] uppercase tracking-wider text-gray-400 font-bold leading-none mb-1">
                   Rutina del Mes (Coach / CEO)
@@ -151,7 +151,7 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
                   {activeRoutine?.title || routines[0]?.title || 'Seleccionar Rutina'}
                 </span>
               </div>
-              <ChevronDown className="w-4 h-4 text-[#E2B86E] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none group-hover:translate-y-[-40%] transition-transform" />
+              <ChevronDown className="w-4 h-4 text-[#FF5C9E] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none group-hover:translate-y-[-40%] transition-transform" />
               <select
                 value={activeRoutine?.id || routines[0]?.id}
                 onChange={(e) => onAssignRoutineToUserMonth?.(e.target.value)}
@@ -159,15 +159,15 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
                 title="Cambiar rutina asignada al jugador"
               >
                 {routines.map((r) => (
-                  <option key={r.id} value={r.id} className="bg-[#140b21] text-white py-2">
+                  <option key={r.id} value={r.id} className="bg-[#120E14] text-white py-2">
                     {r.title} ({r.exercises.length} ejercicios)
                   </option>
                 ))}
               </select>
             </div>
           ) : activeRoutine ? (
-            <div className="flex items-center space-x-2 bg-[#0D0914] border border-[#522B80]/60 rounded-xl px-3.5 py-2">
-              <Dumbbell className="w-4 h-4 text-[#E2B86E] shrink-0" />
+            <div className="flex items-center space-x-2 bg-[#0A090C] border border-[#8C124A]/60 rounded-xl px-3.5 py-2">
+              <Dumbbell className="w-4 h-4 text-[#FF5C9E] shrink-0" />
               <div className="flex flex-col min-w-[140px] max-w-[220px]">
                 <span className="text-[9px] uppercase tracking-wider text-gray-400 font-bold leading-none mb-1">
                   Rutina Asignada
@@ -180,10 +180,10 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
           ) : null}
 
           {/* Month Selector */}
-          <div className="flex items-center space-x-1.5 bg-[#0D0914] border border-[#522B80]/60 rounded-xl p-1.5">
+          <div className="flex items-center space-x-1.5 bg-[#0A090C] border border-[#8C124A]/60 rounded-xl p-1.5">
             <button
               onClick={handlePrevMonth}
-              className="p-1.5 rounded-lg hover:bg-[#26143E] text-gray-300 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg hover:bg-[#24111D] text-gray-300 hover:text-white transition-colors cursor-pointer"
               title="Mes anterior"
             >
               <ChevronLeft className="w-4.5 h-4.5" />
@@ -195,7 +195,7 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
             </div>
             <button
               onClick={handleNextMonth}
-              className="p-1.5 rounded-lg hover:bg-[#26143E] text-gray-300 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg hover:bg-[#24111D] text-gray-300 hover:text-white transition-colors cursor-pointer"
               title="Mes siguiente"
             >
               <ChevronRight className="w-4.5 h-4.5" />
@@ -203,7 +203,7 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
           </div>
 
           {/* Quick Stats Pill */}
-          <div className="flex items-center space-x-2.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#522B80]/40 to-[#26143E]/40 border border-[#8B44F7]/40 text-xs sm:text-sm">
+          <div className="flex items-center space-x-2.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#8C124A]/40 to-[#24111D]/40 border border-[#E6196A]/40 text-xs sm:text-sm">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
             <div>
               <span className="text-[10px] text-gray-400 uppercase tracking-wider block font-bold">
@@ -221,13 +221,13 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
       </div>
 
       {/* Main Custom Excel Table Container */}
-      <div className="relative rounded-2xl border border-[#26143E] bg-[#0D0914] overflow-hidden shadow-inner flex flex-col">
+      <div className="relative rounded-2xl border border-[#24111D] bg-[#0A090C] overflow-hidden shadow-inner flex flex-col">
         <div className="overflow-x-auto select-none no-scrollbar">
           <table className="w-full text-left border-collapse min-w-[1000px]">
             {/* Table Header: Day columns */}
             <thead>
-              <tr className="bg-[#180d29] border-b border-[#26143E] text-xs font-black text-gray-300 uppercase tracking-wider">
-                <th className="sticky left-0 z-20 bg-[#180d29] p-3.5 min-w-[260px] sm:min-w-[300px] border-r border-[#26143E] text-white">
+              <tr className="bg-[#18121B] border-b border-[#24111D] text-xs font-black text-gray-300 uppercase tracking-wider">
+                <th className="sticky left-0 z-20 bg-[#18121B] p-3.5 min-w-[260px] sm:min-w-[300px] border-r border-[#24111D] text-white">
                   EJERCICIOS / DÍAS
                 </th>
                 {daysArray.map((d) => {
@@ -235,9 +235,9 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
                   return (
                     <th
                       key={d}
-                      className={`py-2 px-1 text-center min-w-[38px] sm:min-w-[42px] font-mono border-r border-[#26143E]/60 transition-colors ${
+                      className={`py-2 px-1 text-center min-w-[38px] sm:min-w-[42px] font-mono border-r border-[#24111D]/60 transition-colors ${
                         isToday
-                          ? 'bg-[#522B80] text-[#E2B86E] font-black ring-1 ring-[#E2B86E]/50'
+                          ? 'bg-[#8C124A] text-[#FF5C9E] font-black ring-1 ring-[#FF5C9E]/50'
                           : 'text-gray-400 hover:text-white'
                       }`}
                     >
@@ -263,11 +263,11 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
                 Object.entries(groupedExercises).map(([category, exList]) => (
                   <React.Fragment key={category}>
                     {/* Category Header Row (Sticky Left Title + Spanned Row Background) */}
-                    <tr className="border-y border-[#8B44F7]/40">
+                    <tr className="border-y border-[#E6196A]/40">
                       {/* Sticky Left Column Category Title */}
-                      <td className="sticky left-0 z-10 bg-gradient-to-r from-[#451e70] to-[#361759] py-2 px-4 border-r border-[#8B44F7]/40 text-xs font-black text-[#E2B86E] uppercase tracking-wider shadow-md">
+                      <td className="sticky left-0 z-10 bg-gradient-to-r from-[#730F3E] to-[#581032] py-2 px-4 border-r border-[#E6196A]/40 text-xs font-black text-[#FF5C9E] uppercase tracking-wider shadow-md">
                         <div className="flex items-center space-x-2">
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#E2B86E] shadow-sm shadow-[#E2B86E]/50 shrink-0" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5C9E] shadow-sm shadow-[#FF5C9E]/50 shrink-0" />
                           <span className="truncate">{category}</span>
                         </div>
                       </td>
@@ -275,7 +275,7 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
                       {/* Spanning background across all day columns */}
                       <td
                         colSpan={daysInMonth}
-                        className="bg-gradient-to-r from-[#361759] to-[#1e0d33] border-b border-[#8B44F7]/20"
+                        className="bg-gradient-to-r from-[#581032] to-[#201122] border-b border-[#E6196A]/20"
                       />
                     </tr>
 
@@ -283,16 +283,16 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
                     {exList.map((ex, exIdx) => (
                       <tr
                         key={ex.id}
-                        className={`border-b border-[#26143E]/40 hover:bg-[#180d29]/80 transition-colors ${
-                          exIdx % 2 === 0 ? 'bg-[#0D0914]' : 'bg-[#140b21]/60'
+                        className={`border-b border-[#24111D]/40 hover:bg-[#18121B]/80 transition-colors ${
+                          exIdx % 2 === 0 ? 'bg-[#0A090C]' : 'bg-[#120E14]/60'
                         }`}
                       >
                         {/* Exercise Name (Sticky Left Column) */}
-                        <td className="sticky left-0 z-10 bg-[#12091c] p-3 px-4 border-r border-[#26143E] text-xs sm:text-sm font-semibold text-gray-200">
+                        <td className="sticky left-0 z-10 bg-[#110D13] p-3 px-4 border-r border-[#24111D] text-xs sm:text-sm font-semibold text-gray-200">
                           <div className="flex items-center justify-between gap-1.5">
                             <span className="truncate">{ex.name}</span>
                             {ex.target && (
-                              <span className="text-xs text-[#E2B86E] font-mono shrink-0 px-1.5 py-0.5 bg-[#180d29] rounded border border-[#522B80]/40">
+                              <span className="text-xs text-[#FF5C9E] font-mono shrink-0 px-1.5 py-0.5 bg-[#18121B] rounded border border-[#8C124A]/40">
                                 {ex.target}
                               </span>
                             )}
@@ -312,11 +312,11 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
                                   onToggleCheckIn(ex.id, day);
                                 }
                               }}
-                              className={`p-1 text-center border-r border-[#26143E]/40 transition-all ${
+                              className={`p-1 text-center border-r border-[#24111D]/40 transition-all ${
                                 isSelfView
-                                  ? 'cursor-pointer hover:bg-[#522B80]/50'
+                                  ? 'cursor-pointer hover:bg-[#8C124A]/50'
                                   : 'cursor-default'
-                              } ${isToday ? 'bg-[#522B80]/20' : ''}`}
+                              } ${isToday ? 'bg-[#8C124A]/20' : ''}`}
                               title={
                                 isSelfView
                                   ? `Día ${day}: ${ex.name} (${isChecked ? 'Completado' : 'Pendiente'}) - Clic para marcar/desmarcar`
@@ -326,10 +326,10 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
                               <div
                                 className={`w-6 h-6 mx-auto rounded-lg flex items-center justify-center transition-all ${
                                   isChecked
-                                    ? 'bg-gradient-to-br from-[#E2B86E] to-[#cf9e46] text-black shadow-md shadow-[#E2B86E]/20 font-black scale-105'
+                                    ? 'bg-gradient-to-br from-[#FF5C9E] to-[#D11560] text-black shadow-md shadow-[#FF5C9E]/20 font-black scale-105'
                                     : isSelfView
-                                    ? 'bg-[#140b21] border border-[#522B80]/80 hover:border-[#E2B86E]'
-                                    : 'bg-[#140b21]/50 border border-[#522B80]/40'
+                                    ? 'bg-[#120E14] border border-[#8C124A]/80 hover:border-[#FF5C9E]'
+                                    : 'bg-[#120E14]/50 border border-[#8C124A]/40'
                                 }`}
                               >
                                 {isChecked && <Check className="w-4 h-4 stroke-[3]" />}

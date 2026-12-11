@@ -45,20 +45,20 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
   };
 
   return (
-    <div className="space-y-3 bg-[#140b21] border border-[#26143E] rounded-xl p-4 shadow-lg">
+    <div className="space-y-3 bg-[#120E14] border border-[#24111D] rounded-xl p-4 shadow-lg">
       {/* Playback Controls & Timestamp Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
         <div className="flex items-center space-x-3">
           <button
             onClick={onTogglePlay}
-            className="p-2 rounded-lg bg-[#522B80] hover:bg-[#8B44F7] text-white transition-colors shadow"
+            className="p-2 rounded-lg bg-[#8C124A] hover:bg-[#E6196A] text-white transition-colors shadow"
           >
             {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-current" />}
           </button>
 
           <div className="flex items-center space-x-1.5 text-gray-300 font-mono font-bold">
-            <Clock className="w-4 h-4 text-[#E2B86E]" />
-            <span className="text-[#E2B86E]">{formatVideoTimestamp(currentTime)}</span>
+            <Clock className="w-4 h-4 text-[#FF5C9E]" />
+            <span className="text-[#FF5C9E]">{formatVideoTimestamp(currentTime)}</span>
             <span className="text-gray-500">/</span>
             <span className="text-gray-400">{formatVideoTimestamp(duration)}</span>
           </div>
@@ -70,7 +70,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
             size="sm"
             variant="outline"
             onClick={() => onAddMarkerClick('marker')}
-            leftIcon={<Bookmark className="w-3.5 h-3.5 text-[#E2B86E]" />}
+            leftIcon={<Bookmark className="w-3.5 h-3.5 text-[#FF5C9E]" />}
           >
             Marcador Rápido
           </Button>
@@ -90,17 +90,17 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
       <div className="space-y-1">
         <div
           onClick={handleTimelineClick}
-          className="relative h-7 bg-[#0D0914] border border-[#522B80]/60 rounded-lg cursor-pointer overflow-hidden group select-none"
+          className="relative h-7 bg-[#0A090C] border border-[#8C124A]/60 rounded-lg cursor-pointer overflow-hidden group select-none"
         >
           {/* Progress Bar Fill */}
           <div
-            className="absolute left-0 top-0 bottom-0 bg-gradient-to-r from-[#522B80] to-[#8B44F7] opacity-80"
+            className="absolute left-0 top-0 bottom-0 bg-gradient-to-r from-[#8C124A] to-[#E6196A] opacity-80"
             style={{ width: `${progressPercent}%` }}
           />
 
           {/* Current Time Indicator Line */}
           <div
-            className="absolute top-0 bottom-0 w-1 bg-[#E2B86E] z-10 shadow-lg shadow-[#E2B86E]/50"
+            className="absolute top-0 bottom-0 w-1 bg-[#FF5C9E] z-10 shadow-lg shadow-[#FF5C9E]/50"
             style={{ left: `${progressPercent}%` }}
           />
 
@@ -139,12 +139,12 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
                 )}
 
                 {/* Floating Tooltip Card on Hover */}
-                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover/pin:block bg-[#0D0914] border border-[#8B44F7]/60 text-white text-[11px] p-2 rounded-xl font-semibold whitespace-nowrap shadow-2xl z-30 pointer-events-none min-w-[140px] space-y-1">
-                  <div className="flex items-center justify-between gap-2 border-b border-[#26143E] pb-1">
+                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover/pin:block bg-[#0A090C] border border-[#E6196A]/60 text-white text-[11px] p-2 rounded-xl font-semibold whitespace-nowrap shadow-2xl z-30 pointer-events-none min-w-[140px] space-y-1">
+                  <div className="flex items-center justify-between gap-2 border-b border-[#24111D] pb-1">
                     <span className="font-bold text-xs" style={{ color: userColor }}>
                       {ann.authorName}
                     </span>
-                    <span className="text-[#E2B86E] font-mono text-[10px]">{ann.timestampFormatted}</span>
+                    <span className="text-[#FF5C9E] font-mono text-[10px]">{ann.timestampFormatted}</span>
                   </div>
                   <p className="text-gray-200 text-[10px] max-w-[200px] truncate">{ann.title}</p>
                   <div className="text-[9px] text-gray-400 font-normal">
@@ -167,7 +167,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
                 style={{ left: `${posPercent}%` }}
                 className="absolute top-0 -translate-x-1/2 flex flex-col items-center"
               >
-                <div className="w-px h-1 bg-[#26143E]" />
+                <div className="w-px h-1 bg-[#24111D]" />
                 <span>{formatVideoTimestamp(tickSecs)}</span>
               </div>
             );

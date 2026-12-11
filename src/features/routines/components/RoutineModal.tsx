@@ -236,13 +236,13 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
     <>
       <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm animate-fade-in">
         <div
-          className="bg-[#140b21] border border-[#522B80] rounded-3xl w-full max-w-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-scale-up"
+          className="bg-[#120E14] border border-[#8C124A] rounded-3xl w-full max-w-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-scale-up"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="p-4 sm:p-5 bg-gradient-to-r from-[#180d29] via-[#26143E] to-[#180d29] border-b border-[#522B80]/60 flex items-center justify-between shrink-0">
+          <div className="p-4 sm:p-5 bg-gradient-to-r from-[#18121B] via-[#24111D] to-[#18121B] border-b border-[#8C124A]/60 flex items-center justify-between shrink-0">
             <div className="flex items-center space-x-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#522B80]/40 border border-[#8B44F7]/40 flex items-center justify-center text-[#E2B86E]">
+              <div className="w-9 h-9 rounded-xl bg-[#8C124A]/40 border border-[#E6196A]/40 flex items-center justify-center text-[#FF5C9E]">
                 <Dumbbell className="w-5 h-5" />
               </div>
               <div>
@@ -257,7 +257,7 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-[#26143E] transition-colors"
+              className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-[#24111D] transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -276,7 +276,7 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="Ej: Rutina de Calentamiento & Precisión (Valorant)"
-                    className="w-full bg-[#0D0914] border border-[#522B80]/60 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#E2B86E]"
+                    className="w-full bg-[#0A090C] border border-[#8C124A]/60 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#FF5C9E]"
                   />
                 </div>
 
@@ -287,7 +287,7 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
                     value={game}
                     onChange={(e) => setGame(e.target.value)}
                     placeholder="Ej: Valorant / Aimlab"
-                    className="w-full bg-[#0D0914] border border-[#522B80]/60 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#E2B86E]"
+                    className="w-full bg-[#0A090C] border border-[#8C124A]/60 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#FF5C9E]"
                   />
                 </div>
               </div>
@@ -308,7 +308,7 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
                     adjustTextareaHeight();
                   }}
                   placeholder="Explica el objetivo de la rutina, consejos de postura o intensidad, detalles de series o ejercicios..."
-                  className="w-full min-h-[90px] max-h-[220px] bg-[#0D0914] border border-[#522B80]/60 rounded-xl p-3 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#E2B86E] leading-relaxed resize-y overflow-y-auto font-sans whitespace-pre-wrap transition-all"
+                  className="w-full min-h-[90px] max-h-[220px] bg-[#0A090C] border border-[#8C124A]/60 rounded-xl p-3 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#FF5C9E] leading-relaxed resize-y overflow-y-auto font-sans whitespace-pre-wrap transition-all"
                 />
               </div>
 
@@ -316,7 +316,7 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2 space-y-1.5">
                   <label className="text-xs font-bold text-gray-300 flex items-center space-x-1.5">
-                    <Video className="w-3.5 h-3.5 text-[#8B44F7]" />
+                    <Video className="w-3.5 h-3.5 text-[#E6196A]" />
                     <span>Enlace del Video Demostrativo (YouTube, Twitch, MP4)</span>
                   </label>
                   <input
@@ -324,7 +324,7 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
                     value={videoUrl}
                     onChange={(e) => setVideoUrl(e.target.value)}
                     placeholder="https://www.youtube.com/watch?v=..."
-                    className="w-full bg-[#0D0914] border border-[#522B80]/60 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#E2B86E]"
+                    className="w-full bg-[#0A090C] border border-[#8C124A]/60 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#FF5C9E]"
                   />
                 </div>
 
@@ -338,16 +338,16 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
                     value={duration}
                     onChange={(e) => setDuration(e.target.value)}
                     placeholder="Ej: 35 - 45 min"
-                    className="w-full bg-[#0D0914] border border-[#522B80]/60 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#E2B86E]"
+                    className="w-full bg-[#0A090C] border border-[#8C124A]/60 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#FF5C9E]"
                   />
                 </div>
               </div>
 
               {/* Configuration / Extra Settings Images Section */}
-              <div className="space-y-2.5 p-3.5 bg-[#0D0914]/80 border border-[#522B80]/60 rounded-2xl">
+              <div className="space-y-2.5 p-3.5 bg-[#0A090C]/80 border border-[#8C124A]/60 rounded-2xl">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center space-x-2">
-                    <div className="p-1.5 rounded-lg bg-[#522B80]/50 text-[#E2B86E]">
+                    <div className="p-1.5 rounded-lg bg-[#8C124A]/50 text-[#FF5C9E]">
                       <ImageIcon className="w-4 h-4" />
                     </div>
                     <div>
@@ -364,7 +364,7 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
                   </div>
 
                   {/* Tabs: Subir Archivo vs URL Externa */}
-                  <div className="flex items-center space-x-1 bg-[#140b21] p-0.5 rounded-lg border border-[#26143E] self-start sm:self-auto">
+                  <div className="flex items-center space-x-1 bg-[#120E14] p-0.5 rounded-lg border border-[#24111D] self-start sm:self-auto">
                     <button
                       type="button"
                       onClick={() => {
@@ -373,7 +373,7 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
                       }}
                       className={`px-2.5 py-1 text-[11px] font-bold rounded-md transition-all ${
                         imageTab === 'file'
-                          ? 'bg-[#522B80] text-white shadow-sm'
+                          ? 'bg-[#8C124A] text-white shadow-sm'
                           : 'text-gray-400 hover:text-white'
                       }`}
                     >
@@ -387,7 +387,7 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
                       }}
                       className={`px-2.5 py-1 text-[11px] font-bold rounded-md transition-all ${
                         imageTab === 'url'
-                          ? 'bg-[#522B80] text-white shadow-sm'
+                          ? 'bg-[#8C124A] text-white shadow-sm'
                           : 'text-gray-400 hover:text-white'
                       }`}
                     >
@@ -408,13 +408,13 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
                 {imageUrls.length < 6 && (
                   <div>
                     {isUploadingImage ? (
-                      <div className="flex items-center justify-center p-4 border border-dashed border-[#8B44F7] rounded-xl bg-[#140b21]/70 space-x-2">
-                        <Loader2 className="w-4 h-4 text-[#E2B86E] animate-spin" />
+                      <div className="flex items-center justify-center p-4 border border-dashed border-[#E6196A] rounded-xl bg-[#120E14]/70 space-x-2">
+                        <Loader2 className="w-4 h-4 text-[#FF5C9E] animate-spin" />
                         <span className="text-xs font-semibold text-white">Subiendo y optimizando imagen...</span>
                       </div>
                     ) : imageTab === 'file' ? (
-                      <label className="border border-dashed border-[#522B80]/80 hover:border-[#E2B86E] bg-[#140b21]/60 hover:bg-[#180d29] rounded-xl p-3.5 flex items-center justify-center gap-2.5 cursor-pointer transition-all group">
-                        <div className="w-7 h-7 rounded-lg bg-[#522B80]/40 flex items-center justify-center text-[#E2B86E] group-hover:scale-105 transition-transform">
+                      <label className="border border-dashed border-[#8C124A]/80 hover:border-[#FF5C9E] bg-[#120E14]/60 hover:bg-[#18121B] rounded-xl p-3.5 flex items-center justify-center gap-2.5 cursor-pointer transition-all group">
+                        <div className="w-7 h-7 rounded-lg bg-[#8C124A]/40 flex items-center justify-center text-[#FF5C9E] group-hover:scale-105 transition-transform">
                           <Upload className="w-4 h-4" />
                         </div>
                         <div className="text-left">
@@ -448,15 +448,15 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
                                 handleAddDirectImageUrl();
                               }
                             }}
-                            className="w-full bg-[#140b21] border border-[#522B80]/60 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#E2B86E]"
+                            className="w-full bg-[#120E14] border border-[#8C124A]/60 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#FF5C9E]"
                           />
                         </div>
                         <button
                           type="button"
                           onClick={handleAddDirectImageUrl}
-                          className="px-3.5 py-2 bg-[#522B80] hover:bg-[#8B44F7] text-white text-xs font-bold rounded-xl shrink-0 transition-all flex items-center gap-1 shadow-md"
+                          className="px-3.5 py-2 bg-[#8C124A] hover:bg-[#E6196A] text-white text-xs font-bold rounded-xl shrink-0 transition-all flex items-center gap-1 shadow-md"
                         >
-                          <Plus className="w-3.5 h-3.5 text-[#E2B86E]" />
+                          <Plus className="w-3.5 h-3.5 text-[#FF5C9E]" />
                           <span>Agregar</span>
                         </button>
                       </div>
@@ -474,7 +474,7 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
                       {imageUrls.map((url, idx) => (
                         <div
                           key={idx}
-                          className="relative rounded-xl overflow-hidden border border-[#522B80] bg-[#140b21] h-24 group shadow-md flex items-center justify-center"
+                          className="relative rounded-xl overflow-hidden border border-[#8C124A] bg-[#120E14] h-24 group shadow-md flex items-center justify-center"
                         >
                           <img
                             src={url}
@@ -487,7 +487,7 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
                             <button
                               type="button"
                               onClick={() => setPreviewImage(url)}
-                              className="p-1.5 rounded-lg bg-[#522B80]/80 text-white hover:bg-[#8B44F7] transition-colors"
+                              className="p-1.5 rounded-lg bg-[#8C124A]/80 text-white hover:bg-[#E6196A] transition-colors"
                               title="Ver en grande"
                             >
                               <Eye className="w-3.5 h-3.5" />
@@ -502,7 +502,7 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
                             </button>
                           </div>
 
-                          <span className="absolute bottom-1 left-1 px-1.5 py-0.5 bg-black/80 rounded text-[9px] font-mono text-[#E2B86E] font-bold">
+                          <span className="absolute bottom-1 left-1 px-1.5 py-0.5 bg-black/80 rounded text-[9px] font-mono text-[#FF5C9E] font-bold">
                             Ajuste #{idx + 1}
                           </span>
                         </div>
@@ -516,7 +516,7 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-gray-300 flex items-center space-x-1.5">
-                    <LinkIcon className="w-3.5 h-3.5 text-[#E2B86E]" />
+                    <LinkIcon className="w-3.5 h-3.5 text-[#FF5C9E]" />
                     <span>Enlace Externo (Aimlab / Kovaaks / Guía)</span>
                   </label>
                   <input
@@ -524,7 +524,7 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
                     value={externalLink}
                     onChange={(e) => setExternalLink(e.target.value)}
                     placeholder="https://aimlab.gg/..."
-                    className="w-full bg-[#0D0914] border border-[#522B80]/60 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#E2B86E]"
+                    className="w-full bg-[#0A090C] border border-[#8C124A]/60 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#FF5C9E]"
                   />
                 </div>
 
@@ -535,16 +535,16 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
                     value={externalLinkLabel}
                     onChange={(e) => setExternalLinkLabel(e.target.value)}
                     placeholder="Abrir Playlist en Aimlab"
-                    className="w-full bg-[#0D0914] border border-[#522B80]/60 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#E2B86E]"
+                    className="w-full bg-[#0A090C] border border-[#8C124A]/60 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#FF5C9E]"
                   />
                 </div>
               </div>
 
               {/* Exercises List Builder (For the Excel Sheet) */}
-              <div className="space-y-2.5 pt-2 border-t border-[#26143E]">
+              <div className="space-y-2.5 pt-2 border-t border-[#24111D]">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-1.5">
-                    <Layers className="w-4 h-4 text-[#8B44F7]" />
+                    <Layers className="w-4 h-4 text-[#E6196A]" />
                     <span className="text-xs font-bold text-white">
                       Ejercicios de la Rutina (Aparecerán en el Check-in diario)
                     </span>
@@ -552,7 +552,7 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
                   <button
                     type="button"
                     onClick={handleAddExercise}
-                    className="px-2.5 py-1 bg-[#522B80]/60 hover:bg-[#522B80] text-[#E2B86E] hover:text-white border border-[#E2B86E]/40 rounded-lg text-xs font-bold flex items-center gap-1 transition-all"
+                    className="px-2.5 py-1 bg-[#8C124A]/60 hover:bg-[#8C124A] text-[#FF5C9E] hover:text-white border border-[#FF5C9E]/40 rounded-lg text-xs font-bold flex items-center gap-1 transition-all"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>+ Agregar Ejercicio</span>
@@ -563,14 +563,14 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
                   {exercises.map((ex, idx) => (
                     <div
                       key={ex.id || idx}
-                      className="flex items-center gap-2 bg-[#0D0914] p-2.5 rounded-xl border border-[#26143E]"
+                      className="flex items-center gap-2 bg-[#0A090C] p-2.5 rounded-xl border border-[#24111D]"
                     >
                       <input
                         type="text"
                         value={ex.category}
                         onChange={(e) => handleUpdateExercise(idx, 'category', e.target.value.toUpperCase())}
                         placeholder="CATEGORÍA (Ej: GALERÍA DE TIRO)"
-                        className="w-44 bg-[#140b21] border border-[#522B80]/60 rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-[#E2B86E] uppercase focus:outline-none focus:border-[#E2B86E]"
+                        className="w-44 bg-[#120E14] border border-[#8C124A]/60 rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-[#FF5C9E] uppercase focus:outline-none focus:border-[#FF5C9E]"
                       />
 
                       <input
@@ -578,7 +578,7 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
                         value={ex.name}
                         onChange={(e) => handleUpdateExercise(idx, 'name', e.target.value)}
                         placeholder="Nombre del Ejercicio (Ej: 200 Bots One Taps)"
-                        className="flex-1 bg-[#140b21] border border-[#522B80]/60 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E2B86E]"
+                        className="flex-1 bg-[#120E14] border border-[#8C124A]/60 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#FF5C9E]"
                       />
 
                       <button
@@ -596,7 +596,7 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
             </div>
 
             {/* Footer Actions */}
-            <div className="p-4 bg-[#0D0914] border-t border-[#26143E] flex items-center justify-end space-x-2 shrink-0">
+            <div className="p-4 bg-[#0A090C] border-t border-[#24111D] flex items-center justify-end space-x-2 shrink-0">
               <Button variant="outline" size="sm" type="button" onClick={onClose}>
                 Cancelar
               </Button>
@@ -622,18 +622,18 @@ export const RoutineModal: React.FC<RoutineModalProps> = ({
           onClick={() => setPreviewImage(null)}
         >
           <div
-            className="relative max-w-4xl max-h-[90vh] bg-[#140b21] border border-[#522B80] rounded-2xl overflow-hidden shadow-2xl p-2 flex flex-col"
+            className="relative max-w-4xl max-h-[90vh] bg-[#120E14] border border-[#8C124A] rounded-2xl overflow-hidden shadow-2xl p-2 flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between p-2 border-b border-[#26143E]">
+            <div className="flex items-center justify-between p-2 border-b border-[#24111D]">
               <div className="flex items-center space-x-2 text-xs font-bold text-white">
-                <Sparkles className="w-4 h-4 text-[#E2B86E]" />
+                <Sparkles className="w-4 h-4 text-[#FF5C9E]" />
                 <span>Vista Previa de Configuración</span>
               </div>
               <button
                 type="button"
                 onClick={() => setPreviewImage(null)}
-                className="p-1 rounded-lg text-gray-400 hover:text-white hover:bg-[#26143E] transition-colors"
+                className="p-1 rounded-lg text-gray-400 hover:text-white hover:bg-[#24111D] transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>

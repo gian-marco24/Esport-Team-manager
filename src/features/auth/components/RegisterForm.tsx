@@ -30,7 +30,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ invitation }) => {
         <Input
           label="Correo Electrónico"
           type="email"
-          placeholder="usuario@ursgamara.gg"
+          placeholder="usuario@completosgaming.gg"
           leftIcon={<Mail className="w-4 h-4" />}
           error={errors.email?.message}
           {...register('email')}
@@ -40,7 +40,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ invitation }) => {
           label={isTagRequired ? 'Tag del Juego (Riot Tag / Gamertag) *' : 'Tag del Juego (Opcional)'}
           type="text"
           placeholder={isTagRequired ? 'ej: #LAN o #1234 (Obligatorio)' : 'ej: #LAN o #1234 (Opcional)'}
-          leftIcon={<Hash className="w-4 h-4 text-[#E2B86E]" />}
+          leftIcon={<Hash className="w-4 h-4 text-[#FF5C9E]" />}
           error={errors.gameTag?.message}
           {...register('gameTag')}
         />
@@ -83,7 +83,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ invitation }) => {
         >
           <option value="">Selecciona tu país...</option>
           {AMERICAN_COUNTRIES.map((country) => (
-            <option key={country} value={country} className="bg-[#140b21] text-white">
+            <option key={country} value={country} className="bg-[#120E14] text-white">
               {country}
             </option>
           ))}
@@ -93,9 +93,9 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ invitation }) => {
       <Button
         type="submit"
         variant="secondary"
-        className="w-full mt-5 py-3 text-sm font-bold shadow-lg shadow-[#8B44F7]/25 text-[#1c0c32]"
+        className="w-full mt-5 py-3 text-sm font-bold shadow-lg shadow-[#E6196A]/25 text-[#1E1120]"
         isLoading={isSubmitting}
-        rightIcon={<ArrowRight className="w-4 h-4 text-[#1c0c32]" />}
+        rightIcon={<ArrowRight className="w-4 h-4 text-[#1E1120]" />}
       >
         Completar Registro e Ingresar
       </Button>

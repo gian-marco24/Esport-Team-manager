@@ -102,17 +102,17 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
   const todayStr = formatLocalDateString(new Date());
 
   return (
-    <div className="bg-[#140b21] border border-[#26143E] rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col space-y-4 h-full">
+    <div className="bg-[#120E14] border border-[#24111D] rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col space-y-4 h-full">
       {/* HEADER CALENDARIO */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#26143E] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#24111D] pb-4">
         {/* Título de Mes & Navegación */}
         <div className="flex items-center space-x-3.5">
-          <div className="w-12 h-12 rounded-xl bg-[#522B80]/60 border border-[#8B44F7]/40 flex items-center justify-center text-[#E2B86E] shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-[#8C124A]/60 border border-[#E6196A]/40 flex items-center justify-center text-[#FF5C9E] shrink-0">
             <CalendarIcon className="w-6 h-6" />
           </div>
           <div>
             <h2 className="text-xl sm:text-2xl font-black text-white tracking-wide">
-              {MONTH_NAMES[month]} <span className="text-[#E2B86E]">{year}</span>
+              {MONTH_NAMES[month]} <span className="text-[#FF5C9E]">{year}</span>
             </h2>
             <p className="text-xs text-gray-400 font-medium">Calendario Oficial de Entrenamientos & Competencias</p>
           </div>
@@ -120,27 +120,27 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
 
         {/* Botones Controles */}
         <div className="flex items-center space-x-2">
-          <Button variant="ghost" size="sm" onClick={handlePrevMonth} className="p-2.5 border border-[#8B44F7]/20">
+          <Button variant="ghost" size="sm" onClick={handlePrevMonth} className="p-2.5 border border-[#E6196A]/20">
             <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 text-gray-300" />
           </Button>
           <Button
             variant="secondary"
             size="sm"
             onClick={handleToday}
-            className="text-xs sm:text-sm font-semibold px-4 py-1.5 bg-[#26143E] hover:bg-[#522B80]"
+            className="text-xs sm:text-sm font-semibold px-4 py-1.5 bg-[#24111D] hover:bg-[#8C124A]"
           >
             Hoy
           </Button>
-          <Button variant="ghost" size="sm" onClick={handleNextMonth} className="p-2.5 border border-[#8B44F7]/20">
+          <Button variant="ghost" size="sm" onClick={handleNextMonth} className="p-2.5 border border-[#E6196A]/20">
             <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-gray-300" />
           </Button>
         </div>
       </div>
 
       {/* FILTROS DE CATEGORÍA */}
-      <div className="flex items-center space-x-2.5 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-[#522B80]">
-        <div className="flex items-center space-x-1.5 pr-2.5 border-r border-[#26143E] text-xs sm:text-sm text-gray-400 font-medium shrink-0">
-          <Filter className="w-4 h-4 text-[#E2B86E]" />
+      <div className="flex items-center space-x-2.5 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-[#8C124A]">
+        <div className="flex items-center space-x-1.5 pr-2.5 border-r border-[#24111D] text-xs sm:text-sm text-gray-400 font-medium shrink-0">
+          <Filter className="w-4 h-4 text-[#FF5C9E]" />
           <span>Filtro:</span>
         </div>
 
@@ -148,8 +148,8 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
           onClick={() => onFilterChange('all')}
           className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all shrink-0 border ${
             selectedTypeFilter === 'all'
-              ? 'bg-[#8B44F7] text-white border-[#E2B86E] shadow-md shadow-[#8B44F7]/30'
-              : 'bg-[#26143E]/60 text-gray-400 border-transparent hover:text-white hover:bg-[#26143E]'
+              ? 'bg-[#E6196A] text-white border-[#FF5C9E] shadow-md shadow-[#E6196A]/30'
+              : 'bg-[#24111D]/60 text-gray-400 border-transparent hover:text-white hover:bg-[#24111D]'
           }`}
         >
           Todos
@@ -166,7 +166,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
               className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all shrink-0 flex items-center space-x-1.5 border ${
                 isSelected
                   ? `${cfg.badgeBg} ${cfg.badgeText} ${cfg.badgeBorder} shadow-sm font-bold scale-105`
-                  : 'bg-[#0D0914]/50 text-gray-400 border-[#26143E] hover:text-gray-200'
+                  : 'bg-[#0A090C]/50 text-gray-400 border-[#24111D] hover:text-gray-200'
               }`}
             >
               <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: cfg.dotColor }} />
@@ -179,7 +179,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
       {/* CUADRÍCULA DEL CALENDARIO */}
       <div className="flex-1 min-h-[520px] flex flex-col">
         {/* Cabecera Días de la Semana */}
-        <div className="grid grid-cols-7 text-center border-b border-[#26143E] pb-2.5 mb-2.5">
+        <div className="grid grid-cols-7 text-center border-b border-[#24111D] pb-2.5 mb-2.5">
           {WEEKDAY_NAMES.map((name) => (
             <div key={name} className="text-xs sm:text-sm font-bold text-gray-400 uppercase tracking-wider">
               {name}
@@ -200,12 +200,12 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
                 onClick={() => onSelectDate(cell.dateStr)}
                 className={`group relative p-2 sm:p-2.5 rounded-xl border flex flex-col justify-between transition-all cursor-pointer min-h-[95px] sm:min-h-[110px] 2xl:min-h-[125px] ${
                   !cell.isCurrentMonth
-                    ? 'bg-[#0D0914]/40 border-[#26143E]/40 text-gray-600 hover:border-[#8B44F7]/30'
+                    ? 'bg-[#0A090C]/40 border-[#24111D]/40 text-gray-600 hover:border-[#E6196A]/30'
                     : isSelected
-                    ? 'bg-[#26143E]/90 border-[#E2B86E] shadow-lg shadow-[#8B44F7]/20 ring-1 ring-[#E2B86E]/50'
+                    ? 'bg-[#24111D]/90 border-[#FF5C9E] shadow-lg shadow-[#E6196A]/20 ring-1 ring-[#FF5C9E]/50'
                     : isToday
-                    ? 'bg-[#522B80]/30 border-[#8B44F7] text-white'
-                    : 'bg-[#0D0914]/80 border-[#26143E] hover:bg-[#26143E]/50 hover:border-[#8B44F7]/40 text-gray-300'
+                    ? 'bg-[#8C124A]/30 border-[#E6196A] text-white'
+                    : 'bg-[#0A090C]/80 border-[#24111D] hover:bg-[#24111D]/50 hover:border-[#E6196A]/40 text-gray-300'
                 }`}
               >
                 {/* Header del Día */}
@@ -213,9 +213,9 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
                   <span
                     className={`text-xs sm:text-sm font-bold px-2 py-0.5 rounded-md ${
                       isToday
-                        ? 'bg-[#8B44F7] text-white shadow-sm'
+                        ? 'bg-[#E6196A] text-white shadow-sm'
                         : isSelected
-                        ? 'text-[#E2B86E] font-black'
+                        ? 'text-[#FF5C9E] font-black'
                         : cell.isCurrentMonth
                         ? 'text-gray-300'
                         : 'text-gray-600'
@@ -231,7 +231,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
                       onOpenAddModal(cell.dateStr);
                     }}
                     title="Agregar evento este día"
-                    className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-lg bg-[#522B80] hover:bg-[#8B44F7] text-white"
+                    className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-lg bg-[#8C124A] hover:bg-[#E6196A] text-white"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </button>
@@ -253,7 +253,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
                   })}
 
                   {dayEvents.length > 2 && (
-                    <div className="text-[10px] sm:text-xs text-[#E2B86E] font-bold px-1">
+                    <div className="text-[10px] sm:text-xs text-[#FF5C9E] font-bold px-1">
                       +{dayEvents.length - 2} más
                     </div>
                   )}
@@ -266,7 +266,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
                       <span
                         key={evt.id}
                         className="w-2 h-2 rounded-full"
-                        style={{ backgroundColor: EVENT_TYPES_CONFIG[evt.type]?.dotColor || '#8B44F7' }}
+                        style={{ backgroundColor: EVENT_TYPES_CONFIG[evt.type]?.dotColor || '#E6196A' }}
                       />
                     ))}
                   </div>

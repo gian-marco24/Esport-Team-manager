@@ -20,7 +20,7 @@ import { Badge } from '../../../components/ui/Badge';
 import { LoadingSpinner } from '../../../components/feedback/LoadingSpinner';
 import { matchService } from '../../scrims-tournaments/services/matchService';
 import { teamService } from '../../teams/services/teamService';
-import { URS_GAMARA_TEAM } from '../../teams/config/currentTeam.config';
+import { COMPLETOS_GAMING_TEAM } from '../../teams/config/currentTeam.config';
 import { valorantApiService, type ValorantAgent, type ValorantMapData } from '../../../services/valorantApiService';
 import {
   statsCalculationService,
@@ -51,8 +51,8 @@ export const StatsAnalyticsPage: React.FC = () => {
       try {
         const [matchList, rosterList, memberList, agentList, mapList] = await Promise.all([
           matchService.getMatches(),
-          teamService.getRosters(URS_GAMARA_TEAM.id),
-          teamService.getMembers(URS_GAMARA_TEAM.id),
+          teamService.getRosters(COMPLETOS_GAMING_TEAM.id),
+          teamService.getMembers(COMPLETOS_GAMING_TEAM.id),
           valorantApiService.getAgents(),
           valorantApiService.getMaps(),
         ]);
@@ -169,16 +169,16 @@ export const StatsAnalyticsPage: React.FC = () => {
   return (
     <div className="space-y-6 w-full pb-12 animate-fadeIn">
       {/* 1. TOP HEADER & ROSTER FILTER */}
-      <div className="bg-gradient-to-r from-[#1c0c32] via-[#26143E] to-[#140b21] border border-[#8B44F7]/40 rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+      <div className="bg-gradient-to-r from-[#1E1120] via-[#24111D] to-[#120E14] border border-[#E6196A]/40 rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
         <div className="absolute right-0 top-0 translate-x-10 -translate-y-8 opacity-10 pointer-events-none">
-          <Activity className="w-80 h-80 text-[#E2B86E]" />
+          <Activity className="w-80 h-80 text-[#FF5C9E]" />
         </div>
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-1.5">
             <div className="flex items-center space-x-2">
               <Badge variant="gold" className="text-xs font-bold">
-                URS GAMARA ANALYTICS
+                COMPLETOS GAMING ANALYTICS
               </Badge>
               <span className="text-sm text-gray-400 font-medium">• Panel de Rendimiento</span>
             </div>
@@ -192,8 +192,8 @@ export const StatsAnalyticsPage: React.FC = () => {
 
           {/* ROSTER FILTER SELECTOR */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 shrink-0">
-            <div className="flex items-center space-x-2.5 bg-[#140b21]/90 border border-[#8B44F7]/40 rounded-2xl p-2.5 shadow-md">
-              <Filter className="w-5 h-5 text-[#E2B86E] ml-2 shrink-0" />
+            <div className="flex items-center space-x-2.5 bg-[#120E14]/90 border border-[#E6196A]/40 rounded-2xl p-2.5 shadow-md">
+              <Filter className="w-5 h-5 text-[#FF5C9E] ml-2 shrink-0" />
               <div className="flex flex-col">
                 <span className="text-[10px] uppercase font-bold text-gray-400 px-1">Filtro por Roster</span>
                 <select
@@ -201,13 +201,13 @@ export const StatsAnalyticsPage: React.FC = () => {
                   onChange={(e) => setSelectedRosterId(e.target.value)}
                   className="bg-transparent text-sm font-bold text-white focus:outline-none cursor-pointer pr-4"
                 >
-                  <option value="all" className="bg-[#140b21] text-white">
+                  <option value="all" className="bg-[#120E14] text-white">
                     🌐 Todos los Rosters ({matches.length} partidos)
                   </option>
                   {rosters.map((r) => {
                     const matchCount = matches.filter((m) => m.rosterId === r.id).length;
                     return (
-                      <option key={r.id} value={r.id} className="bg-[#140b21] text-white">
+                      <option key={r.id} value={r.id} className="bg-[#120E14] text-white">
                         🎮 {r.name} ({r.game}) • {matchCount} partidas
                       </option>
                     );
@@ -222,8 +222,8 @@ export const StatsAnalyticsPage: React.FC = () => {
       {/* 2. GENERAL KPIS GRID (SCRIMS + TOURNAMENTS + ROUNDS) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         {/* Total Matches & Winrate */}
-        <Card glow="purple" className="p-5 sm:p-6 flex items-center space-x-4 bg-[#180d29]/90">
-          <div className="w-14 h-14 rounded-2xl bg-[#522B80]/50 border border-[#8B44F7]/40 flex items-center justify-center text-[#8B44F7] shrink-0">
+        <Card glow="purple" className="p-5 sm:p-6 flex items-center space-x-4 bg-[#18121B]/90">
+          <div className="w-14 h-14 rounded-2xl bg-[#8C124A]/50 border border-[#E6196A]/40 flex items-center justify-center text-[#E6196A] shrink-0">
             <Swords className="w-7 h-7" />
           </div>
           <div className="min-w-0 flex-1">
@@ -244,16 +244,16 @@ export const StatsAnalyticsPage: React.FC = () => {
         </Card>
 
         {/* Winrate Global */}
-        <Card glow="gold" className="p-5 sm:p-6 flex items-center space-x-4 bg-[#180d29]/90">
-          <div className="w-14 h-14 rounded-2xl bg-[#A88144]/30 border border-[#E2B86E]/40 flex items-center justify-center text-[#E2B86E] shrink-0">
+        <Card glow="gold" className="p-5 sm:p-6 flex items-center space-x-4 bg-[#18121B]/90">
+          <div className="w-14 h-14 rounded-2xl bg-[#B81458]/30 border border-[#FF5C9E]/40 flex items-center justify-center text-[#FF5C9E] shrink-0">
             <Flame className="w-7 h-7" />
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-xs uppercase font-bold text-gray-400">Winrate Global</p>
-            <p className="text-2xl sm:text-3xl font-black text-[#E2B86E]">{generalStats.overallWinRate}%</p>
-            <div className="w-full bg-[#26143E] h-2 rounded-full overflow-hidden mt-2">
+            <p className="text-2xl sm:text-3xl font-black text-[#FF5C9E]">{generalStats.overallWinRate}%</p>
+            <div className="w-full bg-[#24111D] h-2 rounded-full overflow-hidden mt-2">
               <div
-                className="bg-gradient-to-r from-[#8B44F7] to-[#E2B86E] h-full rounded-full"
+                className="bg-gradient-to-r from-[#E6196A] to-[#FF5C9E] h-full rounded-full"
                 style={{ width: `${generalStats.overallWinRate}%` }}
               />
             </div>
@@ -261,8 +261,8 @@ export const StatsAnalyticsPage: React.FC = () => {
         </Card>
 
         {/* Scrims vs Torneos Breakdown */}
-        <Card glow="purple" className="p-5 sm:p-6 flex items-center space-x-4 bg-[#180d29]/90">
-          <div className="w-14 h-14 rounded-2xl bg-[#522B80]/50 border border-[#8B44F7]/40 flex items-center justify-center text-[#8B44F7] shrink-0">
+        <Card glow="purple" className="p-5 sm:p-6 flex items-center space-x-4 bg-[#18121B]/90">
+          <div className="w-14 h-14 rounded-2xl bg-[#8C124A]/50 border border-[#E6196A]/40 flex items-center justify-center text-[#E6196A] shrink-0">
             <Trophy className="w-7 h-7" />
           </div>
           <div className="min-w-0 flex-1 space-y-1">
@@ -275,7 +275,7 @@ export const StatsAnalyticsPage: React.FC = () => {
             </div>
             <div className="flex items-center justify-between text-xs sm:text-sm">
               <span className="text-gray-300 font-semibold">Torneos:</span>
-              <span className="font-extrabold text-[#E2B86E]">
+              <span className="font-extrabold text-[#FF5C9E]">
                 {generalStats.tournamentsWins}W - {generalStats.tournamentsLosses}L ({generalStats.tournamentsWinRate}%)
               </span>
             </div>
@@ -283,8 +283,8 @@ export const StatsAnalyticsPage: React.FC = () => {
         </Card>
 
         {/* Round Differential (+/-) */}
-        <Card glow="gold" className="p-5 sm:p-6 flex items-center space-x-4 bg-[#180d29]/90">
-          <div className="w-14 h-14 rounded-2xl bg-[#A88144]/30 border border-[#E2B86E]/40 flex items-center justify-center text-[#E2B86E] shrink-0">
+        <Card glow="gold" className="p-5 sm:p-6 flex items-center space-x-4 bg-[#18121B]/90">
+          <div className="w-14 h-14 rounded-2xl bg-[#B81458]/30 border border-[#FF5C9E]/40 flex items-center justify-center text-[#FF5C9E] shrink-0">
             <Target className="w-7 h-7" />
           </div>
           <div className="min-w-0 flex-1">
@@ -307,7 +307,7 @@ export const StatsAnalyticsPage: React.FC = () => {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-xl bg-[#522B80]/40 border border-[#8B44F7]/40 flex items-center justify-center text-[#E2B86E]">
+            <div className="w-9 h-9 rounded-xl bg-[#8C124A]/40 border border-[#E6196A]/40 flex items-center justify-center text-[#FF5C9E]">
               <MapPin className="w-5 h-5" />
             </div>
             <div>
@@ -325,7 +325,7 @@ export const StatsAnalyticsPage: React.FC = () => {
         </div>
 
         {mapStats.length === 0 ? (
-          <Card glow="purple" className="p-10 text-center space-y-2 bg-[#180d29]/60">
+          <Card glow="purple" className="p-10 text-center space-y-2 bg-[#18121B]/60">
             <MapPin className="w-10 h-10 text-gray-500 mx-auto" />
             <p className="text-sm font-bold text-white">Sin datos de mapas para este roster</p>
             <p className="text-xs text-gray-400">
@@ -342,12 +342,12 @@ export const StatsAnalyticsPage: React.FC = () => {
                     key={m.mapName}
                     className={`relative rounded-2xl overflow-hidden border transition-all duration-300 group ${
                       isBestMap
-                        ? 'border-[#E2B86E] bg-gradient-to-b from-[#26143E] to-[#140b21] shadow-xl shadow-[#E2B86E]/10'
-                        : 'border-[#522B80]/40 bg-[#180d29]/90 hover:border-[#8B44F7]'
+                        ? 'border-[#FF5C9E] bg-gradient-to-b from-[#24111D] to-[#120E14] shadow-xl shadow-[#FF5C9E]/10'
+                        : 'border-[#8C124A]/40 bg-[#18121B]/90 hover:border-[#E6196A]'
                     }`}
                   >
                     {/* Map Background Splash Banner */}
-                    <div className="h-36 sm:h-40 relative overflow-hidden bg-[#0D0914]">
+                    <div className="h-36 sm:h-40 relative overflow-hidden bg-[#0A090C]">
                       {m.splashUrl ? (
                         <img
                           src={m.splashUrl}
@@ -355,9 +355,9 @@ export const StatsAnalyticsPage: React.FC = () => {
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60"
                         />
                       ) : (
-                        <div className="w-full h-full bg-gradient-to-r from-[#522B80] to-[#26143E] opacity-40" />
+                        <div className="w-full h-full bg-gradient-to-r from-[#8C124A] to-[#24111D] opacity-40" />
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#140b21] via-transparent to-black/40" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#120E14] via-transparent to-black/40" />
 
                       {/* Badge on top */}
                       <div className="absolute top-3 left-3.5 right-3.5 flex items-center justify-between">
@@ -382,23 +382,23 @@ export const StatsAnalyticsPage: React.FC = () => {
                     {/* Map Stats Details */}
                     <div className="p-4 sm:p-5 space-y-3.5">
                       <div className="grid grid-cols-3 gap-2 text-center">
-                        <div className="p-2.5 bg-[#140b21] rounded-xl border border-[#522B80]/30">
+                        <div className="p-2.5 bg-[#120E14] rounded-xl border border-[#8C124A]/30">
                           <span className="text-[10px] uppercase font-bold text-gray-400 block">Winrate</span>
-                          <span className="text-sm sm:text-base font-extrabold text-[#E2B86E]">{m.winRate}%</span>
+                          <span className="text-sm sm:text-base font-extrabold text-[#FF5C9E]">{m.winRate}%</span>
                         </div>
-                        <div className="p-2.5 bg-[#140b21] rounded-xl border border-[#522B80]/30">
+                        <div className="p-2.5 bg-[#120E14] rounded-xl border border-[#8C124A]/30">
                           <span className="text-[10px] uppercase font-bold text-gray-400 block">Record</span>
                           <span className="text-xs sm:text-sm font-bold text-white">
                             <span className="text-emerald-400">{m.wins}W</span> - <span className="text-red-400">{m.losses}L</span>
                           </span>
                         </div>
-                        <div className="p-2.5 bg-[#140b21] rounded-xl border border-[#522B80]/30">
+                        <div className="p-2.5 bg-[#120E14] rounded-xl border border-[#8C124A]/30">
                           <span className="text-[10px] uppercase font-bold text-gray-400 block">K/D Equipo</span>
-                          <span className="text-xs sm:text-sm font-bold text-purple-300">{m.teamAvgKda}</span>
+                          <span className="text-xs sm:text-sm font-bold text-pink-300">{m.teamAvgKda}</span>
                         </div>
                       </div>
 
-                      <div className="pt-2 border-t border-[#26143E] flex items-center justify-between text-xs text-gray-400">
+                      <div className="pt-2 border-t border-[#24111D] flex items-center justify-between text-xs text-gray-400">
                         <span>
                           Rondas: <strong className="text-white">{m.roundsWon}</strong> - <strong className="text-gray-300">{m.roundsLost}</strong>{' '}
                           <span className={m.roundDiff >= 0 ? 'text-emerald-400 font-bold' : 'text-red-400 font-bold'}>
@@ -407,7 +407,7 @@ export const StatsAnalyticsPage: React.FC = () => {
                         </span>
                         {m.bestPlayerNick && (
                           <span className="text-right truncate max-w-[140px]">
-                            MVP: <strong className="text-[#E2B86E]">{m.bestPlayerNick}</strong>
+                            MVP: <strong className="text-[#FF5C9E]">{m.bestPlayerNick}</strong>
                           </span>
                         )}
                       </div>
@@ -423,13 +423,13 @@ export const StatsAnalyticsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowAllMaps((prev) => !prev)}
-                  className="px-6 py-2.5 rounded-xl bg-[#180d29] hover:bg-[#26143E] border border-[#522B80]/70 hover:border-[#E2B86E] text-xs sm:text-sm font-bold text-gray-200 hover:text-white flex items-center space-x-2 transition-all shadow-lg hover:shadow-[#8B44F7]/25 cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-[#18121B] hover:bg-[#24111D] border border-[#8C124A]/70 hover:border-[#FF5C9E] text-xs sm:text-sm font-bold text-gray-200 hover:text-white flex items-center space-x-2 transition-all shadow-lg hover:shadow-[#E6196A]/25 cursor-pointer"
                 >
                   <span>{showAllMaps ? 'Ver menos' : `Ver más (${mapStats.length - 4} mapas restantes)`}</span>
                   {showAllMaps ? (
-                    <ChevronUp className="w-4 h-4 text-[#E2B86E]" />
+                    <ChevronUp className="w-4 h-4 text-[#FF5C9E]" />
                   ) : (
-                    <ChevronDown className="w-4 h-4 text-[#E2B86E]" />
+                    <ChevronDown className="w-4 h-4 text-[#FF5C9E]" />
                   )}
                 </button>
               </div>
@@ -442,7 +442,7 @@ export const StatsAnalyticsPage: React.FC = () => {
       <div className="space-y-4 pt-2">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-xl bg-[#522B80]/40 border border-[#8B44F7]/40 flex items-center justify-center text-[#8B44F7]">
+            <div className="w-9 h-9 rounded-xl bg-[#8C124A]/40 border border-[#E6196A]/40 flex items-center justify-center text-[#E6196A]">
               <Crosshair className="w-5 h-5" />
             </div>
             <div>
@@ -467,10 +467,10 @@ export const StatsAnalyticsPage: React.FC = () => {
           </div>
         </div>
 
-        <Card glow="purple" className="p-0 overflow-hidden border border-[#522B80]/50 bg-[#140b21]/95 rounded-2xl">
+        <Card glow="purple" className="p-0 overflow-hidden border border-[#8C124A]/50 bg-[#120E14]/95 rounded-2xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-[#26143E] text-gray-300 uppercase font-semibold text-xs tracking-wider border-b border-[#522B80]/60">
+              <thead className="bg-[#24111D] text-gray-300 uppercase font-semibold text-xs tracking-wider border-b border-[#8C124A]/60">
                 <tr>
                   <th className="py-4 px-4 cursor-pointer hover:text-white select-none" onClick={() => handleSort('displayName')}>
                     <div className="flex items-center space-x-1.5">
@@ -492,7 +492,7 @@ export const StatsAnalyticsPage: React.FC = () => {
                     </div>
                   </th>
                   <th className="py-4 px-4 text-center cursor-pointer hover:text-white select-none" onClick={() => handleSort('kdaRatio')}>
-                    <div className="flex items-center justify-center space-x-1.5 text-[#E2B86E]">
+                    <div className="flex items-center justify-center space-x-1.5 text-[#FF5C9E]">
                       <span>KDA Ratio</span>
                       <ArrowUpDown className="w-3.5 h-3.5" />
                     </div>
@@ -507,7 +507,7 @@ export const StatsAnalyticsPage: React.FC = () => {
                   <th className="py-4 px-4 text-right select-none">Mejor Mapa</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#26143E]/70">
+              <tbody className="divide-y divide-[#24111D]/70">
                 {sortedAndFilteredPlayers.length === 0 ? (
                   <tr>
                     <td colSpan={8} className="py-10 text-center text-gray-400 italic">
@@ -519,18 +519,18 @@ export const StatsAnalyticsPage: React.FC = () => {
                     const isPositiveKda = p.kdaRatio >= 1.2;
 
                     return (
-                      <tr key={p.displayName} className="hover:bg-[#1c0c32]/70 transition-colors">
+                      <tr key={p.displayName} className="hover:bg-[#1E1120]/70 transition-colors">
                         {/* Player Nickname & Tag */}
                         <td className="py-4 px-4">
                           <div className="flex items-center space-x-3">
-                            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#8B44F7] to-[#522B80] flex items-center justify-center font-bold text-white shadow shrink-0 text-sm sm:text-base">
+                            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#E6196A] to-[#8C124A] flex items-center justify-center font-bold text-white shadow shrink-0 text-sm sm:text-base">
                               {p.displayName.charAt(0).toUpperCase()}
                             </div>
                             <div className="min-w-0">
                               <div className="font-bold text-white text-xs sm:text-sm flex items-center space-x-1.5 truncate">
                                 <span>{p.displayName}</span>
                                 {p.gameTag && (
-                                  <span className="text-xs text-[#E2B86E] font-mono bg-[#26143E] px-1.5 py-0.5 rounded border border-[#8B44F7]/30">
+                                  <span className="text-xs text-[#FF5C9E] font-mono bg-[#24111D] px-1.5 py-0.5 rounded border border-[#E6196A]/30">
                                     {p.gameTag}
                                   </span>
                                 )}
@@ -547,10 +547,10 @@ export const StatsAnalyticsPage: React.FC = () => {
                               <img
                                 src={p.mostPlayedAgentIcon}
                                 alt={p.mostPlayedAgent}
-                                className="w-8 h-8 rounded-lg bg-[#26143E] object-contain p-0.5 border border-[#8B44F7]/40 shrink-0"
+                                className="w-8 h-8 rounded-lg bg-[#24111D] object-contain p-0.5 border border-[#E6196A]/40 shrink-0"
                               />
                             ) : (
-                              <div className="w-8 h-8 rounded-lg bg-[#26143E] flex items-center justify-center text-gray-500 text-xs shrink-0">
+                              <div className="w-8 h-8 rounded-lg bg-[#24111D] flex items-center justify-center text-gray-500 text-xs shrink-0">
                                 ?
                               </div>
                             )}
@@ -572,7 +572,7 @@ export const StatsAnalyticsPage: React.FC = () => {
                               p.winRate >= 60
                                 ? 'text-emerald-400'
                                 : p.winRate >= 45
-                                ? 'text-[#E2B86E]'
+                                ? 'text-[#FF5C9E]'
                                 : 'text-gray-300'
                             }`}
                           >
@@ -587,7 +587,7 @@ export const StatsAnalyticsPage: React.FC = () => {
                               isPositiveKda
                                 ? 'bg-emerald-950/70 text-emerald-300 border border-emerald-500/40'
                                 : p.kdaRatio >= 1.0
-                                ? 'bg-[#522B80]/60 text-purple-200 border border-[#8B44F7]/40'
+                                ? 'bg-[#8C124A]/60 text-pink-200 border border-[#E6196A]/40'
                                 : 'bg-red-950/60 text-red-300 border border-red-500/40'
                             }`}
                           >
@@ -602,7 +602,7 @@ export const StatsAnalyticsPage: React.FC = () => {
 
                         {/* First Kills */}
                         <td className="py-4 px-4 text-center">
-                          <span className="font-bold text-[#E2B86E] text-xs sm:text-sm">{p.totalFirstKills}</span>
+                          <span className="font-bold text-[#FF5C9E] text-xs sm:text-sm">{p.totalFirstKills}</span>
                           <span className="text-xs text-gray-400 ml-1">({p.avgFirstKills}/p)</span>
                         </td>
 
@@ -610,7 +610,7 @@ export const StatsAnalyticsPage: React.FC = () => {
                         <td className="py-4 px-4 text-right">
                           <div className="font-bold text-white text-xs sm:text-sm">{p.bestMap}</div>
                           {p.bestMapWinRate !== undefined ? (
-                            <span className="text-xs text-[#8B44F7] font-semibold">
+                            <span className="text-xs text-[#E6196A] font-semibold">
                               {p.bestMapWinRate}% WR
                             </span>
                           ) : null}

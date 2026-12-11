@@ -6,7 +6,7 @@ import { Button } from '../../../components/ui/Button';
 import { Input } from '../../../components/ui/Input';
 import { useAuthContext } from '../../../app/providers/AuthProvider';
 import { teamService } from '../../teams/services/teamService';
-import { URS_GAMARA_TEAM } from '../../teams/config/currentTeam.config';
+import { COMPLETOS_GAMING_TEAM } from '../../teams/config/currentTeam.config';
 import type { TeamMember, Roster } from '../../teams/types';
 
 export interface FormattedMemberOption {
@@ -85,8 +85,8 @@ export const AddEventModal: React.FC<AddEventModalProps> = ({
       const fetchData = async () => {
         try {
           const [mList, rList] = await Promise.all([
-            teamService.getMembers(URS_GAMARA_TEAM.id),
-            teamService.getRosters(URS_GAMARA_TEAM.id),
+            teamService.getMembers(COMPLETOS_GAMING_TEAM.id),
+            teamService.getRosters(COMPLETOS_GAMING_TEAM.id),
           ]);
           setTeamMembers(mList);
           setTeamRosters(rList);
@@ -396,11 +396,11 @@ export const AddEventModal: React.FC<AddEventModalProps> = ({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-xl bg-[#140b21] border border-[#26143E] rounded-2xl shadow-2xl overflow-hidden my-8">
+      <div className="relative w-full max-w-xl bg-[#120E14] border border-[#24111D] rounded-2xl shadow-2xl overflow-hidden my-8">
         {/* Header Modal */}
-        <div className="p-5 border-b border-[#26143E] flex items-center justify-between bg-gradient-to-r from-[#26143E] to-[#140b21]">
+        <div className="p-5 border-b border-[#24111D] flex items-center justify-between bg-gradient-to-r from-[#24111D] to-[#120E14]">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-[#522B80] border border-[#8B44F7]/40 flex items-center justify-center text-[#E2B86E]">
+            <div className="w-10 h-10 rounded-xl bg-[#8C124A] border border-[#E6196A]/40 flex items-center justify-center text-[#FF5C9E]">
               <CalendarIcon className="w-5 h-5" />
             </div>
             <div>
@@ -411,7 +411,7 @@ export const AddEventModal: React.FC<AddEventModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-[#26143E] transition-colors"
+            className="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-[#24111D] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -447,8 +447,8 @@ export const AddEventModal: React.FC<AddEventModalProps> = ({
                     }}
                     className={`p-2.5 rounded-xl border text-left text-xs font-semibold transition-all flex items-center space-x-2 ${
                       isSelected
-                        ? `${cfg.badgeBg} ${cfg.badgeText} ${cfg.badgeBorder} ring-2 ring-[#E2B86E]/50 shadow-md`
-                        : 'bg-[#0D0914]/60 border-[#26143E] text-gray-400 hover:text-white hover:bg-[#26143E]/50'
+                        ? `${cfg.badgeBg} ${cfg.badgeText} ${cfg.badgeBorder} ring-2 ring-[#FF5C9E]/50 shadow-md`
+                        : 'bg-[#0A090C]/60 border-[#24111D] text-gray-400 hover:text-white hover:bg-[#24111D]/50'
                     }`}
                   >
                     <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: cfg.dotColor }} />
@@ -500,20 +500,20 @@ export const AddEventModal: React.FC<AddEventModalProps> = ({
                         }
                         setTitle(`Falta Prevista - ${newAbsent}`);
                       }}
-                      className="w-full bg-[#0D0914] border border-[#26143E] rounded-lg px-3 py-2 text-xs text-white focus:border-[#8B44F7] outline-none"
+                      className="w-full bg-[#0A090C] border border-[#24111D] rounded-lg px-3 py-2 text-xs text-white focus:border-[#E6196A] outline-none"
                       required
                     >
                       {absenceRosterGroups.map((group) => (
                         <optgroup
                           key={group.rosterId}
                           label={`${group.rosterName} (${group.game})`}
-                          className="bg-[#140b21] text-[#E2B86E] font-bold"
+                          className="bg-[#120E14] text-[#FF5C9E] font-bold"
                         >
                           {group.members.map((m) => (
                             <option
                               key={`${group.rosterId}-${m.id}`}
                               value={m.formattedLabel}
-                              className="bg-[#140b21] text-white font-normal"
+                              className="bg-[#120E14] text-white font-normal"
                             >
                               {m.formattedLabel}
                             </option>
@@ -530,7 +530,7 @@ export const AddEventModal: React.FC<AddEventModalProps> = ({
                     <select
                       value={absenceReason}
                       onChange={(e) => setAbsenceReason(e.target.value)}
-                      className="w-full bg-[#0D0914] border border-[#26143E] rounded-lg px-3 py-2 text-xs text-white focus:border-[#8B44F7] outline-none"
+                      className="w-full bg-[#0A090C] border border-[#24111D] rounded-lg px-3 py-2 text-xs text-white focus:border-[#E6196A] outline-none"
                     >
                       <option value="Cita Médica / Salud">Cita Médica / Salud</option>
                       <option value="Estudios / Exámenes">Estudios / Exámenes</option>
@@ -550,7 +550,7 @@ export const AddEventModal: React.FC<AddEventModalProps> = ({
                 <select
                   value={substitutePlayer}
                   onChange={(e) => setSubstitutePlayer(e.target.value)}
-                  className="w-full bg-[#0D0914] border border-[#26143E] rounded-lg px-3 py-2 text-xs text-white focus:border-[#8B44F7] outline-none"
+                  className="w-full bg-[#0A090C] border border-[#24111D] rounded-lg px-3 py-2 text-xs text-white focus:border-[#E6196A] outline-none"
                 >
                   <option value="">Sin reemplazo asignado (Opcional)</option>
                   {absenceRosterGroups.map((group) => {
@@ -563,13 +563,13 @@ export const AddEventModal: React.FC<AddEventModalProps> = ({
                       <optgroup
                         key={`sub-${group.rosterId}`}
                         label={`${group.rosterName} (${group.game})`}
-                        className="bg-[#140b21] text-[#E2B86E] font-bold"
+                        className="bg-[#120E14] text-[#FF5C9E] font-bold"
                       >
                         {availableSubstituteMembers.map((m) => (
                           <option
                             key={`sub-${group.rosterId}-${m.id}`}
                             value={m.formattedLabel}
-                            className="bg-[#140b21] text-white font-normal"
+                            className="bg-[#120E14] text-white font-normal"
                           >
                             {m.formattedLabel}
                           </option>
@@ -592,11 +592,11 @@ export const AddEventModal: React.FC<AddEventModalProps> = ({
                   onClick={() => setScope('all')}
                   className={`p-3 rounded-xl border text-xs font-bold transition-all flex items-center justify-center space-x-2 ${
                     scope === 'all'
-                      ? 'bg-[#522B80] border-[#E2B86E] text-white shadow-md'
-                      : 'bg-[#0D0914]/60 border-[#26143E] text-gray-400 hover:text-white'
+                      ? 'bg-[#8C124A] border-[#FF5C9E] text-white shadow-md'
+                      : 'bg-[#0A090C]/60 border-[#24111D] text-gray-400 hover:text-white'
                   }`}
                 >
-                  <Users className="w-4 h-4 text-[#E2B86E]" />
+                  <Users className="w-4 h-4 text-[#FF5C9E]" />
                   <span>Equipo / Roster Completo</span>
                 </button>
 
@@ -605,18 +605,18 @@ export const AddEventModal: React.FC<AddEventModalProps> = ({
                   onClick={() => setScope('specific')}
                   className={`p-3 rounded-xl border text-xs font-bold transition-all flex items-center justify-center space-x-2 ${
                     scope === 'specific'
-                      ? 'bg-[#522B80] border-[#E2B86E] text-white shadow-md'
-                      : 'bg-[#0D0914]/60 border-[#26143E] text-gray-400 hover:text-white'
+                      ? 'bg-[#8C124A] border-[#FF5C9E] text-white shadow-md'
+                      : 'bg-[#0A090C]/60 border-[#24111D] text-gray-400 hover:text-white'
                   }`}
                 >
-                  <Shield className="w-4 h-4 text-[#8B44F7]" />
+                  <Shield className="w-4 h-4 text-[#E6196A]" />
                   <span>Integrantes Específicos</span>
                 </button>
               </div>
 
               {scope === 'specific' && (
-                <div className="p-3.5 bg-[#0D0914] border border-[#26143E] rounded-xl space-y-3">
-                  <div className="flex items-center justify-between border-b border-[#26143E] pb-2">
+                <div className="p-3.5 bg-[#0A090C] border border-[#24111D] rounded-xl space-y-3">
+                  <div className="flex items-center justify-between border-b border-[#24111D] pb-2">
                     <p className="text-[11px] text-gray-300 font-semibold">
                       Selecciona los destinatarios ({selectedMembers.length} seleccionados):
                     </p>
@@ -624,7 +624,7 @@ export const AddEventModal: React.FC<AddEventModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setSelectedMembers(roleFormattedMembers.map((m) => m.formattedLabel))}
-                        className="text-[#E2B86E] hover:underline font-bold"
+                        className="text-[#FF5C9E] hover:underline font-bold"
                       >
                         Todos
                       </button>
@@ -645,7 +645,7 @@ export const AddEventModal: React.FC<AddEventModalProps> = ({
                     ) : (
                       roleCategories.map((cat) => (
                         <div key={cat} className="space-y-1.5">
-                          <span className="text-[10px] font-bold text-[#E2B86E]/90 uppercase tracking-wider block">
+                          <span className="text-[10px] font-bold text-[#FF5C9E]/90 uppercase tracking-wider block">
                             {cat} ({roleGroupedMembers[cat].length})
                           </span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -658,23 +658,23 @@ export const AddEventModal: React.FC<AddEventModalProps> = ({
                                   onClick={() => toggleMemberSelection(m.formattedLabel)}
                                   className={`p-2 rounded-lg border text-left text-xs transition-all flex items-center justify-between ${
                                     isChecked
-                                      ? 'bg-[#8B44F7]/30 border-[#8B44F7] text-white shadow-sm ring-1 ring-[#8B44F7]/50'
-                                      : 'bg-[#140b21] border-[#26143E] text-gray-300 hover:text-white hover:border-[#522B80]'
+                                      ? 'bg-[#E6196A]/30 border-[#E6196A] text-white shadow-sm ring-1 ring-[#E6196A]/50'
+                                      : 'bg-[#120E14] border-[#24111D] text-gray-300 hover:text-white hover:border-[#8C124A]'
                                   }`}
                                 >
                                   <div className="truncate pr-1.5">
                                     <span className="font-bold block truncate text-white">
                                       {m.displayName}{m.gameTag ? ` ${m.gameTag}` : ''}
                                     </span>
-                                    <span className="text-[10px] text-[#E2B86E] font-medium block truncate">
+                                    <span className="text-[10px] text-[#FF5C9E] font-medium block truncate">
                                       {m.roleBadgeText}
                                     </span>
                                   </div>
                                   <div
                                     className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
                                       isChecked
-                                        ? 'bg-[#8B44F7] border-[#8B44F7] text-white'
-                                        : 'border-gray-600 bg-[#0D0914]'
+                                        ? 'bg-[#E6196A] border-[#E6196A] text-white'
+                                        : 'border-gray-600 bg-[#0A090C]'
                                     }`}
                                   >
                                     {isChecked && <Check className="w-3 h-3" />}
@@ -780,12 +780,12 @@ export const AddEventModal: React.FC<AddEventModalProps> = ({
               onChange={(e) => setDescription(e.target.value)}
               rows={3}
               placeholder="Agrega notas de alineación, recordatorios o enlaces adicionales..."
-              className="w-full bg-[#0D0914] border border-[#26143E] rounded-xl p-3 text-xs text-white placeholder-gray-500 focus:border-[#8B44F7] focus:ring-1 focus:ring-[#8B44F7] outline-none"
+              className="w-full bg-[#0A090C] border border-[#24111D] rounded-xl p-3 text-xs text-white placeholder-gray-500 focus:border-[#E6196A] focus:ring-1 focus:ring-[#E6196A] outline-none"
             />
           </div>
 
           {/* Footer Acciones */}
-          <div className="pt-4 border-t border-[#26143E] flex items-center justify-end space-x-3">
+          <div className="pt-4 border-t border-[#24111D] flex items-center justify-end space-x-3">
             <Button type="button" variant="ghost" onClick={onClose} disabled={isSubmitting}>
               Cancelar
             </Button>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { URS_GAMARA_TEAM } from '../../teams/config/currentTeam.config';
+import { COMPLETOS_GAMING_TEAM } from '../../teams/config/currentTeam.config';
 import { matchService } from '../../scrims-tournaments/services/matchService';
 import type { Match } from '../../scrims-tournaments/types';
 
@@ -43,8 +43,8 @@ export const useTeamStats = () => {
   const winRate = totalMaps > 0 ? Math.round((wins / totalMaps) * 100) : 0;
 
   const teamOverview = {
-    teamName: URS_GAMARA_TEAM.name,
-    tag: URS_GAMARA_TEAM.tag,
+    teamName: COMPLETOS_GAMING_TEAM.name,
+    tag: COMPLETOS_GAMING_TEAM.tag,
     totalMatches: totalMaps,
     wins,
     losses,

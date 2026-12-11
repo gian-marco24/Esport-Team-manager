@@ -34,7 +34,7 @@ function parseInlineMarkdown(text: string, keyPrefix: string): React.ReactNode[]
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="text-purple-400 hover:text-[#E2B86E] underline underline-offset-2 break-all inline-flex items-center gap-0.5 font-medium transition-colors"
+          className="text-pink-400 hover:text-[#FF5C9E] underline underline-offset-2 break-all inline-flex items-center gap-0.5 font-medium transition-colors"
         >
           <span>{fullMatch}</span>
           <ExternalLink className="w-2.5 h-2.5 opacity-70 shrink-0" />
@@ -46,7 +46,7 @@ function parseInlineMarkdown(text: string, keyPrefix: string): React.ReactNode[]
       nodes.push(
         <code
           key={key}
-          className="bg-[#0D0914] text-[#E2B86E] px-1 py-0.5 rounded text-[11px] font-mono border border-[#522B80]/50"
+          className="bg-[#0A090C] text-[#FF5C9E] px-1 py-0.5 rounded text-[11px] font-mono border border-[#8C124A]/50"
         >
           {code}
         </code>
@@ -108,7 +108,7 @@ export const MarkdownContent: React.FC<MarkdownContentProps> = ({ content, class
         renderedElements.push(
           <pre
             key={`code-block-${i}`}
-            className="my-1.5 p-2.5 rounded-xl bg-[#0D0914] border border-[#522B80]/40 text-xs font-mono text-[#E2B86E] overflow-x-auto select-text"
+            className="my-1.5 p-2.5 rounded-xl bg-[#0A090C] border border-[#8C124A]/40 text-xs font-mono text-[#FF5C9E] overflow-x-auto select-text"
           >
             <code>{codeBlockBuffer.join('\n')}</code>
           </pre>
@@ -132,7 +132,7 @@ export const MarkdownContent: React.FC<MarkdownContentProps> = ({ content, class
       renderedElements.push(
         <div
           key={`quote-${i}`}
-          className="border-l-[3px] border-[#8B44F7] bg-[#180d29]/60 pl-2.5 py-1 my-1 rounded-r text-gray-200 font-medium text-xs leading-relaxed"
+          className="border-l-[3px] border-[#E6196A] bg-[#18121B]/60 pl-2.5 py-1 my-1 rounded-r text-gray-200 font-medium text-xs leading-relaxed"
         >
           {parseInlineMarkdown(quoteText, `q-${i}`)}
         </div>
@@ -157,7 +157,7 @@ export const MarkdownContent: React.FC<MarkdownContentProps> = ({ content, class
     renderedElements.push(
       <pre
         key={`code-block-end`}
-        className="my-1.5 p-2.5 rounded-xl bg-[#0D0914] border border-[#522B80]/40 text-xs font-mono text-[#E2B86E] overflow-x-auto select-text"
+        className="my-1.5 p-2.5 rounded-xl bg-[#0A090C] border border-[#8C124A]/40 text-xs font-mono text-[#FF5C9E] overflow-x-auto select-text"
       >
         <code>{codeBlockBuffer.join('\n')}</code>
       </pre>

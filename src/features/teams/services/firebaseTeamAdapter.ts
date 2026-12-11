@@ -600,7 +600,7 @@ export class FirebaseTeamAdapter implements ITeamPort {
 
   async createRoster(_teamId: string, input: CreateRosterInput): Promise<Roster> {
     const rosterId = `roster-${Date.now()}`;
-    const name = input.name?.trim() ? input.name.trim() : `URS Gamara - ${input.game}`;
+    const name = input.name?.trim() ? input.name.trim() : `COMPLETOS GAMING - ${input.game}`;
 
     const newRoster: Roster = {
       id: rosterId,

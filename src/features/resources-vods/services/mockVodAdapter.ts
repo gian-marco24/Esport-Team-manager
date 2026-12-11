@@ -17,7 +17,7 @@ const MOCK_MESSAGES_KEY = 'urs_gamara_mock_messages';
 const defaultVods: VodItem[] = [
   {
     id: 'vod-1',
-    title: 'Análisis Táctico Haven - URS Gamara vs KRÜ Esports',
+    title: 'Análisis Táctico Haven - COMPLETOS GAMING vs KRÜ Esports',
     videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', // Standard YouTube test URL
     provider: 'youtube',
     opponentName: 'KRÜ Esports',
@@ -74,7 +74,7 @@ const defaultAnnotations: Record<string, VodAnnotation[]> = {
       timestampFormatted: '12:20',
       title: 'Excelente retake en sitio A con recon de Sova',
       authorId: 'user-demo-1',
-      authorName: 'GamaraPro',
+      authorName: 'CompletosPro',
       authorRole: 'player',
       createdAt: new Date('2026-09-25T21:45:00Z').toISOString(),
       repliesCount: 0,
@@ -97,7 +97,7 @@ const defaultMessages: Record<string, VodMessage[]> = {
       id: 'msg-2',
       annotationId: 'ann-1',
       authorId: 'user-demo-1',
-      authorName: 'GamaraPro',
+      authorName: 'CompletosPro',
       authorRole: 'player',
       text: 'Anotado Coach. Para la próxima espero el call de la flash de Omen antes de pushear.',
       createdAt: new Date('2026-09-25T21:18:00Z').toISOString(),

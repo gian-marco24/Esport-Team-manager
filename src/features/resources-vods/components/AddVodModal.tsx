@@ -63,11 +63,11 @@ export const AddVodModal: React.FC<AddVodModalProps> = ({ isOpen, onClose, onSub
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
       <form
         onSubmit={handleSubmit}
-        className="bg-[#140b21] border border-[#8B44F7]/40 rounded-2xl p-6 max-w-lg w-full space-y-4 shadow-2xl"
+        className="bg-[#120E14] border border-[#E6196A]/40 rounded-2xl p-6 max-w-lg w-full space-y-4 shadow-2xl"
       >
-        <div className="flex items-center justify-between border-b border-[#26143E] pb-3">
+        <div className="flex items-center justify-between border-b border-[#24111D] pb-3">
           <div className="flex items-center space-x-2">
-            <div className="w-9 h-9 rounded-lg bg-[#522B80] border border-[#E2B86E]/40 flex items-center justify-center text-[#E2B86E]">
+            <div className="w-9 h-9 rounded-lg bg-[#8C124A] border border-[#FF5C9E]/40 flex items-center justify-center text-[#FF5C9E]">
               <Video className="w-5 h-5" />
             </div>
             <div>
@@ -84,7 +84,7 @@ export const AddVodModal: React.FC<AddVodModalProps> = ({ isOpen, onClose, onSub
 
         <Input
           label="Título de la VOD / Partido"
-          placeholder="ej. Análisis Táctico Haven - URS Gamara vs KRÜ"
+          placeholder="ej. Análisis Táctico Haven - COMPLETOS GAMING vs KRÜ"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           required
@@ -131,7 +131,7 @@ export const AddVodModal: React.FC<AddVodModalProps> = ({ isOpen, onClose, onSub
           onChange={(e) => setOpponentName(e.target.value)}
         />
 
-        <div className="flex justify-end space-x-3 pt-3 border-t border-[#26143E]">
+        <div className="flex justify-end space-x-3 pt-3 border-t border-[#24111D]">
           <Button type="button" variant="ghost" size="sm" onClick={onClose}>
             Cancelar
           </Button>

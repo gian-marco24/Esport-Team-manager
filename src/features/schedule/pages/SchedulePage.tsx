@@ -14,7 +14,7 @@ import { AddEventModal } from '../components/AddEventModal';
 import { Card } from '../../../components/ui/Card';
 import { Button } from '../../../components/ui/Button';
 import { Badge } from '../../../components/ui/Badge';
-import { URS_GAMARA_TEAM } from '../../teams/config/currentTeam.config';
+import { COMPLETOS_GAMING_TEAM } from '../../teams/config/currentTeam.config';
 import { teamService } from '../../teams/services/teamService';
 import type { TeamMember, Roster } from '../../teams/types';
 
@@ -40,8 +40,8 @@ export const SchedulePage: React.FC = () => {
     async function loadData() {
       try {
         const [membersData, rostersData] = await Promise.all([
-          teamService.getMembers(URS_GAMARA_TEAM.id),
-          teamService.getRosters(URS_GAMARA_TEAM.id),
+          teamService.getMembers(COMPLETOS_GAMING_TEAM.id),
+          teamService.getRosters(COMPLETOS_GAMING_TEAM.id),
         ]);
         setMembers(membersData);
         setRosters(rostersData);
@@ -68,9 +68,9 @@ export const SchedulePage: React.FC = () => {
   return (
     <div className="space-y-6 w-full pb-10">
       {/* HEADER BANNER */}
-      <div className="bg-gradient-to-r from-[#26143E] via-[#522B80]/80 to-[#26143E] border border-[#8B44F7]/30 rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+      <div className="bg-gradient-to-r from-[#24111D] via-[#8C124A]/80 to-[#24111D] border border-[#E6196A]/30 rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
         <div className="absolute right-4 bottom-0 opacity-10 pointer-events-none">
-          <CalendarIcon className="w-64 h-64 text-[#E2B86E]" />
+          <CalendarIcon className="w-64 h-64 text-[#FF5C9E]" />
         </div>
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -79,7 +79,7 @@ export const SchedulePage: React.FC = () => {
               <Badge variant="gold" className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5">
                 Calendario & Agenda
               </Badge>
-              <span className="text-xs sm:text-sm text-[#E2B86E] font-bold">• {URS_GAMARA_TEAM.name}</span>
+              <span className="text-xs sm:text-sm text-[#FF5C9E] font-bold">• {COMPLETOS_GAMING_TEAM.name}</span>
             </div>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-wide">
               Calendario de Eventos & Ausencias
@@ -94,7 +94,7 @@ export const SchedulePage: React.FC = () => {
               onClick={() => handleOpenModal(selectedDate)}
               variant="primary"
               size="lg"
-              className="font-bold shadow-lg shadow-[#8B44F7]/30"
+              className="font-bold shadow-lg shadow-[#E6196A]/30"
               leftIcon={<Plus className="w-5 h-5" />}
             >
               Programar Evento
@@ -106,7 +106,7 @@ export const SchedulePage: React.FC = () => {
       {/* METRICS ROW */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         <Card glow="purple" className="flex items-center space-x-4 p-5 sm:p-6">
-          <div className="w-14 h-14 rounded-2xl bg-[#522B80]/60 border border-[#8B44F7]/40 flex items-center justify-center text-[#8B44F7] shrink-0">
+          <div className="w-14 h-14 rounded-2xl bg-[#8C124A]/60 border border-[#E6196A]/40 flex items-center justify-center text-[#E6196A] shrink-0">
             <CalendarIcon className="w-7 h-7" />
           </div>
           <div>
@@ -119,24 +119,24 @@ export const SchedulePage: React.FC = () => {
         </Card>
 
         <Card glow="gold" className="flex items-center space-x-4 p-5 sm:p-6">
-          <div className="w-14 h-14 rounded-2xl bg-[#A88144]/30 border border-[#E2B86E]/40 flex items-center justify-center text-[#E2B86E] shrink-0">
+          <div className="w-14 h-14 rounded-2xl bg-[#B81458]/30 border border-[#FF5C9E]/40 flex items-center justify-center text-[#FF5C9E] shrink-0">
             <Trophy className="w-7 h-7" />
           </div>
           <div>
             <p className="text-xs sm:text-sm text-gray-400 font-semibold">Partidos de Torneo</p>
             <p className="text-2xl sm:text-3xl font-black text-white">{tournamentCount}</p>
-            <p className="text-xs text-[#E2B86E] font-semibold mt-0.5">Oficiales agendados</p>
+            <p className="text-xs text-[#FF5C9E] font-semibold mt-0.5">Oficiales agendados</p>
           </div>
         </Card>
 
         <Card glow="purple" className="flex items-center space-x-4 p-5 sm:p-6">
-          <div className="w-14 h-14 rounded-2xl bg-[#522B80]/60 border border-[#8B44F7]/40 flex items-center justify-center text-[#8B44F7] shrink-0">
+          <div className="w-14 h-14 rounded-2xl bg-[#8C124A]/60 border border-[#E6196A]/40 flex items-center justify-center text-[#E6196A] shrink-0">
             <Users className="w-7 h-7" />
           </div>
           <div>
             <p className="text-xs sm:text-sm text-gray-400 font-semibold">Reuniones de Equipo</p>
             <p className="text-2xl sm:text-3xl font-black text-white">{meetingCount}</p>
-            <p className="text-xs text-purple-300 font-semibold mt-0.5">Charlas & Alineaciones</p>
+            <p className="text-xs text-pink-300 font-semibold mt-0.5">Charlas & Alineaciones</p>
           </div>
         </Card>
 

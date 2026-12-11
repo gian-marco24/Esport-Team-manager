@@ -292,7 +292,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
   return (
     <div
       onPaste={handlePaste}
-      className="flex flex-col h-full bg-[#140b21] border border-[#26143E] rounded-2xl overflow-hidden shadow-xl relative"
+      className="flex flex-col h-full bg-[#120E14] border border-[#24111D] rounded-2xl overflow-hidden shadow-xl relative"
     >
       {/* Lightbox Modal */}
       <ImageLightboxModal imageUrl={lightboxImage} onClose={() => setLightboxImage(null)} />
@@ -318,9 +318,9 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
       />
 
       {/* Top Header */}
-      <div className="px-4 py-3 sm:px-5 sm:py-3.5 bg-gradient-to-r from-[#180d29] via-[#26143E]/60 to-[#180d29] border-b border-[#26143E] flex items-center justify-between gap-3 shrink-0">
+      <div className="px-4 py-3 sm:px-5 sm:py-3.5 bg-gradient-to-r from-[#18121B] via-[#24111D]/60 to-[#18121B] border-b border-[#24111D] flex items-center justify-between gap-3 shrink-0">
         <div className="flex items-center space-x-3 min-w-0">
-          <div className="w-9 h-9 rounded-xl bg-[#522B80]/40 border border-[#8B44F7]/40 flex items-center justify-center text-[#E2B86E] shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-[#8C124A]/40 border border-[#E6196A]/40 flex items-center justify-center text-[#FF5C9E] shrink-0">
             {icon || <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5" />}
           </div>
           <div className="min-w-0">
@@ -347,17 +347,17 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
               onClick={() => setIsTasksPanelOpen(!isTasksPanelOpen)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center space-x-1.5 border transition-all ${
                 isTasksPanelOpen
-                  ? 'bg-[#8B44F7] text-white border-[#E2B86E] shadow-md shadow-[#8B44F7]/30'
+                  ? 'bg-[#E6196A] text-white border-[#FF5C9E] shadow-md shadow-[#E6196A]/30'
                   : pendingTasksCount > 0
-                  ? 'bg-amber-950/40 text-[#E2B86E] border-amber-500/50 hover:bg-[#522B80]'
-                  : 'bg-[#180d29] text-gray-300 border-[#522B80]/60 hover:bg-[#26143E]'
+                  ? 'bg-amber-950/40 text-[#FF5C9E] border-amber-500/50 hover:bg-[#8C124A]'
+                  : 'bg-[#18121B] text-gray-300 border-[#8C124A]/60 hover:bg-[#24111D]'
               }`}
               title="Abrir panel lateral de tareas y análisis"
             >
-              <CheckSquare className="w-4 h-4 text-[#E2B86E]" />
+              <CheckSquare className="w-4 h-4 text-[#FF5C9E]" />
               <span>Tareas</span>
               {pendingTasksCount > 0 && (
-                <span className="w-4 h-4 rounded-full bg-[#E2B86E] text-black text-[10px] font-black flex items-center justify-center">
+                <span className="w-4 h-4 rounded-full bg-[#FF5C9E] text-black text-[10px] font-black flex items-center justify-center">
                   {pendingTasksCount}
                 </span>
               )}
@@ -369,8 +369,8 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
               onClick={() => setShowPinnedOnly(!showPinnedOnly)}
               className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-1.5 border transition-all ${
                 showPinnedOnly
-                  ? 'bg-[#E2B86E] text-black border-[#E2B86E]'
-                  : 'bg-[#26143E] text-[#E2B86E] border-[#E2B86E]/40 hover:bg-[#522B80]'
+                  ? 'bg-[#FF5C9E] text-black border-[#FF5C9E]'
+                  : 'bg-[#24111D] text-[#FF5C9E] border-[#FF5C9E]/40 hover:bg-[#8C124A]'
               }`}
             >
               <Pin className="w-3.5 h-3.5 fill-current" />
@@ -378,7 +378,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
             </button>
           )}
 
-          <span className="hidden sm:inline-block px-2.5 py-1 bg-[#180d29] border border-[#522B80]/40 rounded-lg text-xs text-gray-400 font-mono">
+          <span className="hidden sm:inline-block px-2.5 py-1 bg-[#18121B] border border-[#8C124A]/40 rounded-lg text-xs text-gray-400 font-mono">
             {messages.length} msg
           </span>
         </div>
@@ -386,7 +386,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
 
       {/* Pinned Quick Banner */}
       {!showPinnedOnly && pinnedMessages.length > 0 && (
-        <div className="px-3 py-1 bg-amber-950/20 border-b border-amber-500/20 flex items-center justify-between text-[11px] text-[#E2B86E] shrink-0">
+        <div className="px-3 py-1 bg-amber-950/20 border-b border-amber-500/20 flex items-center justify-between text-[11px] text-[#FF5C9E] shrink-0">
           <div className="flex items-center space-x-1.5 truncate">
             <Pin className="w-3 h-3 text-amber-400 fill-current shrink-0" />
             <span className="font-bold text-white text-[10.5px]">Fijado:</span>
@@ -412,13 +412,13 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
         >
           {isMessagesLoading ? (
             <div className="py-12 text-center text-xs text-gray-400 space-y-2">
-              <div className="w-5 h-5 border-2 border-[#8B44F7] border-t-transparent rounded-full animate-spin mx-auto" />
+              <div className="w-5 h-5 border-2 border-[#E6196A] border-t-transparent rounded-full animate-spin mx-auto" />
               <p className="text-[11px]">Cargando notas...</p>
             </div>
           ) : groupedMessageBlocks.length === 0 ? (
             <div className="py-12 text-center text-gray-500 space-y-1.5 max-w-xs mx-auto">
-              <div className="w-8 h-8 rounded-xl bg-[#180d29] border border-[#26143E] flex items-center justify-center mx-auto text-gray-600">
-                <Sparkles className="w-4 h-4 text-[#8B44F7]/60" />
+              <div className="w-8 h-8 rounded-xl bg-[#18121B] border border-[#24111D] flex items-center justify-center mx-auto text-gray-600">
+                <Sparkles className="w-4 h-4 text-[#E6196A]/60" />
               </div>
               <h4 className="text-xs font-bold text-gray-300">Sin mensajes aún</h4>
               <p className="text-[11px] text-gray-500 leading-relaxed">{emptyPlaceholderMessage}</p>
@@ -433,16 +433,16 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
                   key={group.id}
                   className={`relative rounded-xl border transition-all p-2.5 sm:p-3 space-y-1.5 ${
                     group.isPinned
-                      ? 'bg-gradient-to-r from-amber-950/20 to-[#180d29] border-amber-500/40 shadow-sm'
+                      ? 'bg-gradient-to-r from-amber-950/20 to-[#18121B] border-amber-500/40 shadow-sm'
                       : isMe
-                      ? 'bg-[#1b102f]/90 border-[#522B80]/70'
-                      : 'bg-[#180d29]/90 border-[#26143E]'
+                      ? 'bg-[#1C121E]/90 border-[#8C124A]/70'
+                      : 'bg-[#18121B]/90 border-[#24111D]'
                   }`}
                 >
                   {/* Author Header (Compact) */}
                   <div className="flex items-center justify-between pb-1 border-b border-white/[0.04]">
                     <div className="flex items-center space-x-1.5">
-                      <div className="w-5.5 h-5.5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-br from-[#8B44F7] to-[#522B80] flex items-center justify-center text-[10px] sm:text-xs font-bold text-white shadow shrink-0">
+                      <div className="w-5.5 h-5.5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-br from-[#E6196A] to-[#8C124A] flex items-center justify-center text-[10px] sm:text-xs font-bold text-white shadow shrink-0">
                         {group.authorName.charAt(0).toUpperCase()}
                       </div>
                       <span className="text-xs font-bold text-white tracking-wide">{group.authorName}</span>
@@ -483,8 +483,8 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
                         <div key={msg.id} className="group/msg relative space-y-1">
                           {/* Task / Pinned Tag Indicators */}
                           {msg.isTask && (
-                            <div className="flex items-center justify-between p-1.5 rounded-lg bg-gradient-to-r from-[#522B80]/40 to-amber-950/20 border border-[#E2B86E]/40 text-[10px]">
-                              <div className="flex items-center space-x-1 text-[#E2B86E] font-bold">
+                            <div className="flex items-center justify-between p-1.5 rounded-lg bg-gradient-to-r from-[#8C124A]/40 to-amber-950/20 border border-[#FF5C9E]/40 text-[10px]">
+                              <div className="flex items-center space-x-1 text-[#FF5C9E] font-bold">
                                 <CheckSquare className="w-3 h-3" />
                                 <span>TAREA ASIGNADA</span>
                               </div>
@@ -496,7 +496,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
                                     setSelectedTaskForModal(msg.taskData as TacticalTask);
                                   }
                                 }}
-                                className="text-[9.5px] font-bold text-[#E2B86E] hover:underline flex items-center gap-0.5"
+                                className="text-[9.5px] font-bold text-[#FF5C9E] hover:underline flex items-center gap-0.5"
                               >
                                 <FileEdit className="w-2.5 h-2.5" />
                                 <span>Ver Anotaciones / Detalle</span>
@@ -517,7 +517,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
                               {msg.tags.map((tag) => (
                                 <span
                                   key={tag}
-                                  className="inline-flex items-center space-x-1 px-1.5 py-0.5 bg-[#26143E] border border-[#8B44F7]/40 rounded text-[8.5px] font-bold text-[#E2B86E]"
+                                  className="inline-flex items-center space-x-1 px-1.5 py-0.5 bg-[#24111D] border border-[#E6196A]/40 rounded text-[8.5px] font-bold text-[#FF5C9E]"
                                 >
                                   <Tag className="w-2 h-2" />
                                   <span>{tag}</span>
@@ -539,7 +539,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
                               {isUserAllowedToManage && (
                                 <button
                                   onClick={() => togglePin(msg.id, Boolean(msg.isPinned))}
-                                  className={`p-1 rounded hover:bg-[#26143E] transition-colors ${
+                                  className={`p-1 rounded hover:bg-[#24111D] transition-colors ${
                                     msg.isPinned
                                       ? 'text-amber-400'
                                       : 'text-gray-400 hover:text-amber-400'
@@ -556,7 +556,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
                                     activeReactionPickerFor === msg.id ? null : msg.id
                                   )
                                 }
-                                className="p-1 text-gray-400 hover:text-yellow-400 rounded hover:bg-[#26143E] transition-colors"
+                                className="p-1 text-gray-400 hover:text-yellow-400 rounded hover:bg-[#24111D] transition-colors"
                                 title="Reaccionar"
                               >
                                 <Smile className="w-3 h-3" />
@@ -583,7 +583,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
                                 <div
                                   key={i}
                                   onClick={() => setLightboxImage(imgUrl)}
-                                  className="group/img relative rounded-lg overflow-hidden border border-[#522B80]/60 bg-black/40 cursor-pointer max-h-40 flex items-center justify-center hover:border-[#E2B86E] transition-all"
+                                  className="group/img relative rounded-lg overflow-hidden border border-[#8C124A]/60 bg-black/40 cursor-pointer max-h-40 flex items-center justify-center hover:border-[#FF5C9E] transition-all"
                                 >
                                   <img
                                     src={imgUrl}
@@ -591,7 +591,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
                                     className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-300"
                                   />
                                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center space-x-1 text-white text-[10px] font-bold backdrop-blur-[2px]">
-                                    <Eye className="w-3 h-3 text-[#E2B86E]" />
+                                    <Eye className="w-3 h-3 text-[#FF5C9E]" />
                                     <span>Ampliar</span>
                                   </div>
                                 </div>
@@ -601,7 +601,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
 
                           {/* Reaction Picker Popup */}
                           {activeReactionPickerFor === msg.id && (
-                            <div className="absolute right-0 -top-7 z-30 bg-[#140b21] border border-[#522B80] rounded-xl p-1 flex items-center space-x-1 shadow-2xl animate-fade-in">
+                            <div className="absolute right-0 -top-7 z-30 bg-[#120E14] border border-[#8C124A] rounded-xl p-1 flex items-center space-x-1 shadow-2xl animate-fade-in">
                               {EMOJI_REACTIONS.map((emoji) => (
                                 <button
                                   key={emoji}
@@ -609,7 +609,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
                                     toggleReaction(msg.id, emoji);
                                     setActiveReactionPickerFor(null);
                                   }}
-                                  className="p-1 hover:bg-[#26143E] rounded text-xs transition-transform hover:scale-125"
+                                  className="p-1 hover:bg-[#24111D] rounded text-xs transition-transform hover:scale-125"
                                 >
                                   {emoji}
                                 </button>
@@ -628,8 +628,8 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
                                     onClick={() => toggleReaction(msg.id, emoji)}
                                     className={`inline-flex items-center space-x-1 px-1.5 py-0.2 rounded-full text-[9.5px] border transition-all ${
                                       hasReacted
-                                        ? 'bg-[#522B80] border-[#E2B86E] text-white font-bold'
-                                        : 'bg-[#180d29] border-[#522B80]/40 text-gray-300 hover:bg-[#26143E]'
+                                        ? 'bg-[#8C124A] border-[#FF5C9E] text-white font-bold'
+                                        : 'bg-[#18121B] border-[#8C124A]/40 text-gray-300 hover:bg-[#24111D]'
                                     }`}
                                   >
                                     <span>{emoji}</span>
@@ -651,13 +651,13 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
 
         {/* Right Sidebar: Mini barra lateral de Tareas (30% - 40% width) */}
         {allowTasks && isTasksPanelOpen && (
-          <div className="w-[320px] sm:w-[35%] md:w-[38%] border-l border-[#26143E] bg-[#0D0914] flex flex-col shrink-0 animate-fade-in z-20">
+          <div className="w-[320px] sm:w-[35%] md:w-[38%] border-l border-[#24111D] bg-[#0A090C] flex flex-col shrink-0 animate-fade-in z-20">
             {/* Sidebar Header */}
-            <div className="p-3 bg-[#140b21] border-b border-[#26143E] flex items-center justify-between">
+            <div className="p-3 bg-[#120E14] border-b border-[#24111D] flex items-center justify-between">
               <div className="flex items-center space-x-1.5">
-                <CheckSquare className="w-4 h-4 text-[#E2B86E]" />
+                <CheckSquare className="w-4 h-4 text-[#FF5C9E]" />
                 <h4 className="text-xs font-black text-white">Tareas del Chat</h4>
-                <span className="px-1.5 py-0.2 rounded bg-[#522B80] text-[9px] font-mono font-bold text-white">
+                <span className="px-1.5 py-0.2 rounded bg-[#8C124A] text-[9px] font-mono font-bold text-white">
                   {tasks.length}
                 </span>
               </div>
@@ -665,14 +665,14 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
               <div className="flex items-center space-x-1">
                 <button
                   onClick={() => setIsCreateTaskModalOpen(true)}
-                  className="p-1 rounded-lg bg-[#522B80]/60 hover:bg-[#522B80] text-[#E2B86E] hover:text-white transition-colors"
+                  className="p-1 rounded-lg bg-[#8C124A]/60 hover:bg-[#8C124A] text-[#FF5C9E] hover:text-white transition-colors"
                   title="Asignar nueva tarea"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
                 <button
                   onClick={() => setIsTasksPanelOpen(false)}
-                  className="p-1 rounded-lg text-gray-400 hover:text-white hover:bg-[#26143E] transition-colors"
+                  className="p-1 rounded-lg text-gray-400 hover:text-white hover:bg-[#24111D] transition-colors"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -680,12 +680,12 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
             </div>
 
             {/* Filter tabs */}
-            <div className="flex items-center border-b border-[#26143E] p-1 bg-[#140b21]/50 text-[10px]">
+            <div className="flex items-center border-b border-[#24111D] p-1 bg-[#120E14]/50 text-[10px]">
               <button
                 onClick={() => setTaskFilter('all')}
                 className={`flex-1 py-1 text-center rounded-md font-bold transition-all ${
                   taskFilter === 'all'
-                    ? 'bg-[#522B80] text-white'
+                    ? 'bg-[#8C124A] text-white'
                     : 'text-gray-400 hover:text-gray-200'
                 }`}
               >
@@ -695,7 +695,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
                 onClick={() => setTaskFilter('pending')}
                 className={`flex-1 py-1 text-center rounded-md font-bold transition-all ${
                   taskFilter === 'pending'
-                    ? 'bg-[#522B80] text-white'
+                    ? 'bg-[#8C124A] text-white'
                     : 'text-gray-400 hover:text-gray-200'
                 }`}
               >
@@ -705,7 +705,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
                 onClick={() => setTaskFilter('completed')}
                 className={`flex-1 py-1 text-center rounded-md font-bold transition-all ${
                   taskFilter === 'completed'
-                    ? 'bg-[#522B80] text-white'
+                    ? 'bg-[#8C124A] text-white'
                     : 'text-gray-400 hover:text-gray-200'
                 }`}
               >
@@ -721,7 +721,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
                   <p className="text-[11px]">No hay tareas en esta vista.</p>
                   <button
                     onClick={() => setIsCreateTaskModalOpen(true)}
-                    className="text-[10px] text-[#E2B86E] font-bold hover:underline"
+                    className="text-[10px] text-[#FF5C9E] font-bold hover:underline"
                   >
                     + Asignar primera tarea
                   </button>
@@ -733,8 +733,8 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
                     onClick={() => setSelectedTaskForModal(task)}
                     className={`p-2.5 rounded-xl border transition-all cursor-pointer space-y-1.5 hover:scale-[1.01] ${
                       task.status === 'completed'
-                        ? 'bg-[#140b21]/60 border-emerald-500/30 opacity-75'
-                        : 'bg-[#180d29] border-[#522B80]/60 hover:border-[#E2B86E]'
+                        ? 'bg-[#120E14]/60 border-emerald-500/30 opacity-75'
+                        : 'bg-[#18121B] border-[#8C124A]/60 hover:border-[#FF5C9E]'
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -768,7 +768,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
 
                     <div className="flex items-center justify-between text-[9px] text-gray-400 pt-1 border-t border-white/[0.05]">
                       <span className="truncate">Por: {task.authorName}</span>
-                      <span className="text-[#E2B86E] font-semibold flex items-center gap-0.5">
+                      <span className="text-[#FF5C9E] font-semibold flex items-center gap-0.5">
                         {task.annotations ? 'Anotaciones ✓' : 'Sin anotaciones'}
                         <ChevronRight className="w-2.5 h-2.5" />
                       </span>
@@ -779,12 +779,12 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
             </div>
 
             {/* Sidebar Bottom Action */}
-            <div className="p-2 border-t border-[#26143E] bg-[#140b21]">
+            <div className="p-2 border-t border-[#24111D] bg-[#120E14]">
               <button
                 onClick={() => setIsCreateTaskModalOpen(true)}
-                className="w-full py-1.5 px-3 rounded-xl bg-gradient-to-r from-[#522B80] to-[#26143E] hover:from-[#8B44F7] hover:to-[#522B80] text-white text-xs font-bold border border-[#E2B86E]/40 flex items-center justify-center space-x-1.5 transition-all shadow-md"
+                className="w-full py-1.5 px-3 rounded-xl bg-gradient-to-r from-[#8C124A] to-[#24111D] hover:from-[#E6196A] hover:to-[#8C124A] text-white text-xs font-bold border border-[#FF5C9E]/40 flex items-center justify-center space-x-1.5 transition-all shadow-md"
               >
-                <Plus className="w-3.5 h-3.5 text-[#E2B86E]" />
+                <Plus className="w-3.5 h-3.5 text-[#FF5C9E]" />
                 <span>Nueva Tarea / VOD</span>
               </button>
             </div>
@@ -795,7 +795,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
       {/* Interactive Input Form */}
       <form
         onSubmit={handleSend}
-        className="p-2 sm:p-2.5 bg-[#0D0914] border-t border-[#26143E] space-y-1.5 shrink-0"
+        className="p-2 sm:p-2.5 bg-[#0A090C] border-t border-[#24111D] space-y-1.5 shrink-0"
       >
         {/* Formatting & Tags Top Mini-Toolbar */}
         <div className="flex items-center justify-between gap-2 overflow-x-auto pb-0.5 text-xs no-scrollbar">
@@ -804,7 +804,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
             <button
               type="button"
               onClick={() => insertFormatting('**', '**')}
-              className="p-1 rounded-md bg-[#180d29] hover:bg-[#26143E] text-gray-300 hover:text-white border border-[#522B80]/40 transition-colors"
+              className="p-1 rounded-md bg-[#18121B] hover:bg-[#24111D] text-gray-300 hover:text-white border border-[#8C124A]/40 transition-colors"
               title="Negrita (**texto**)"
             >
               <Bold className="w-3 h-3" />
@@ -812,7 +812,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
             <button
               type="button"
               onClick={() => insertFormatting('*', '*')}
-              className="p-1 rounded-md bg-[#180d29] hover:bg-[#26143E] text-gray-300 hover:text-white border border-[#522B80]/40 transition-colors"
+              className="p-1 rounded-md bg-[#18121B] hover:bg-[#24111D] text-gray-300 hover:text-white border border-[#8C124A]/40 transition-colors"
               title="Cursiva (*texto*)"
             >
               <Italic className="w-3 h-3" />
@@ -820,7 +820,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
             <button
               type="button"
               onClick={() => insertFormatting('~~', '~~')}
-              className="p-1 rounded-md bg-[#180d29] hover:bg-[#26143E] text-gray-300 hover:text-white border border-[#522B80]/40 transition-colors"
+              className="p-1 rounded-md bg-[#18121B] hover:bg-[#24111D] text-gray-300 hover:text-white border border-[#8C124A]/40 transition-colors"
               title="Tachado (~~texto~~)"
             >
               <Strikethrough className="w-3 h-3" />
@@ -828,7 +828,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
             <button
               type="button"
               onClick={() => insertFormatting('> ')}
-              className="p-1 rounded-md bg-[#180d29] hover:bg-[#26143E] text-[#E2B86E] hover:text-white border border-[#522B80]/40 transition-colors"
+              className="p-1 rounded-md bg-[#18121B] hover:bg-[#24111D] text-[#FF5C9E] hover:text-white border border-[#8C124A]/40 transition-colors"
               title="Cita con barra vertical estilo Discord (> texto)"
             >
               <Quote className="w-3 h-3" />
@@ -836,7 +836,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
             <button
               type="button"
               onClick={() => insertFormatting('`', '`')}
-              className="p-1 rounded-md bg-[#180d29] hover:bg-[#26143E] text-gray-300 hover:text-white border border-[#522B80]/40 transition-colors"
+              className="p-1 rounded-md bg-[#18121B] hover:bg-[#24111D] text-gray-300 hover:text-white border border-[#8C124A]/40 transition-colors"
               title="Código (`código`)"
             >
               <Code className="w-3 h-3" />
@@ -846,7 +846,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
               <button
                 type="button"
                 onClick={() => setIsCreateTaskModalOpen(true)}
-                className="px-1.5 py-0.5 rounded-md bg-gradient-to-r from-[#522B80] to-[#26143E] hover:from-[#8B44F7] hover:to-[#522B80] text-[#E2B86E] border border-[#E2B86E]/40 text-[11px] font-bold flex items-center gap-1 transition-all"
+                className="px-1.5 py-0.5 rounded-md bg-gradient-to-r from-[#8C124A] to-[#24111D] hover:from-[#E6196A] hover:to-[#8C124A] text-[#FF5C9E] border border-[#FF5C9E]/40 text-[11px] font-bold flex items-center gap-1 transition-all"
                 title="Asignar tarea en este chat"
               >
                 <CheckSquare className="w-2.5 h-2.5" />
@@ -866,8 +866,8 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
                   onClick={() => toggleTagSelection(tag.label)}
                   className={`px-1.5 py-0.5 rounded-md text-[9.5px] sm:text-[10.5px] font-bold shrink-0 transition-all border ${
                     isSelected
-                      ? 'bg-[#8B44F7] text-white border-[#E2B86E]'
-                      : 'bg-[#180d29] text-gray-400 border-[#26143E] hover:border-[#8B44F7] hover:text-gray-200'
+                      ? 'bg-[#E6196A] text-white border-[#FF5C9E]'
+                      : 'bg-[#18121B] text-gray-400 border-[#24111D] hover:border-[#E6196A] hover:text-gray-200'
                   }`}
                 >
                   +{tag.label}
@@ -879,11 +879,11 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
 
         {/* Selected Images Previews */}
         {selectedImages.length > 0 && (
-          <div className="flex items-center gap-2 overflow-x-auto p-1.5 bg-[#180d29] rounded-xl border border-[#522B80]/40">
+          <div className="flex items-center gap-2 overflow-x-auto p-1.5 bg-[#18121B] rounded-xl border border-[#8C124A]/40">
             {selectedImages.map((imgUrl, idx) => (
               <div
                 key={idx}
-                className="relative w-12 h-12 rounded-lg overflow-hidden border border-[#8B44F7] shrink-0"
+                className="relative w-12 h-12 rounded-lg overflow-hidden border border-[#E6196A] shrink-0"
               >
                 <img src={imgUrl} alt="Preview" className="w-full h-full object-cover" />
                 <button
@@ -915,11 +915,11 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={isUploadingImage}
-            className="p-2 bg-[#180d29] hover:bg-[#26143E] border border-[#522B80]/60 rounded-xl text-gray-300 hover:text-[#E2B86E] transition-colors shrink-0 disabled:opacity-50 mb-0.5"
+            className="p-2 bg-[#18121B] hover:bg-[#24111D] border border-[#8C124A]/60 rounded-xl text-gray-300 hover:text-[#FF5C9E] transition-colors shrink-0 disabled:opacity-50 mb-0.5"
             title="Adjuntar imagen táctica (o pega con Ctrl+V)"
           >
             {isUploadingImage ? (
-              <div className="w-3.5 h-3.5 border-2 border-[#E2B86E] border-t-transparent rounded-full animate-spin" />
+              <div className="w-3.5 h-3.5 border-2 border-[#FF5C9E] border-t-transparent rounded-full animate-spin" />
             ) : (
               <ImageIcon className="w-3.5 h-3.5" />
             )}
@@ -934,7 +934,7 @@ export const TacticalChatView: React.FC<TacticalChatViewProps> = ({
               onChange={(e) => setInputText(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="Escribe un apunte (Shift+Enter para nueva línea, > para citas)..."
-              className="w-full bg-[#180d29] border border-[#522B80]/60 rounded-xl px-3 py-2 text-xs sm:text-[13px] text-white placeholder-gray-500 focus:outline-none focus:border-[#8B44F7] resize-none overflow-hidden leading-snug block"
+              className="w-full bg-[#18121B] border border-[#8C124A]/60 rounded-xl px-3 py-2 text-xs sm:text-[13px] text-white placeholder-gray-500 focus:outline-none focus:border-[#E6196A] resize-none overflow-hidden leading-snug block"
               style={{ minHeight: '38px', maxHeight: '160px' }}
             />
           </div>

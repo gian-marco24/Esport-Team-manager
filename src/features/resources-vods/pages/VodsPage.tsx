@@ -45,17 +45,17 @@ export const VodsPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 bg-gradient-to-r from-[#26143E] via-[#522B80]/80 to-[#26143E] border border-[#8B44F7]/30 rounded-2xl p-6 sm:p-8 shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 bg-gradient-to-r from-[#24111D] via-[#8C124A]/80 to-[#24111D] border border-[#E6196A]/30 rounded-2xl p-6 sm:p-8 shadow-xl">
         <div className="space-y-1.5">
           <div className="flex items-center space-x-2">
             <Badge variant="gold" className="text-xs">
               Estudio & Análisis
             </Badge>
-            <span className="text-sm text-[#E2B86E] font-bold">• Biblioteca de VODs</span>
+            <span className="text-sm text-[#FF5C9E] font-bold">• Biblioteca de VODs</span>
           </div>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-wide">VODs & Revisiones Tácticas</h1>
           <p className="text-sm text-gray-300 flex items-center gap-1.5">
-            <Sparkles className="w-4 h-4 text-[#E2B86E]" /> Reprodúcelos con marcadores por minuto y discusiones en tiempo real.
+            <Sparkles className="w-4 h-4 text-[#FF5C9E]" /> Reprodúcelos con marcadores por minuto y discusiones en tiempo real.
           </p>
         </div>
 
@@ -67,14 +67,14 @@ export const VodsPage: React.FC = () => {
       </div>
 
       {/* Search & Filter Bar */}
-      <div className="bg-[#140b21] border border-[#26143E] rounded-2xl p-4 sm:p-5 shadow-xl flex flex-wrap desktop:flex-nowrap items-center justify-between gap-3">
+      <div className="bg-[#120E14] border border-[#24111D] rounded-2xl p-4 sm:p-5 shadow-xl flex flex-wrap desktop:flex-nowrap items-center justify-between gap-3">
         {/* Block 1: Filter Type Pills */}
-        <div className="order-1 flex items-center space-x-1 bg-[#0D0914] border border-[#522B80]/60 rounded-xl p-1.5 overflow-x-auto scrollbar-none shrink-0 max-w-full">
+        <div className="order-1 flex items-center space-x-1 bg-[#0A090C] border border-[#8C124A]/60 rounded-xl p-1.5 overflow-x-auto scrollbar-none shrink-0 max-w-full">
           <button
             type="button"
             onClick={() => setSelectedType('all')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors shrink-0 ${
-              selectedType === 'all' ? 'bg-[#8B44F7] text-white shadow-md' : 'text-gray-400 hover:text-white'
+              selectedType === 'all' ? 'bg-[#E6196A] text-white shadow-md' : 'text-gray-400 hover:text-white'
             }`}
           >
             Todos
@@ -92,7 +92,7 @@ export const VodsPage: React.FC = () => {
             type="button"
             onClick={() => setSelectedType('scrim')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors shrink-0 ${
-              selectedType === 'scrim' ? 'bg-[#8B44F7] text-white shadow-md' : 'text-gray-400 hover:text-white'
+              selectedType === 'scrim' ? 'bg-[#E6196A] text-white shadow-md' : 'text-gray-400 hover:text-white'
             }`}
           >
             Scrims
@@ -101,7 +101,7 @@ export const VodsPage: React.FC = () => {
             type="button"
             onClick={() => setSelectedType('tournament')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors shrink-0 ${
-              selectedType === 'tournament' ? 'bg-[#E2B86E] text-[#0D0914] shadow-md' : 'text-gray-400 hover:text-white'
+              selectedType === 'tournament' ? 'bg-[#FF5C9E] text-[#0A090C] shadow-md' : 'text-gray-400 hover:text-white'
             }`}
           >
             Torneos
@@ -118,7 +118,7 @@ export const VodsPage: React.FC = () => {
         </div>
 
         {/* Block 2: Secondary Filters (Outcome & Date) - In 1 row on >= 1370px, drops to row 2 on < 1370px */}
-        <div className="order-3 desktop:order-2 w-full desktop:w-auto flex items-center gap-2.5 flex-wrap pt-2.5 desktop:pt-0 border-t border-[#26143E] desktop:border-t-0 shrink-0">
+        <div className="order-3 desktop:order-2 w-full desktop:w-auto flex items-center gap-2.5 flex-wrap pt-2.5 desktop:pt-0 border-t border-[#24111D] desktop:border-t-0 shrink-0">
           <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400 shrink-0">
             Filtros:
           </span>
@@ -127,7 +127,7 @@ export const VodsPage: React.FC = () => {
           <select
             value={selectedOutcome}
             onChange={(e) => setSelectedOutcome(e.target.value as MatchResultOutcome | 'all')}
-            className="bg-[#0D0914] border border-[#522B80]/60 text-gray-200 text-xs rounded-xl py-1.5 px-3 focus:outline-none focus:border-[#8B44F7] cursor-pointer"
+            className="bg-[#0A090C] border border-[#8C124A]/60 text-gray-200 text-xs rounded-xl py-1.5 px-3 focus:outline-none focus:border-[#E6196A] cursor-pointer"
           >
             <option value="all">Cualquier Resultado</option>
             <option value="win">Solo Victorias</option>
@@ -136,8 +136,8 @@ export const VodsPage: React.FC = () => {
           </select>
 
           {/* Filter Date */}
-          <div className="flex items-center space-x-2 bg-[#0D0914] border border-[#522B80]/60 rounded-xl px-2.5 py-1 focus-within:border-[#8B44F7]">
-            <Calendar className="w-3.5 h-3.5 text-[#E2B86E] shrink-0" />
+          <div className="flex items-center space-x-2 bg-[#0A090C] border border-[#8C124A]/60 rounded-xl px-2.5 py-1 focus-within:border-[#E6196A]">
+            <Calendar className="w-3.5 h-3.5 text-[#FF5C9E] shrink-0" />
             <input
               type="date"
               value={selectedDate}
@@ -167,7 +167,7 @@ export const VodsPage: React.FC = () => {
                 setSelectedDate('');
                 setSearchQuery('');
               }}
-              className="text-[11px] font-bold text-[#E2B86E] hover:underline px-2 py-1 transition-colors flex items-center gap-1"
+              className="text-[11px] font-bold text-[#FF5C9E] hover:underline px-2 py-1 transition-colors flex items-center gap-1"
             >
               <X className="w-3 h-3" /> Limpiar filtros
             </button>
@@ -183,7 +183,7 @@ export const VodsPage: React.FC = () => {
               placeholder="Buscar por título, rival o mapa..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#0D0914] border border-[#522B80]/60 rounded-xl py-2 pl-9 pr-3.5 text-xs sm:text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-[#8B44F7]"
+              className="w-full bg-[#0A090C] border border-[#8C124A]/60 rounded-xl py-2 pl-9 pr-3.5 text-xs sm:text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-[#E6196A]"
             />
             {searchQuery && (
               <button
@@ -207,7 +207,7 @@ export const VodsPage: React.FC = () => {
       ) : error ? (
         <p className="text-sm text-red-400 font-medium text-center">{error}</p>
       ) : filteredVods.length === 0 ? (
-        <div className="p-12 text-center bg-[#140b21]/50 border border-[#26143E] rounded-2xl space-y-4">
+        <div className="p-12 text-center bg-[#120E14]/50 border border-[#24111D] rounded-2xl space-y-4">
           <Video className="w-14 h-14 text-gray-500 mx-auto" />
           <h3 className="text-lg font-bold text-white">No hay VODs disponibles</h3>
           <p className="text-sm text-gray-400 max-w-sm mx-auto">
@@ -235,7 +235,7 @@ export const VodsPage: React.FC = () => {
                 onClick={loadMore}
                 isLoading={isLoadingMore}
                 leftIcon={<ChevronDown className="w-4 h-4" />}
-                className="px-6 py-2.5 shadow-lg shadow-[#8B44F7]/20"
+                className="px-6 py-2.5 shadow-lg shadow-[#E6196A]/20"
               >
                 Ver más VODs (+9)
               </Button>

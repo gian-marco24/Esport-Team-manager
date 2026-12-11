@@ -60,15 +60,15 @@ export const MembersTable: React.FC<MembersTableProps> = ({
   };
 
   return (
-    <div className="space-y-5 bg-[#140b21] border border-[#26143E] rounded-2xl p-5 sm:p-6 shadow-xl">
+    <div className="space-y-5 bg-[#120E14] border border-[#24111D] rounded-2xl p-5 sm:p-6 shadow-xl">
       {/* Table Header Controls */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#26143E]">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#24111D]">
         <div className="space-y-1">
           <h3 className="text-lg sm:text-xl font-black text-white tracking-wide flex items-center space-x-2.5">
-            <Users className="w-5 h-5 sm:w-6 sm:h-6 text-[#8B44F7]" />
+            <Users className="w-5 h-5 sm:w-6 sm:h-6 text-[#E6196A]" />
             <span>Integrantes & Plantilla del Equipo ({filteredMembers.length})</span>
           </h3>
-          <p className="text-xs sm:text-sm text-gray-400">Listado oficial de todos los miembros registrados en URS Gamara.</p>
+          <p className="text-xs sm:text-sm text-gray-400">Listado oficial de todos los miembros registrados en COMPLETOS GAMING.</p>
         </div>
 
         {/* Search & Filter */}
@@ -80,7 +80,7 @@ export const MembersTable: React.FC<MembersTableProps> = ({
               placeholder="Buscar integrante..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-[#180d29] border border-[#522B80]/60 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm text-gray-100 placeholder-gray-400 focus:outline-none focus:border-[#8B44F7]"
+              className="w-full bg-[#18121B] border border-[#8C124A]/60 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm text-gray-100 placeholder-gray-400 focus:outline-none focus:border-[#E6196A]"
             />
           </div>
 
@@ -89,11 +89,11 @@ export const MembersTable: React.FC<MembersTableProps> = ({
             <select
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
-              className="bg-[#180d29] border border-[#522B80]/60 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-gray-200 focus:outline-none cursor-pointer"
+              className="bg-[#18121B] border border-[#8C124A]/60 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-gray-200 focus:outline-none cursor-pointer"
             >
               <option value="ALL">Todos los roles</option>
               {TEAM_ROLES.map((r) => (
-                <option key={r} value={r} className="bg-[#140b21]">
+                <option key={r} value={r} className="bg-[#120E14]">
                   {r}
                 </option>
               ))}
@@ -103,9 +103,9 @@ export const MembersTable: React.FC<MembersTableProps> = ({
       </div>
 
       {/* Table View */}
-      <div className="overflow-x-auto rounded-xl border border-[#26143E]">
+      <div className="overflow-x-auto rounded-xl border border-[#24111D]">
         <table className="w-full text-left text-xs sm:text-sm text-gray-300">
-          <thead className="bg-[#180d29] text-gray-400 uppercase font-bold text-[11px] sm:text-xs tracking-wider border-b border-[#26143E]">
+          <thead className="bg-[#18121B] text-gray-400 uppercase font-bold text-[11px] sm:text-xs tracking-wider border-b border-[#24111D]">
             <tr>
               <th className="py-3.5 px-4 sm:px-5">Integrante</th>
               <th className="py-3.5 px-4 sm:px-5">Rol en el Equipo</th>
@@ -114,7 +114,7 @@ export const MembersTable: React.FC<MembersTableProps> = ({
               {isCeo && <th className="py-3.5 px-4 sm:px-5 text-right">Acciones</th>}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#26143E]">
+          <tbody className="divide-y divide-[#24111D]">
             {filteredMembers.length === 0 ? (
               <tr>
                 <td colSpan={isCeo ? 5 : 4} className="py-10 text-center text-gray-500 italic text-sm">
@@ -123,18 +123,18 @@ export const MembersTable: React.FC<MembersTableProps> = ({
               </tr>
             ) : (
               filteredMembers.map((member) => (
-                <tr key={member.id} className="hover:bg-[#180d29]/60 transition-colors">
+                <tr key={member.id} className="hover:bg-[#18121B]/60 transition-colors">
                   {/* Member Name & Email */}
                   <td className="py-4 px-4 sm:px-5">
                     <div className="flex items-center space-x-3.5">
-                      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-[#8B44F7] to-[#522B80] flex items-center justify-center font-bold text-white shadow text-sm sm:text-base shrink-0">
+                      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-[#E6196A] to-[#8C124A] flex items-center justify-center font-bold text-white shadow text-sm sm:text-base shrink-0">
                         {member.displayName.charAt(0).toUpperCase()}
                       </div>
                       <div>
                         <div className="font-bold text-white text-sm sm:text-base flex items-center space-x-2">
                           <span>{member.displayName}</span>
                           {member.gameTag && (
-                            <span className="text-xs text-[#E2B86E] font-mono bg-[#26143E] px-2 py-0.5 rounded border border-[#8B44F7]/30">
+                            <span className="text-xs text-[#FF5C9E] font-mono bg-[#24111D] px-2 py-0.5 rounded border border-[#E6196A]/30">
                               {member.gameTag}
                             </span>
                           )}
@@ -155,10 +155,10 @@ export const MembersTable: React.FC<MembersTableProps> = ({
                       <select
                         value={member.teamRole}
                         onChange={(e) => onUpdateRole(member.id, e.target.value as TeamRole)}
-                        className="bg-[#180d29] border border-[#522B80]/80 hover:border-[#8B44F7] rounded-lg px-3 py-1.5 text-xs sm:text-sm text-white font-semibold cursor-pointer focus:outline-none"
+                        className="bg-[#18121B] border border-[#8C124A]/80 hover:border-[#E6196A] rounded-lg px-3 py-1.5 text-xs sm:text-sm text-white font-semibold cursor-pointer focus:outline-none"
                       >
                         {TEAM_ROLES.map((role) => (
-                          <option key={role} value={role} className="bg-[#140b21]">
+                          <option key={role} value={role} className="bg-[#120E14]">
                             {role}
                           </option>
                         ))}
@@ -178,11 +178,11 @@ export const MembersTable: React.FC<MembersTableProps> = ({
                           {member.rosterAssignments.map((asg, idx) => (
                             <span
                               key={idx}
-                              className="inline-flex items-center space-x-1.5 px-2.5 py-1 bg-[#26143E] border border-[#8B44F7]/30 rounded-lg text-xs text-purple-200"
+                              className="inline-flex items-center space-x-1.5 px-2.5 py-1 bg-[#24111D] border border-[#E6196A]/30 rounded-lg text-xs text-pink-200"
                             >
                               <strong className="text-white">{getRosterName(asg.rosterId)}</strong>
                               <span className="text-gray-400">•</span>
-                              <span className="text-[#E2B86E] font-semibold">{asg.subrole}</span>
+                              <span className="text-[#FF5C9E] font-semibold">{asg.subrole}</span>
                             </span>
                           ))}
                         </div>
@@ -190,9 +190,9 @@ export const MembersTable: React.FC<MembersTableProps> = ({
                         <span className="text-xs text-gray-500 italic">Sin roster asignado</span>
                       )
                     ) : member.globalSubrole ? (
-                      <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 bg-[#26143E] border border-[#8B44F7]/30 rounded-lg text-xs text-purple-200">
+                      <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 bg-[#24111D] border border-[#E6196A]/30 rounded-lg text-xs text-pink-200">
                         <span className="text-gray-300">Función:</span>
-                        <strong className="text-[#E2B86E]">{member.globalSubrole}</strong>
+                        <strong className="text-[#FF5C9E]">{member.globalSubrole}</strong>
                       </span>
                     ) : (
                       <span className="text-xs text-gray-500 italic">Plantilla general</span>
@@ -204,13 +204,13 @@ export const MembersTable: React.FC<MembersTableProps> = ({
                     <div className="space-y-1 text-xs">
                       {member.country && (
                         <div className="flex items-center space-x-1.5 text-gray-200 font-medium">
-                          <Globe className="w-3.5 h-3.5 text-[#E2B86E]" />
+                          <Globe className="w-3.5 h-3.5 text-[#FF5C9E]" />
                           <span>{member.country}</span>
                         </div>
                       )}
                       {member.birthDate && (
                         <div className="flex items-center space-x-1.5 text-gray-400">
-                          <Calendar className="w-3.5 h-3.5 text-purple-400" />
+                          <Calendar className="w-3.5 h-3.5 text-pink-400" />
                           <span>{member.birthDate}</span>
                         </div>
                       )}
@@ -225,7 +225,7 @@ export const MembersTable: React.FC<MembersTableProps> = ({
                           variant="ghost"
                           size="sm"
                           onClick={() => onOpenAssignModal(member)}
-                          leftIcon={<Edit3 className="w-4 h-4 text-[#E2B86E]" />}
+                          leftIcon={<Edit3 className="w-4 h-4 text-[#FF5C9E]" />}
                           title="Gestionar Roster"
                         >
                           <span className="hidden sm:inline">Roster</span>

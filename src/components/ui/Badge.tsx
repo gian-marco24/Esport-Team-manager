@@ -2,15 +2,17 @@ import React from 'react';
 
 interface BadgeProps {
   children: React.ReactNode;
-  variant?: 'purple' | 'gold' | 'dark' | 'outline' | 'success' | 'danger' | 'emerald' | 'blue';
+  variant?: 'purple' | 'gold' | 'magenta' | 'white' | 'dark' | 'outline' | 'success' | 'danger' | 'emerald' | 'blue';
   className?: string;
 }
 
 export const Badge: React.FC<BadgeProps> = ({ children, variant = 'purple', className = '' }) => {
   const variantStyles = {
-    purple: 'bg-[#522B80]/60 text-[#8B44F7] border border-[#8B44F7]/40',
-    gold: 'bg-[#A88144]/25 text-[#E2B86E] border border-[#E2B86E]/40',
-    dark: 'bg-[#0D0914] text-gray-300 border border-[#26143E]',
+    purple: 'bg-[#8C124A]/55 text-[#FF7EB3] border border-[#E6196A]/45',
+    magenta: 'bg-[#8C124A]/55 text-[#FF7EB3] border border-[#E6196A]/45',
+    gold: 'bg-white/12 text-white border border-white/35',
+    white: 'bg-white/12 text-white border border-white/35',
+    dark: 'bg-[#0A090C] text-gray-300 border border-[#24111D]',
     outline: 'border border-gray-600 text-gray-300',
     success: 'bg-emerald-950/60 text-emerald-400 border border-emerald-500/30',
     danger: 'bg-red-950/60 text-red-400 border border-red-500/30',

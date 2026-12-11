@@ -117,10 +117,10 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
         )}
 
         {/* 1. SELECCIÓN DE ROSTER */}
-        <div className="p-4 bg-[#140b21] border border-[#26143E] rounded-xl space-y-3">
+        <div className="p-4 bg-[#120E14] border border-[#24111D] rounded-xl space-y-3">
           <div className="flex items-center justify-between">
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#E2B86E] flex items-center gap-1.5">
-              <Gamepad2 className="w-4 h-4 text-[#8B44F7]" />
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#FF5C9E] flex items-center gap-1.5">
+              <Gamepad2 className="w-4 h-4 text-[#E6196A]" />
               <span>Roster Asignado al Resultado</span>
             </label>
             {selectedRoster && (
@@ -140,15 +140,15 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
                 <option value="">Cargando rosters...</option>
               ) : (
                 rosters.map((r) => (
-                  <option key={r.id} value={r.id} className="bg-[#140b21] text-white">
+                  <option key={r.id} value={r.id} className="bg-[#120E14] text-white">
                     {r.name} ({r.game})
                   </option>
                 ))
               )}
             </Select>
 
-            <div className="flex items-center space-x-3 p-3 bg-[#180d29]/80 border border-[#522B80]/30 rounded-xl">
-              <div className="w-8 h-8 rounded-lg bg-[#522B80]/50 flex items-center justify-center text-[#E2B86E] shrink-0 font-bold text-xs">
+            <div className="flex items-center space-x-3 p-3 bg-[#18121B]/80 border border-[#8C124A]/30 rounded-xl">
+              <div className="w-8 h-8 rounded-lg bg-[#8C124A]/50 flex items-center justify-center text-[#FF5C9E] shrink-0 font-bold text-xs">
                 {selectedRoster?.logoUrl ? (
                   <img src={selectedRoster.logoUrl} alt="" className="w-full h-full object-contain" />
                 ) : (
@@ -176,11 +176,11 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
               onClick={() => setMatchType('scrim')}
               className={`flex items-center justify-center space-x-2 py-3 px-4 rounded-xl border font-bold text-xs transition-all ${
                 matchType === 'scrim'
-                  ? 'bg-[#522B80] border-[#8B44F7] text-white shadow-lg shadow-[#8B44F7]/30 ring-1 ring-[#8B44F7]'
-                  : 'bg-[#180d29] border-[#26143E] text-gray-400 hover:text-gray-200'
+                  ? 'bg-[#8C124A] border-[#E6196A] text-white shadow-lg shadow-[#E6196A]/30 ring-1 ring-[#E6196A]'
+                  : 'bg-[#18121B] border-[#24111D] text-gray-400 hover:text-gray-200'
               }`}
             >
-              <Swords className={`w-4 h-4 ${matchType === 'scrim' ? 'text-[#8B44F7]' : ''}`} />
+              <Swords className={`w-4 h-4 ${matchType === 'scrim' ? 'text-[#E6196A]' : ''}`} />
               <span>Scrim (1 Mapa)</span>
             </button>
 
@@ -189,11 +189,11 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
               onClick={() => setMatchType('tournament')}
               className={`flex items-center justify-center space-x-2 py-3 px-4 rounded-xl border font-bold text-xs transition-all ${
                 matchType === 'tournament'
-                  ? 'bg-[#A88144]/40 border-[#E2B86E] text-white shadow-lg shadow-[#E2B86E]/30 ring-1 ring-[#E2B86E]'
-                  : 'bg-[#180d29] border-[#26143E] text-gray-400 hover:text-gray-200'
+                  ? 'bg-[#B81458]/40 border-[#FF5C9E] text-white shadow-lg shadow-[#FF5C9E]/30 ring-1 ring-[#FF5C9E]'
+                  : 'bg-[#18121B] border-[#24111D] text-gray-400 hover:text-gray-200'
               }`}
             >
-              <Trophy className={`w-4 h-4 ${matchType === 'tournament' ? 'text-[#E2B86E]' : ''}`} />
+              <Trophy className={`w-4 h-4 ${matchType === 'tournament' ? 'text-[#FF5C9E]' : ''}`} />
               <span>Torneo Oficial (Serie)</span>
             </button>
 
@@ -203,7 +203,7 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
               className={`flex items-center justify-center space-x-2 py-3 px-4 rounded-xl border font-bold text-xs transition-all ${
                 matchType === 'tryout'
                   ? 'bg-sky-950/80 border-sky-400 text-white shadow-lg shadow-sky-500/30 ring-1 ring-sky-400'
-                  : 'bg-[#180d29] border-[#26143E] text-gray-400 hover:text-gray-200'
+                  : 'bg-[#18121B] border-[#24111D] text-gray-400 hover:text-gray-200'
               }`}
             >
               <Users className={`w-4 h-4 ${matchType === 'tryout' ? 'text-sky-400' : ''}`} />
@@ -219,7 +219,7 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
               label="Nombre del Torneo / Competencia"
               type="text"
               placeholder="ej. VALORANT Challengers Latam - Qualifier #1"
-              leftIcon={<Trophy className="w-4 h-4 text-[#E2B86E]" />}
+              leftIcon={<Trophy className="w-4 h-4 text-[#FF5C9E]" />}
               value={tournamentName}
               onChange={(e) => setTournamentName(e.target.value)}
             />
@@ -247,10 +247,10 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
         </div>
 
         {/* 4. INGRESO DE MAPAS */}
-        <div className="space-y-4 p-4 bg-[#140b21] border border-[#26143E] rounded-xl">
+        <div className="space-y-4 p-4 bg-[#120E14] border border-[#24111D] rounded-xl">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#E2B86E] flex items-center gap-1.5">
-              <MapPin className="w-4 h-4 text-[#8B44F7]" />
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#FF5C9E] flex items-center gap-1.5">
+              <MapPin className="w-4 h-4 text-[#E6196A]" />
               <span>{matchType === 'tournament' ? 'Agregar Mapas a la Serie' : 'Datos del Mapa'}</span>
             </h4>
             {matchType === 'tournament' && (
@@ -262,7 +262,7 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
 
           {/* Lista de mapas ya agregados / guardados */}
           {addedMaps.length > 0 && (
-            <div className="space-y-2 border-b border-[#26143E] pb-3">
+            <div className="space-y-2 border-b border-[#24111D] pb-3">
               <p className="text-[11px] text-gray-400 uppercase font-semibold">
                 {matchType === 'tournament' ? 'Mapas guardados en esta serie:' : matchType === 'tryout' ? 'Rondas guardadas para el Tryout:' : 'Rondas guardadas para la Scrim:'}
               </p>
@@ -272,7 +272,7 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
                   return (
                     <div
                       key={idx}
-                      className="flex items-center justify-between p-2.5 bg-[#26143E]/60 border border-[#8B44F7]/30 rounded-lg text-xs hover:border-[#8B44F7] transition-colors"
+                      className="flex items-center justify-between p-2.5 bg-[#24111D]/60 border border-[#E6196A]/30 rounded-lg text-xs hover:border-[#E6196A] transition-colors"
                     >
                       <div className="space-y-0.5 min-w-0">
                         <div className="flex items-center space-x-1.5 flex-wrap">
@@ -286,7 +286,7 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
                             </span>
                           )}
                         </div>
-                        <span className="text-[10px] font-extrabold text-[#E2B86E]">
+                        <span className="text-[10px] font-extrabold text-[#FF5C9E]">
                           {m.teamScore} - {m.opponentScore} rondas
                         </span>
                       </div>
@@ -294,7 +294,7 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
                         <button
                           type="button"
                           onClick={() => handleEditMapInSeries(idx)}
-                          className="px-2 py-1 bg-[#522B80]/60 hover:bg-[#8B44F7] text-[10px] text-white rounded font-semibold transition-colors"
+                          className="px-2 py-1 bg-[#8C124A]/60 hover:bg-[#E6196A] text-[10px] text-white rounded font-semibold transition-colors"
                           title="Cargar mapa en el formulario para editar"
                         >
                           Cargar
@@ -323,14 +323,14 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
               onChange={(e) => setCurrentMapName(e.target.value)}
             >
               {availableMaps.map((m) => (
-                <option key={m} value={m} className="bg-[#140b21] text-white">
+                <option key={m} value={m} className="bg-[#120E14] text-white">
                   {m}
                 </option>
               ))}
             </Select>
 
             <Input
-              label="Rondas URS Gamara"
+              label="Rondas COMPLETOS GAMING"
               type="number"
               placeholder="ej. 13"
               value={currentTeamScore}
@@ -348,9 +348,9 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
 
           {/* Individual Player Stats Summary Preview (if OCR processed) */}
           {currentPlayerStats.length > 0 && (
-            <div className="p-3 bg-[#180d29] border border-[#8B44F7]/30 rounded-xl space-y-2 text-xs">
+            <div className="p-3 bg-[#18121B] border border-[#E6196A]/30 rounded-xl space-y-2 text-xs">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-white flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-[#E2B86E]">
+                <span className="font-bold text-white flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-[#FF5C9E]">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Estadísticas de Jugadores Extraídas ({currentPlayerStats.length})</span>
                 </span>
@@ -366,7 +366,7 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
                   <button
                     type="button"
                     onClick={() => setIsOcrModalOpen(true)}
-                    className="text-[11px] text-[#8B44F7] hover:text-[#E2B86E] font-semibold underline"
+                    className="text-[11px] text-[#E6196A] hover:text-[#FF5C9E] font-semibold underline"
                   >
                     Editar tabla de stats
                   </button>
@@ -377,13 +377,13 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
                 {currentPlayerStats.map((p, idx) => {
                   const kda = p.kdaRatio ?? (p.deaths > 0 ? Number(((p.kills + p.assists) / p.deaths).toFixed(2)) : p.kills + p.assists);
                   return (
-                    <div key={idx} className="p-2 bg-[#140b21] border border-[#522B80]/40 rounded-lg text-center space-y-1">
+                    <div key={idx} className="p-2 bg-[#120E14] border border-[#8C124A]/40 rounded-lg text-center space-y-1">
                       <div className="flex items-center justify-center space-x-1.5 min-w-0">
                         {p.agentIcon ? (
                           <img
                             src={p.agentIcon}
                             alt={p.agent || 'Agente'}
-                            className="w-4 h-4 rounded-full bg-[#26143E] object-contain shrink-0 border border-[#8B44F7]/40"
+                            className="w-4 h-4 rounded-full bg-[#24111D] object-contain shrink-0 border border-[#E6196A]/40"
                             title={p.agent}
                           />
                         ) : null}
@@ -395,9 +395,9 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
                         )}
                       </div>
                       {p.agent && (
-                        <p className="text-[10px] text-purple-300 font-semibold truncate">{p.agent}</p>
+                        <p className="text-[10px] text-pink-300 font-semibold truncate">{p.agent}</p>
                       )}
-                      <p className="text-[10px] text-[#E2B86E] font-extrabold">{p.kills}/{p.deaths}/{p.assists}</p>
+                      <p className="text-[10px] text-[#FF5C9E] font-extrabold">{p.kills}/{p.deaths}/{p.assists}</p>
                       <p className="text-[9px] text-gray-400 font-medium">KDA: {kda.toFixed(2)}</p>
                     </div>
                   );
@@ -425,7 +425,7 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
                 variant="outline"
                 size="sm"
                 onClick={handleAddMapToSeries}
-                leftIcon={<Plus className="w-4 h-4 text-[#E2B86E]" />}
+                leftIcon={<Plus className="w-4 h-4 text-[#FF5C9E]" />}
               >
                 {isCurrentMapInSeries ? `Actualizar ${currentMapName} en la Serie` : `Guardar Mapa en la Serie`}
               </Button>
@@ -435,7 +435,7 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
                 variant="outline"
                 size="sm"
                 onClick={handleAddMapToSeries}
-                leftIcon={<Save className="w-4 h-4 text-[#E2B86E]" />}
+                leftIcon={<Save className="w-4 h-4 text-[#FF5C9E]" />}
               >
                 {addedMaps.length > 0 ? `Actualizar Rondas del Mapa` : `Guardar Rondas del Mapa`}
               </Button>
@@ -456,9 +456,9 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
         />
 
         {/* 6. SECCIÓN VOD */}
-        <div className="space-y-3 p-4 bg-[#140b21] border border-[#26143E] rounded-xl">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-[#E2B86E] flex items-center gap-1.5">
-            <Video className="w-4 h-4 text-[#8B44F7]" />
+        <div className="space-y-3 p-4 bg-[#120E14] border border-[#24111D] rounded-xl">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-[#FF5C9E] flex items-center gap-1.5">
+            <Video className="w-4 h-4 text-[#E6196A]" />
             <span>Enlaces de VOD (Opcional - Múltiples mapas, POVs o Partido Completo)</span>
           </h4>
 
@@ -468,14 +468,14 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
               {addedVods.map((v) => (
                 <div
                   key={v.id}
-                  className="flex items-center justify-between p-2.5 bg-[#26143E]/50 border border-[#522B80]/40 rounded-lg text-xs"
+                  className="flex items-center justify-between p-2.5 bg-[#24111D]/50 border border-[#8C124A]/40 rounded-lg text-xs"
                 >
                   <div className="flex items-center space-x-2 truncate">
-                    <span className="px-2 py-0.5 bg-[#522B80] text-white text-[10px] font-bold rounded shrink-0">
+                    <span className="px-2 py-0.5 bg-[#8C124A] text-white text-[10px] font-bold rounded shrink-0">
                       {v.isFullMatch ? 'Partido Completo' : v.mapName ? `Mapa: ${v.mapName}` : 'VOD'}
                     </span>
                     {v.title && (
-                      <span className="px-2 py-0.5 bg-[#8B44F7]/30 text-[#E2B86E] border border-[#8B44F7]/40 text-[10px] font-semibold rounded shrink-0">
+                      <span className="px-2 py-0.5 bg-[#E6196A]/30 text-[#FF5C9E] border border-[#E6196A]/40 text-[10px] font-semibold rounded shrink-0">
                         {v.title}
                       </span>
                     )}
@@ -483,7 +483,7 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
                       href={v.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-[#E2B86E] hover:underline truncate"
+                      className="text-[#FF5C9E] hover:underline truncate"
                     >
                       {v.url}
                     </a>
@@ -531,7 +531,7 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
                     onChange={(e) => setNewVodMapName(e.target.value)}
                   >
                     {availableMaps.map((m) => (
-                      <option key={m} value={m} className="bg-[#140b21] text-white">
+                      <option key={m} value={m} className="bg-[#120E14] text-white">
                         {m}
                       </option>
                     ))}
@@ -559,7 +559,7 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
                 className="inline-flex items-center space-x-2 text-xs text-gray-300 cursor-pointer select-none"
               >
                 {newVodIsFullMatch ? (
-                  <CheckSquare className="w-4 h-4 text-[#8B44F7]" />
+                  <CheckSquare className="w-4 h-4 text-[#E6196A]" />
                 ) : (
                   <Square className="w-4 h-4 text-gray-500" />
                 )}
@@ -570,7 +570,7 @@ export const MatchResultForm: React.FC<{ matchId?: string }> = ({ matchId }) => 
         </div>
 
         {/* BOTONES DE ACCIÓN FINAL */}
-        <div className="flex items-center justify-between pt-4 border-t border-[#26143E]">
+        <div className="flex items-center justify-between pt-4 border-t border-[#24111D]">
           <Link to="/dashboard/scrims">
             <Button type="button" variant="ghost" size="sm" leftIcon={<ArrowLeft className="w-4 h-4" />}>
               Cancelar

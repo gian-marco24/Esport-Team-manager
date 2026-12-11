@@ -37,7 +37,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({ imageUrl
               href={imageUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 bg-[#26143E]/80 hover:bg-[#522B80] rounded-lg text-gray-300 hover:text-white transition-colors"
+              className="p-2 bg-[#24111D]/80 hover:bg-[#8C124A] rounded-lg text-gray-300 hover:text-white transition-colors"
               title="Abrir en pestaña nueva"
             >
               <ExternalLink className="w-4 h-4" />
@@ -45,7 +45,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({ imageUrl
             <a
               href={imageUrl}
               download="estrategia_tactica.png"
-              className="p-2 bg-[#26143E]/80 hover:bg-[#522B80] rounded-lg text-gray-300 hover:text-white transition-colors"
+              className="p-2 bg-[#24111D]/80 hover:bg-[#8C124A] rounded-lg text-gray-300 hover:text-white transition-colors"
               title="Descargar imagen"
             >
               <Download className="w-4 h-4" />
@@ -61,7 +61,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({ imageUrl
         </div>
 
         {/* Full Image */}
-        <div className="relative rounded-2xl overflow-hidden border border-[#522B80] shadow-2xl bg-[#0D0914] max-h-[80vh] flex items-center justify-center">
+        <div className="relative rounded-2xl overflow-hidden border border-[#8C124A] shadow-2xl bg-[#0A090C] max-h-[80vh] flex items-center justify-center">
           <img
             src={imageUrl}
             alt="Estrategia ampliada"

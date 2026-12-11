@@ -94,13 +94,13 @@ export const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
       <div
-        className="bg-[#140b21] border border-[#522B80] rounded-3xl w-full max-w-xl 2xl:max-w-2xl shadow-2xl overflow-hidden animate-scale-up"
+        className="bg-[#120E14] border border-[#8C124A] rounded-3xl w-full max-w-xl 2xl:max-w-2xl shadow-2xl overflow-hidden animate-scale-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-5 sm:p-6 bg-gradient-to-r from-[#180d29] via-[#26143E] to-[#180d29] border-b border-[#522B80]/70 flex items-center justify-between">
+        <div className="p-5 sm:p-6 bg-gradient-to-r from-[#18121B] via-[#24111D] to-[#18121B] border-b border-[#8C124A]/70 flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#522B80]/40 border border-[#8B44F7]/40 flex items-center justify-center text-[#E2B86E] shadow-sm">
+            <div className="w-10 h-10 rounded-2xl bg-[#8C124A]/40 border border-[#E6196A]/40 flex items-center justify-center text-[#FF5C9E] shadow-sm">
               <CheckSquare className="w-5 h-5" />
             </div>
             <div>
@@ -113,7 +113,7 @@ export const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-gray-400 hover:text-white hover:bg-[#26143E] transition-colors"
+            className="p-2 rounded-xl text-gray-400 hover:text-white hover:bg-[#24111D] transition-colors"
             title="Cerrar modal"
           >
             <X className="w-5 h-5" />
@@ -125,7 +125,7 @@ export const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
           {/* Requisito / Título */}
           <div className="space-y-2">
             <label className="text-xs sm:text-sm font-bold text-gray-200 flex items-center space-x-2">
-              <FileText className="w-4 h-4 text-[#8B44F7]" />
+              <FileText className="w-4 h-4 text-[#E6196A]" />
               <span>Requisito u Objetivo de la Tarea *</span>
             </label>
             <textarea
@@ -134,14 +134,14 @@ export const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Ej: ANALIZAR 3ER MAPA (ASCENT) Ronda por ronda detalladamente, análisis individual."
-              className="w-full bg-[#0D0914] border border-[#522B80]/70 rounded-xl p-3.5 text-sm sm:text-base text-white placeholder-gray-500 focus:outline-none focus:border-[#E2B86E] leading-relaxed"
+              className="w-full bg-[#0A090C] border border-[#8C124A]/70 rounded-xl p-3.5 text-sm sm:text-base text-white placeholder-gray-500 focus:outline-none focus:border-[#FF5C9E] leading-relaxed"
             />
           </div>
 
           {/* Asignación de la Tarea */}
           <div className="space-y-2">
             <label className="text-xs sm:text-sm font-bold text-gray-200 flex items-center space-x-2">
-              <Users className="w-4 h-4 text-[#E2B86E]" />
+              <Users className="w-4 h-4 text-[#FF5C9E]" />
               <span>Asignada para redactar / análisis: *</span>
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -151,12 +151,12 @@ export const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
                 onClick={() => setAssignedScope('peer')}
                 className={`p-3 sm:p-3.5 rounded-xl border text-left flex flex-col justify-between transition-all ${
                   assignedScope === 'peer'
-                    ? 'bg-[#522B80] border-[#E2B86E] text-white shadow-md shadow-[#8B44F7]/25 ring-1 ring-[#E2B86E]'
-                    : 'bg-[#0D0914] border-[#26143E] text-gray-400 hover:text-gray-200 hover:border-[#522B80]'
+                    ? 'bg-[#8C124A] border-[#FF5C9E] text-white shadow-md shadow-[#E6196A]/25 ring-1 ring-[#FF5C9E]'
+                    : 'bg-[#0A090C] border-[#24111D] text-gray-400 hover:text-gray-200 hover:border-[#8C124A]'
                 }`}
               >
                 <div className="flex items-center space-x-2">
-                  <UserCheck className={`w-4 h-4 ${assignedScope === 'peer' ? 'text-[#E2B86E]' : 'text-gray-500'}`} />
+                  <UserCheck className={`w-4 h-4 ${assignedScope === 'peer' ? 'text-[#FF5C9E]' : 'text-gray-500'}`} />
                   <span className="text-xs sm:text-sm font-bold truncate">
                     {peerUser?.displayName || 'Al otro usuario'}
                   </span>
@@ -170,12 +170,12 @@ export const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
                 onClick={() => setAssignedScope('self')}
                 className={`p-3 sm:p-3.5 rounded-xl border text-left flex flex-col justify-between transition-all ${
                   assignedScope === 'self'
-                    ? 'bg-[#522B80] border-[#E2B86E] text-white shadow-md shadow-[#8B44F7]/25 ring-1 ring-[#E2B86E]'
-                    : 'bg-[#0D0914] border-[#26143E] text-gray-400 hover:text-gray-200 hover:border-[#522B80]'
+                    ? 'bg-[#8C124A] border-[#FF5C9E] text-white shadow-md shadow-[#E6196A]/25 ring-1 ring-[#FF5C9E]'
+                    : 'bg-[#0A090C] border-[#24111D] text-gray-400 hover:text-gray-200 hover:border-[#8C124A]'
                 }`}
               >
                 <div className="flex items-center space-x-2">
-                  <User className={`w-4 h-4 ${assignedScope === 'self' ? 'text-[#E2B86E]' : 'text-gray-500'}`} />
+                  <User className={`w-4 h-4 ${assignedScope === 'self' ? 'text-[#FF5C9E]' : 'text-gray-500'}`} />
                   <span className="text-xs sm:text-sm font-bold truncate">A mí mismo</span>
                 </div>
                 <span className="text-[11px] sm:text-xs text-gray-300/80 mt-1.5">Yo redacto las notas</span>
@@ -187,12 +187,12 @@ export const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
                 onClick={() => setAssignedScope('both')}
                 className={`p-3 sm:p-3.5 rounded-xl border text-left flex flex-col justify-between transition-all ${
                   assignedScope === 'both'
-                    ? 'bg-[#522B80] border-[#E2B86E] text-white shadow-md shadow-[#8B44F7]/25 ring-1 ring-[#E2B86E]'
-                    : 'bg-[#0D0914] border-[#26143E] text-gray-400 hover:text-gray-200 hover:border-[#522B80]'
+                    ? 'bg-[#8C124A] border-[#FF5C9E] text-white shadow-md shadow-[#E6196A]/25 ring-1 ring-[#FF5C9E]'
+                    : 'bg-[#0A090C] border-[#24111D] text-gray-400 hover:text-gray-200 hover:border-[#8C124A]'
                 }`}
               >
                 <div className="flex items-center space-x-2">
-                  <Users className={`w-4 h-4 ${assignedScope === 'both' ? 'text-[#E2B86E]' : 'text-gray-500'}`} />
+                  <Users className={`w-4 h-4 ${assignedScope === 'both' ? 'text-[#FF5C9E]' : 'text-gray-500'}`} />
                   <span className="text-xs sm:text-sm font-bold truncate">A ambos</span>
                 </div>
                 <span className="text-[11px] sm:text-xs text-gray-300/80 mt-1.5">Ambos pueden redactar</span>
@@ -206,7 +206,7 @@ export const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
           {/* Materiales / Recursos / Links */}
           <div className="space-y-2">
             <label className="text-xs sm:text-sm font-bold text-gray-200 flex items-center space-x-2">
-              <LinkIcon className="w-4 h-4 text-[#E2B86E]" />
+              <LinkIcon className="w-4 h-4 text-[#FF5C9E]" />
               <span>Materiales o Recursos (VOD, Twitch, Links)</span>
             </label>
             <input
@@ -214,12 +214,12 @@ export const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
               value={materials}
               onChange={(e) => setMaterials(e.target.value)}
               placeholder="Ej: https://www.twitch.tv/videos/2884062119"
-              className="w-full bg-[#0D0914] border border-[#522B80]/70 rounded-xl px-3.5 py-2.5 text-sm sm:text-base text-white placeholder-gray-500 focus:outline-none focus:border-[#E2B86E]"
+              className="w-full bg-[#0A090C] border border-[#8C124A]/70 rounded-xl px-3.5 py-2.5 text-sm sm:text-base text-white placeholder-gray-500 focus:outline-none focus:border-[#FF5C9E]"
             />
           </div>
 
           {/* Fecha Límite & Prioridad */}
-          <div className="space-y-3 p-3.5 sm:p-4 bg-[#0D0914] border border-[#26143E] rounded-2xl">
+          <div className="space-y-3 p-3.5 sm:p-4 bg-[#0A090C] border border-[#24111D] rounded-2xl">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {/* Fecha Límite (Selector de Fecha) */}
               <div className="space-y-2">
@@ -231,7 +231,7 @@ export const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
                   type="date"
                   value={deadlineDate}
                   onChange={(e) => setDeadlineDate(e.target.value)}
-                  className="w-full bg-[#140b21] border border-[#522B80]/70 rounded-xl px-3.5 py-2.5 text-sm sm:text-base text-white focus:outline-none focus:border-[#E2B86E] cursor-pointer"
+                  className="w-full bg-[#120E14] border border-[#8C124A]/70 rounded-xl px-3.5 py-2.5 text-sm sm:text-base text-white focus:outline-none focus:border-[#FF5C9E] cursor-pointer"
                 />
               </div>
 
@@ -241,11 +241,11 @@ export const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
                 <select
                   value={priority}
                   onChange={(e) => setPriority(e.target.value as any)}
-                  className="w-full bg-[#140b21] border border-[#522B80]/70 rounded-xl px-3.5 py-2.5 text-sm sm:text-base text-white focus:outline-none focus:border-[#E2B86E] cursor-pointer font-bold"
+                  className="w-full bg-[#120E14] border border-[#8C124A]/70 rounded-xl px-3.5 py-2.5 text-sm sm:text-base text-white focus:outline-none focus:border-[#FF5C9E] cursor-pointer font-bold"
                 >
-                  <option value="high" className="bg-[#140b21] text-rose-400">Alta</option>
-                  <option value="medium" className="bg-[#140b21] text-amber-400">Media</option>
-                  <option value="low" className="bg-[#140b21] text-cyan-400">Baja</option>
+                  <option value="high" className="bg-[#120E14] text-rose-400">Alta</option>
+                  <option value="medium" className="bg-[#120E14] text-amber-400">Media</option>
+                  <option value="low" className="bg-[#120E14] text-cyan-400">Baja</option>
                 </select>
               </div>
             </div>
@@ -259,10 +259,10 @@ export const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
                       type="checkbox"
                       checked={includeTime}
                       onChange={(e) => setIncludeTime(e.target.checked)}
-                      className="w-4 h-4 rounded border-gray-700 text-[#8B44F7] focus:ring-0 bg-[#140b21]"
+                      className="w-4 h-4 rounded border-gray-700 text-[#E6196A] focus:ring-0 bg-[#120E14]"
                     />
                     <span className="flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-[#E2B86E]" />
+                      <Clock className="w-3.5 h-3.5 text-[#FF5C9E]" />
                       <span>Especificar hora exacta de entrega</span>
                     </span>
                   </label>
@@ -272,13 +272,13 @@ export const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
                       type="time"
                       value={deadlineTime}
                       onChange={(e) => setDeadlineTime(e.target.value)}
-                      className="bg-[#140b21] border border-[#522B80]/70 rounded-xl px-3 py-1.5 text-sm text-white focus:outline-none focus:border-[#E2B86E] cursor-pointer"
+                      className="bg-[#120E14] border border-[#8C124A]/70 rounded-xl px-3 py-1.5 text-sm text-white focus:outline-none focus:border-[#FF5C9E] cursor-pointer"
                     />
                   )}
                 </div>
 
                 {resolvedDeadline && (
-                  <div className="text-xs sm:text-sm text-[#E2B86E] font-medium flex items-center gap-1.5 pt-0.5">
+                  <div className="text-xs sm:text-sm text-[#FF5C9E] font-medium flex items-center gap-1.5 pt-0.5">
                     <Calendar className="w-3.5 h-3.5 shrink-0" />
                     <span>Plazo registrado: <strong>{formatDeadlineDisplay(resolvedDeadline)}</strong></span>
                   </div>
@@ -293,7 +293,7 @@ export const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
               type="checkbox"
               checked={publishToChat}
               onChange={(e) => setPublishToChat(e.target.checked)}
-              className="w-4 h-4 rounded border-gray-700 text-[#8B44F7] focus:ring-0 bg-[#0D0914]"
+              className="w-4 h-4 rounded border-gray-700 text-[#E6196A] focus:ring-0 bg-[#0A090C]"
             />
             <span className="text-xs sm:text-sm text-gray-200 select-none font-medium">
               Publicar también como mensaje fijado en este canal
@@ -301,7 +301,7 @@ export const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
           </label>
 
           {/* Actions */}
-          <div className="pt-4 border-t border-[#26143E] flex items-center justify-end space-x-3">
+          <div className="pt-4 border-t border-[#24111D] flex items-center justify-end space-x-3">
             <Button variant="outline" size="md" type="button" onClick={onClose} className="px-5 py-2.5 text-xs sm:text-sm font-bold">
               Cancelar
             </Button>

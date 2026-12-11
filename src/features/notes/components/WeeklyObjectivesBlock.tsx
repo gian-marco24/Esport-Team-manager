@@ -65,7 +65,7 @@ export const WeeklyObjectivesBlock: React.FC = () => {
         );
       case 'low':
         return (
-          <span className="px-2 py-0.5 rounded bg-purple-950/60 border border-purple-500/40 text-purple-300 text-[10px] font-bold">
+          <span className="px-2 py-0.5 rounded bg-[#24111D]/60 border border-[#E6196A]/40 text-pink-300 text-[10px] font-bold">
             Prioridad Baja
           </span>
         );
@@ -73,11 +73,11 @@ export const WeeklyObjectivesBlock: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#140b21] border border-[#26143E] rounded-2xl p-5 shadow-xl space-y-4 min-h-[580px] flex flex-col justify-between">
+    <div className="bg-[#120E14] border border-[#24111D] rounded-2xl p-5 shadow-xl space-y-4 min-h-[580px] flex flex-col justify-between">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-[#26143E] shrink-0">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-[#24111D] shrink-0">
         <div className="flex items-center space-x-3">
-          <div className="w-9 h-9 rounded-xl bg-[#522B80]/40 border border-[#8B44F7]/40 flex items-center justify-center text-[#E2B86E]">
+          <div className="w-9 h-9 rounded-xl bg-[#8C124A]/40 border border-[#E6196A]/40 flex items-center justify-center text-[#FF5C9E]">
             <Target className="w-5 h-5" />
           </div>
           <div>
@@ -94,10 +94,10 @@ export const WeeklyObjectivesBlock: React.FC = () => {
         </div>
 
         {/* Week Switcher Navigation */}
-        <div className="flex items-center space-x-1.5 bg-[#0D0914] border border-[#26143E] rounded-xl p-1 shrink-0">
+        <div className="flex items-center space-x-1.5 bg-[#0A090C] border border-[#24111D] rounded-xl p-1 shrink-0">
           <button
             onClick={() => changeWeekOffset(-1)}
-            className="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-[#26143E] transition-colors"
+            className="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-[#24111D] transition-colors"
             title="Semana anterior"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -109,7 +109,7 @@ export const WeeklyObjectivesBlock: React.FC = () => {
 
           <button
             onClick={() => changeWeekOffset(1)}
-            className="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-[#26143E] transition-colors"
+            className="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-[#24111D] transition-colors"
             title="Semana siguiente"
           >
             <ChevronRight className="w-4 h-4" />
@@ -117,7 +117,7 @@ export const WeeklyObjectivesBlock: React.FC = () => {
 
           <button
             onClick={resetToCurrentWeek}
-            className="p-1.5 text-[#E2B86E] hover:text-white rounded-lg hover:bg-[#26143E] transition-colors"
+            className="p-1.5 text-[#FF5C9E] hover:text-white rounded-lg hover:bg-[#24111D] transition-colors"
             title="Ir a semana actual"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -126,10 +126,10 @@ export const WeeklyObjectivesBlock: React.FC = () => {
       </div>
 
       {/* Progress Bar & Stats */}
-      <div className="p-3.5 bg-[#180d29] border border-[#522B80]/40 rounded-xl space-y-2 shrink-0">
+      <div className="p-3.5 bg-[#18121B] border border-[#8C124A]/40 rounded-xl space-y-2 shrink-0">
         <div className="flex items-center justify-between text-xs">
           <span className="font-bold text-gray-300 flex items-center space-x-1.5">
-            <Award className="w-4 h-4 text-[#E2B86E]" />
+            <Award className="w-4 h-4 text-[#FF5C9E]" />
             <span>Progreso de la semana</span>
           </span>
           <span className="font-mono font-bold text-white">
@@ -138,9 +138,9 @@ export const WeeklyObjectivesBlock: React.FC = () => {
         </div>
 
         {/* Bar */}
-        <div className="w-full h-2.5 bg-[#0D0914] rounded-full overflow-hidden border border-[#26143E]">
+        <div className="w-full h-2.5 bg-[#0A090C] rounded-full overflow-hidden border border-[#24111D]">
           <div
-            className="h-full bg-gradient-to-r from-[#8B44F7] to-[#E2B86E] transition-all duration-500 rounded-full shadow-lg shadow-[#8B44F7]/40"
+            className="h-full bg-gradient-to-r from-[#E6196A] to-[#FF5C9E] transition-all duration-500 rounded-full shadow-lg shadow-[#E6196A]/40"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -153,7 +153,7 @@ export const WeeklyObjectivesBlock: React.FC = () => {
             Cargando objetivos...
           </div>
         ) : objectives.length === 0 ? (
-          <div className="min-h-[260px] flex flex-col items-center justify-center text-center text-gray-500 space-y-2 border border-dashed border-[#26143E] rounded-xl p-6">
+          <div className="min-h-[260px] flex flex-col items-center justify-center text-center text-gray-500 space-y-2 border border-dashed border-[#24111D] rounded-xl p-6">
             <Sparkles className="w-8 h-8 text-gray-600 mx-auto" />
             <p className="text-xs text-gray-400 font-medium">No hay objetivos definidos para esta semana.</p>
             <p className="text-[11px] max-w-xs text-gray-500">
@@ -167,7 +167,7 @@ export const WeeklyObjectivesBlock: React.FC = () => {
               className={`p-3 rounded-xl border flex items-center justify-between transition-all ${
                 obj.completed
                   ? 'bg-emerald-950/15 border-emerald-500/30 opacity-80'
-                  : 'bg-[#180d29] border-[#522B80]/40 hover:border-[#8B44F7]'
+                  : 'bg-[#18121B] border-[#8C124A]/40 hover:border-[#E6196A]'
               }`}
             >
               <div className="flex items-center space-x-3 flex-1 min-w-0 pr-3">
@@ -178,7 +178,7 @@ export const WeeklyObjectivesBlock: React.FC = () => {
                   {obj.completed ? (
                     <CheckCircle2 className="w-5 h-5 text-emerald-400" />
                   ) : (
-                    <Circle className="w-5 h-5 text-gray-500 hover:text-[#8B44F7]" />
+                    <Circle className="w-5 h-5 text-gray-500 hover:text-[#E6196A]" />
                   )}
                 </button>
 
@@ -209,24 +209,24 @@ export const WeeklyObjectivesBlock: React.FC = () => {
       </div>
 
       {/* Add Objective Inline Form */}
-      <form onSubmit={handleAdd} className="pt-3 border-t border-[#26143E]/60 flex flex-col sm:flex-row items-center gap-2 shrink-0">
+      <form onSubmit={handleAdd} className="pt-3 border-t border-[#24111D]/60 flex flex-col sm:flex-row items-center gap-2 shrink-0">
         <input
           type="text"
           placeholder="Escribe un nuevo objetivo semanal (ej: Entrenar crosshair placement 30m diarios)..."
           value={newTitle}
           onChange={(e) => setNewTitle(e.target.value)}
-          className="flex-1 bg-[#180d29] border border-[#522B80]/60 rounded-xl px-3.5 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#8B44F7] w-full"
+          className="flex-1 bg-[#18121B] border border-[#8C124A]/60 rounded-xl px-3.5 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#E6196A] w-full"
         />
 
         <div className="flex items-center space-x-2 w-full sm:w-auto">
           <select
             value={priority}
             onChange={(e) => setPriority(e.target.value as any)}
-            className="bg-[#180d29] border border-[#522B80]/60 rounded-xl px-2.5 py-2 text-xs text-gray-200 focus:outline-none cursor-pointer"
+            className="bg-[#18121B] border border-[#8C124A]/60 rounded-xl px-2.5 py-2 text-xs text-gray-200 focus:outline-none cursor-pointer"
           >
-            <option value="high" className="bg-[#140b21]">Alta</option>
-            <option value="medium" className="bg-[#140b21]">Media</option>
-            <option value="low" className="bg-[#140b21]">Baja</option>
+            <option value="high" className="bg-[#120E14]">Alta</option>
+            <option value="medium" className="bg-[#120E14]">Media</option>
+            <option value="low" className="bg-[#120E14]">Baja</option>
           </select>
 
           <Button

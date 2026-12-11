@@ -118,7 +118,7 @@ export const RegisterPage: React.FC = () => {
 
   if (errorStatus || !invitation) {
     return (
-      <Card glow="purple" className="p-8 text-center space-y-6 max-w-md mx-auto border border-red-500/40 bg-[#140b21]">
+      <Card glow="purple" className="p-8 text-center space-y-6 max-w-md mx-auto border border-red-500/40 bg-[#120E14]">
         <div className="w-14 h-14 rounded-full bg-red-950/80 border border-red-500/50 flex items-center justify-center mx-auto text-red-400 shadow-lg shadow-red-500/20">
           <ShieldAlert className="w-7 h-7" />
         </div>
@@ -132,10 +132,10 @@ export const RegisterPage: React.FC = () => {
           <p className="text-xs text-gray-300 leading-relaxed font-medium">{errorStatus}</p>
         </div>
 
-        <div className="p-4 bg-[#1b0c30] border border-[#522B80]/60 rounded-xl text-left space-y-2 text-xs text-gray-400">
-          <div className="flex items-center space-x-2 text-[#E2B86E] font-semibold">
+        <div className="p-4 bg-[#1C111E] border border-[#8C124A]/60 rounded-xl text-left space-y-2 text-xs text-gray-400">
+          <div className="flex items-center space-x-2 text-[#FF5C9E] font-semibold">
             <Shield className="w-4 h-4" />
-            <span>Política de invitación de URS Gamara:</span>
+            <span>Política de invitación de COMPLETOS GAMING:</span>
           </div>
           <p className="text-[11px] leading-relaxed">
             Los enlaces de invitación privados caducan a los <strong>30 minutos</strong> de ser generados por el CEO para proteger la plantilla del equipo.
@@ -145,7 +145,7 @@ export const RegisterPage: React.FC = () => {
         <div className="pt-2 flex flex-col sm:flex-row gap-3">
           <Link
             to="/login"
-            className="flex-1 py-2.5 px-4 bg-[#522B80] hover:bg-[#8B44F7] text-white text-xs font-bold rounded-lg transition-colors flex items-center justify-center space-x-2"
+            className="flex-1 py-2.5 px-4 bg-[#8C124A] hover:bg-[#E6196A] text-white text-xs font-bold rounded-lg transition-colors flex items-center justify-center space-x-2"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Ir a Iniciar Sesión</span>
@@ -158,9 +158,9 @@ export const RegisterPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header Banner for Invitation */}
-      <div className="p-5 bg-gradient-to-r from-[#26143E] via-[#1b0c30] to-[#26143E] border border-[#8B44F7]/40 rounded-2xl shadow-xl space-y-4">
+      <div className="p-5 bg-gradient-to-r from-[#24111D] via-[#1C111E] to-[#24111D] border border-[#E6196A]/40 rounded-2xl shadow-xl space-y-4">
         <div className="flex items-center justify-between">
-          <div className="inline-flex items-center space-x-1.5 px-3 py-1 bg-[#8B44F7]/20 border border-[#8B44F7]/50 rounded-full text-[11px] font-bold text-[#E2B86E] uppercase tracking-wider">
+          <div className="inline-flex items-center space-x-1.5 px-3 py-1 bg-[#E6196A]/20 border border-[#E6196A]/50 rounded-full text-[11px] font-bold text-[#FF5C9E] uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Invitación Oficial Privada</span>
           </div>
@@ -171,11 +171,11 @@ export const RegisterPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-1 border-t border-[#8B44F7]/20">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-1 border-t border-[#E6196A]/20">
           <div className="space-y-1">
             <span className="text-[10px] text-gray-400 uppercase tracking-widest font-semibold block">Nickname Asignado por CEO</span>
             <div className="flex items-center space-x-2 text-lg font-black text-white">
-              <UserCheck className="w-5 h-5 text-[#E2B86E]" />
+              <UserCheck className="w-5 h-5 text-[#FF5C9E]" />
               <span>{invitation.nick}</span>
             </div>
           </div>

@@ -1,6 +1,6 @@
 import type { IAuthPort } from './authPort';
 import type { User, LoginFormData, RegisterFormData, UserRole } from '../types';
-import { URS_GAMARA_TEAM } from '../../teams/config/currentTeam.config';
+import { COMPLETOS_GAMING_TEAM } from '../../teams/config/currentTeam.config';
 import { teamService } from '../../teams/services/teamService';
 import type { TeamMember, TeamRole } from '../../teams/types';
 
@@ -103,8 +103,8 @@ export class MockAuthAdapter implements IAuthPort {
           teamRole: 'CEO',
           birthDate: '2007-05-24',
           country: 'Venezuela',
-          teamId: URS_GAMARA_TEAM.id,
-          teamName: URS_GAMARA_TEAM.name,
+          teamId: COMPLETOS_GAMING_TEAM.id,
+          teamName: COMPLETOS_GAMING_TEAM.name,
           position: 'CEO / Propietario',
           stats: defaultStats,
           createdAt: new Date().toISOString(),
@@ -171,8 +171,8 @@ export class MockAuthAdapter implements IAuthPort {
       country: data.country,
       rosterAssignments: [],
       globalSubrole: roleToAssign === 'CEO' ? 'CEO / Propietario' : undefined,
-      teamId: URS_GAMARA_TEAM.id,
-      teamName: URS_GAMARA_TEAM.name,
+      teamId: COMPLETOS_GAMING_TEAM.id,
+      teamName: COMPLETOS_GAMING_TEAM.name,
       position: `${roleToAssign} del equipo`,
       stats: defaultStats,
       createdAt: new Date().toISOString(),

@@ -21,7 +21,7 @@ import { auth, db, isFirebaseConfigured } from '../../../lib/firebase';
 import type { IAuthPort } from './authPort';
 import type { User, LoginFormData, RegisterFormData, UserRole } from '../types';
 import type { TeamRole } from '../../teams/types';
-import { URS_GAMARA_TEAM } from '../../teams/config/currentTeam.config';
+import { COMPLETOS_GAMING_TEAM } from '../../teams/config/currentTeam.config';
 import { MockAuthAdapter } from './mockAuthAdapter';
 import { teamService } from '../../teams/services/teamService';
 
@@ -144,8 +144,8 @@ const processUserProfile = (uid: string, email: string, rawData?: any): User => 
     rosterAssignments: rawData?.rosterAssignments || [],
     globalSubrole: rawData?.globalSubrole || (teamRole === 'CEO' ? 'CEO / Propietario' : undefined),
     avatarUrl: rawData?.avatarUrl,
-    teamId: URS_GAMARA_TEAM.id,
-    teamName: URS_GAMARA_TEAM.name,
+    teamId: COMPLETOS_GAMING_TEAM.id,
+    teamName: COMPLETOS_GAMING_TEAM.name,
     position: rawData?.position || `${teamRole} del equipo`,
     stats: rawData?.stats || {
       kda: '0.00',

@@ -47,9 +47,9 @@ export const EVENT_TYPES_CONFIG: Record<EventType, EventTypeConfig> = {
     label: 'Partido de Torneo',
     iconName: 'Trophy',
     badgeBg: 'bg-amber-950/70',
-    badgeText: 'text-[#E2B86E]',
+    badgeText: 'text-[#FF5C9E]',
     badgeBorder: 'border-amber-500/40',
-    dotColor: '#E2B86E',
+    dotColor: '#FF5C9E',
     description: 'Enfrentamiento oficial de competición',
   },
   showmatch: {

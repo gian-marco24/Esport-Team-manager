@@ -5,7 +5,7 @@ import type { TeamRole, Invitation } from '../types';
 import { Input } from '../../../components/ui/Input';
 import { Select } from '../../../components/ui/Select';
 import { Button } from '../../../components/ui/Button';
-import { URS_GAMARA_TEAM } from '../config/currentTeam.config';
+import { COMPLETOS_GAMING_TEAM } from '../config/currentTeam.config';
 
 interface GenerateInviteModalProps {
   isOpen: boolean;
@@ -47,7 +47,7 @@ export const GenerateInviteModal: React.FC<GenerateInviteModalProps> = ({
     setIsGenerating(true);
 
     try {
-      const inv = await teamService.createInvitation(URS_GAMARA_TEAM.id, {
+      const inv = await teamService.createInvitation(COMPLETOS_GAMING_TEAM.id, {
         nick: nick.trim(),
         teamRole,
       });
@@ -82,21 +82,21 @@ export const GenerateInviteModal: React.FC<GenerateInviteModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-lg bg-[#140b21] border border-[#522B80] rounded-2xl shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-lg bg-[#120E14] border border-[#8C124A] rounded-2xl shadow-2xl overflow-hidden">
         {/* Modal Header */}
-        <div className="p-5 border-b border-[#26143E] flex items-center justify-between bg-[#1d0f30]">
+        <div className="p-5 border-b border-[#24111D] flex items-center justify-between bg-[#1F1221]">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-[#522B80]/60 border border-[#8B44F7]/40 flex items-center justify-center text-[#E2B86E]">
+            <div className="w-10 h-10 rounded-xl bg-[#8C124A]/60 border border-[#E6196A]/40 flex items-center justify-center text-[#FF5C9E]">
               <UserPlus className="w-5 h-5" />
             </div>
             <div>
               <h3 className="text-lg font-black text-white tracking-wide">Generar Enlace de Invitación</h3>
-              <p className="text-xs text-gray-400">Invita a un nuevo integrante al equipo URS Gamara</p>
+              <p className="text-xs text-gray-400">Invita a un nuevo integrante al equipo COMPLETOS GAMING</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-[#26143E] transition-colors"
+            className="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-[#24111D] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -116,7 +116,7 @@ export const GenerateInviteModal: React.FC<GenerateInviteModalProps> = ({
               <Input
                 label="Nickname del Usuario a añadir"
                 type="text"
-                placeholder="ej. GamaraFlex"
+                placeholder="ej. CompletosFlex"
                 value={nick}
                 onChange={(e) => setNick(e.target.value)}
                 required
@@ -128,14 +128,14 @@ export const GenerateInviteModal: React.FC<GenerateInviteModalProps> = ({
                 onChange={(e) => setTeamRole(e.target.value as TeamRole)}
               >
                 {ROLES.map((role) => (
-                  <option key={role} value={role} className="bg-[#140b21] text-white">
+                  <option key={role} value={role} className="bg-[#120E14] text-white">
                     {role}
                   </option>
                 ))}
               </Select>
 
-              <div className="p-3 bg-[#26143E]/40 border border-[#8B44F7]/20 rounded-xl text-xs text-gray-400 flex items-center space-x-2">
-                <Clock className="w-4 h-4 text-[#E2B86E] shrink-0" />
+              <div className="p-3 bg-[#24111D]/40 border border-[#E6196A]/20 rounded-xl text-xs text-gray-400 flex items-center space-x-2">
+                <Clock className="w-4 h-4 text-[#FF5C9E] shrink-0" />
                 <span>
                   El enlace generado tendrá una validez única de <strong>30 minutos</strong> por seguridad.
                 </span>
@@ -157,10 +157,10 @@ export const GenerateInviteModal: React.FC<GenerateInviteModalProps> = ({
             </form>
           ) : (
             <div className="space-y-5 animate-fade-in">
-              <div className="p-4 bg-[#26143E]/60 border border-[#8B44F7]/40 rounded-xl space-y-3">
+              <div className="p-4 bg-[#24111D]/60 border border-[#E6196A]/40 rounded-xl space-y-3">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-gray-400 font-medium">Nickname: <strong className="text-white">{generatedInvite.nick}</strong></span>
-                  <span className="text-gray-400 font-medium">Rol: <strong className="text-[#E2B86E]">{generatedInvite.teamRole}</strong></span>
+                  <span className="text-gray-400 font-medium">Rol: <strong className="text-[#FF5C9E]">{generatedInvite.teamRole}</strong></span>
                 </div>
 
                 <div className="flex items-center space-x-2 text-xs text-amber-300 bg-amber-950/40 p-2 rounded border border-amber-500/30">
@@ -177,7 +177,7 @@ export const GenerateInviteModal: React.FC<GenerateInviteModalProps> = ({
                       type="text"
                       readOnly
                       value={getFullInviteUrl(generatedInvite.code)}
-                      className="flex-1 bg-[#0D0914] border border-[#522B80] rounded-lg px-3 py-2 text-xs font-mono text-purple-200 focus:outline-none select-all"
+                      className="flex-1 bg-[#0A090C] border border-[#8C124A] rounded-lg px-3 py-2 text-xs font-mono text-pink-200 focus:outline-none select-all"
                     />
                     <Button
                       onClick={handleCopy}

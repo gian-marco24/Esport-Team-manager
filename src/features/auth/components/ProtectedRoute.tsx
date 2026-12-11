@@ -9,8 +9,8 @@ export const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ childr
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#0D0914] flex items-center justify-center">
-        <LoadingSpinner label="Verificando sesión URS Gamara..." />
+      <div className="min-h-screen bg-[#0A090C] flex items-center justify-center">
+        <LoadingSpinner label="Verificando sesión COMPLETOS GAMING..." />
       </div>
     );
   }

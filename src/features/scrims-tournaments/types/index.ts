@@ -75,7 +75,7 @@ export const createMatchSchema = z
       .array(
         z.object({
           mapName: z.string().min(1, 'Selecciona un mapa'),
-          teamScore: z.number().min(0, 'Puntaje de URS Gamara debe ser 0 o superior'),
+          teamScore: z.number().min(0, 'Puntaje de COMPLETOS GAMING debe ser 0 o superior'),
           opponentScore: z.number().min(0, 'Puntaje del rival debe ser 0 o superior'),
           playerStats: z
             .array(

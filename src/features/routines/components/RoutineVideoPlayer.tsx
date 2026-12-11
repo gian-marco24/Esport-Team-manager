@@ -41,7 +41,7 @@ export const RoutineVideoPlayer: React.FC<RoutineVideoPlayerProps> = ({ videoUrl
 
   if (!videoUrl) {
     return (
-      <div className="w-full h-full min-h-[260px] bg-[#0D0914] border border-[#26143E] rounded-2xl flex flex-col items-center justify-center p-6 text-center text-gray-500 space-y-2 shadow-inner">
+      <div className="w-full h-full min-h-[260px] bg-[#0A090C] border border-[#24111D] rounded-2xl flex flex-col items-center justify-center p-6 text-center text-gray-500 space-y-2 shadow-inner">
         <VideoIcon className="w-8 h-8 text-gray-600" />
         <p className="text-xs font-medium">Sin video demostrativo adjunto.</p>
       </div>
@@ -49,18 +49,18 @@ export const RoutineVideoPlayer: React.FC<RoutineVideoPlayerProps> = ({ videoUrl
   }
 
   return (
-    <div className="relative w-full h-full min-h-[280px] sm:min-h-[320px] bg-black/90 rounded-2xl overflow-hidden border border-[#522B80]/60 shadow-xl flex flex-col group">
+    <div className="relative w-full h-full min-h-[280px] sm:min-h-[320px] bg-black/90 rounded-2xl overflow-hidden border border-[#8C124A]/60 shadow-xl flex flex-col group">
       {!isPlaying ? (
-        <div className="w-full h-full flex-1 bg-gradient-to-br from-[#1b0c30] via-[#140b21] to-black flex flex-col items-center justify-center p-6 text-center space-y-3">
+        <div className="w-full h-full flex-1 bg-gradient-to-br from-[#1C111E] via-[#120E14] to-black flex flex-col items-center justify-center p-6 text-center space-y-3">
           <div
             onClick={() => setIsPlaying(true)}
-            className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#522B80]/50 border border-[#E2B86E] flex items-center justify-center text-[#E2B86E] shadow-xl group-hover:scale-110 transition-transform cursor-pointer"
+            className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#8C124A]/50 border border-[#FF5C9E] flex items-center justify-center text-[#FF5C9E] shadow-xl group-hover:scale-110 transition-transform cursor-pointer"
           >
             <Play className="w-6 h-6 fill-current ml-1" />
           </div>
 
           <div className="space-y-1 max-w-xs">
-            <span className="text-[10px] font-bold text-[#E2B86E] uppercase tracking-wider block">
+            <span className="text-[10px] font-bold text-[#FF5C9E] uppercase tracking-wider block">
               Video Tutorial / Guía
             </span>
             <p className="text-xs font-bold text-white line-clamp-1">{title}</p>
@@ -73,7 +73,7 @@ export const RoutineVideoPlayer: React.FC<RoutineVideoPlayerProps> = ({ videoUrl
             variant="secondary"
             size="sm"
             onClick={() => setIsPlaying(true)}
-            className="text-xs font-bold shadow-lg shadow-[#8B44F7]/30"
+            className="text-xs font-bold shadow-lg shadow-[#E6196A]/30"
           >
             ▶ Cargar Video de Rutina
           </Button>

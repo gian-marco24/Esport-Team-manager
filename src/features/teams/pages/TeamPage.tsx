@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Navigate } from 'react-router-dom';
 import { UserPlus, Shield, RefreshCw } from 'lucide-react';
 import { useAuthContext } from '../../../app/providers/AuthProvider';
-import { URS_GAMARA_TEAM } from '../config/currentTeam.config';
+import { COMPLETOS_GAMING_TEAM } from '../config/currentTeam.config';
 import { teamService } from '../services/teamService';
 import type { TeamMember, Roster, TeamRole } from '../types';
 import { Button } from '../../../components/ui/Button';
@@ -42,8 +42,8 @@ export const TeamPage: React.FC = () => {
     setLoading(true);
     try {
       const [membersData, rostersData] = await Promise.all([
-        teamService.getMembers(URS_GAMARA_TEAM.id),
-        teamService.getRosters(URS_GAMARA_TEAM.id),
+        teamService.getMembers(COMPLETOS_GAMING_TEAM.id),
+        teamService.getRosters(COMPLETOS_GAMING_TEAM.id),
       ]);
       setMembers(membersData);
       setRosters(rostersData);
@@ -102,13 +102,13 @@ export const TeamPage: React.FC = () => {
   return (
     <div className="space-y-8 animate-fade-in w-full pb-10">
       {/* Top Header & Invitation Trigger */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-6 sm:p-8 bg-gradient-to-r from-[#1c0c32] via-[#26143E] to-[#1c0c32] border border-[#522B80]/60 rounded-2xl shadow-xl">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-6 sm:p-8 bg-gradient-to-r from-[#1E1120] via-[#24111D] to-[#1E1120] border border-[#8C124A]/60 rounded-2xl shadow-xl">
         <div className="space-y-1.5">
           <div className="flex items-center space-x-2.5">
             <Badge variant="gold" className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5">
-              {URS_GAMARA_TEAM.name}
+              {COMPLETOS_GAMING_TEAM.name}
             </Badge>
-            <span className="text-xs sm:text-sm text-[#E2B86E] font-semibold flex items-center space-x-1.5">
+            <span className="text-xs sm:text-sm text-[#FF5C9E] font-semibold flex items-center space-x-1.5">
               <Shield className="w-4 h-4" />
               <span>Gestión de Plantilla</span>
             </span>
@@ -133,8 +133,8 @@ export const TeamPage: React.FC = () => {
               onClick={() => setIsInviteModalOpen(true)}
               variant="secondary"
               size="lg"
-              className="py-3 px-6 font-bold shadow-lg shadow-[#8B44F7]/25 shrink-0 text-[#1c0c32]"
-              leftIcon={<UserPlus className="w-5 h-5 text-[#1c0c32]" />}
+              className="py-3 px-6 font-bold shadow-lg shadow-[#E6196A]/25 shrink-0 text-[#1E1120]"
+              leftIcon={<UserPlus className="w-5 h-5 text-[#1E1120]" />}
             >
               Invitar Integrante
             </Button>

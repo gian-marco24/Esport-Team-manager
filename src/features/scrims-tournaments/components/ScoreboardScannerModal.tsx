@@ -258,11 +258,11 @@ export const ScoreboardScannerModal: React.FC<ScoreboardScannerModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto animate-fadeIn">
-      <div className="bg-[#140b21] border border-[#8B44F7]/40 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div className="bg-[#120E14] border border-[#E6196A]/40 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
         {/* MODAL HEADER */}
-        <div className="p-5 bg-gradient-to-r from-[#26143E] via-[#1c0c32] to-[#26143E] border-b border-[#8B44F7]/30 flex items-center justify-between">
+        <div className="p-5 bg-gradient-to-r from-[#24111D] via-[#1E1120] to-[#24111D] border-b border-[#E6196A]/30 flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-[#8B44F7]/20 border border-[#8B44F7]/50 flex items-center justify-center text-[#E2B86E]">
+            <div className="w-10 h-10 rounded-xl bg-[#E6196A]/20 border border-[#E6196A]/50 flex items-center justify-center text-[#FF5C9E]">
               <Sparkles className="w-5 h-5 animate-pulse" />
             </div>
             <div>
@@ -288,7 +288,7 @@ export const ScoreboardScannerModal: React.FC<ScoreboardScannerModalProps> = ({
         <div className="p-6 overflow-y-auto space-y-6 flex-1">
           {isScanning ? (
             <div className="py-16 text-center space-y-4">
-              <div className="w-16 h-16 rounded-2xl bg-[#522B80]/40 border border-[#8B44F7]/50 flex items-center justify-center mx-auto text-[#E2B86E] animate-bounce">
+              <div className="w-16 h-16 rounded-2xl bg-[#8C124A]/40 border border-[#E6196A]/50 flex items-center justify-center mx-auto text-[#FF5C9E] animate-bounce">
                 <Scan className="w-8 h-8" />
               </div>
               <div className="space-y-1">
@@ -309,10 +309,10 @@ export const ScoreboardScannerModal: React.FC<ScoreboardScannerModalProps> = ({
               )}
 
               {/* 1. MAP & SCORE OVERVIEW */}
-              <div className="p-4 bg-[#180d29] border border-[#522B80]/40 rounded-xl space-y-3">
+              <div className="p-4 bg-[#18121B] border border-[#8C124A]/40 rounded-xl space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#E2B86E] flex items-center gap-1.5">
-                    <Gamepad2 className="w-4 h-4 text-[#8B44F7]" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#FF5C9E] flex items-center gap-1.5">
+                    <Gamepad2 className="w-4 h-4 text-[#E6196A]" />
                     <span>Datos del Encuentro & Mapa</span>
                   </h4>
                   <div className="flex items-center space-x-2">
@@ -340,14 +340,14 @@ export const ScoreboardScannerModal: React.FC<ScoreboardScannerModalProps> = ({
                     onChange={(e) => setMapName(e.target.value)}
                   >
                     {availableMapNames.map((m) => (
-                      <option key={m} value={m} className="bg-[#140b21] text-white">
+                      <option key={m} value={m} className="bg-[#120E14] text-white">
                         {m}
                       </option>
                     ))}
                   </Select>
 
                   <Input
-                    label="Rondas URS Gamara"
+                    label="Rondas COMPLETOS GAMING"
                     type="number"
                     placeholder="ej. 13"
                     value={teamScore}
@@ -368,7 +368,7 @@ export const ScoreboardScannerModal: React.FC<ScoreboardScannerModalProps> = ({
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-1.5">
-                    <User className="w-4 h-4 text-[#E2B86E]" />
+                    <User className="w-4 h-4 text-[#FF5C9E]" />
                     <span>Jugadores Detectados de Nuestro Equipo ({players.length})</span>
                   </h4>
 
@@ -383,10 +383,10 @@ export const ScoreboardScannerModal: React.FC<ScoreboardScannerModalProps> = ({
                   </Button>
                 </div>
 
-                <div className="border border-[#522B80]/40 rounded-xl overflow-hidden bg-[#180d29]/90">
+                <div className="border border-[#8C124A]/40 rounded-xl overflow-hidden bg-[#18121B]/90">
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-[#26143E] text-gray-300 uppercase font-semibold text-[10px] tracking-wider border-b border-[#522B80]/40">
+                      <thead className="bg-[#24111D] text-gray-300 uppercase font-semibold text-[10px] tracking-wider border-b border-[#8C124A]/40">
                         <tr>
                           <th className="py-2.5 px-3">Integrante / Nickname</th>
                           <th className="py-2.5 px-3">Agente</th>
@@ -398,12 +398,12 @@ export const ScoreboardScannerModal: React.FC<ScoreboardScannerModalProps> = ({
                           <th className="py-2.5 px-2 text-right"></th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#26143E]/60">
+                      <tbody className="divide-y divide-[#24111D]/60">
                         {players.map((player, idx) => {
                           const isGuest = player.isGuest || !player.playerId;
 
                           return (
-                            <tr key={idx} className="hover:bg-[#26143E]/40 transition-colors">
+                            <tr key={idx} className="hover:bg-[#24111D]/40 transition-colors">
                               {/* Member Nick / Dropdown */}
                               <td className="py-2 px-3 min-w-[200px]">
                                 <div className="space-y-1">
@@ -411,7 +411,7 @@ export const ScoreboardScannerModal: React.FC<ScoreboardScannerModalProps> = ({
                                     <select
                                       value={player.playerId || (isGuest ? 'guest' : '')}
                                       onChange={(e) => handlePlayerChange(idx, 'playerId', e.target.value)}
-                                      className="w-full bg-[#140b21] border border-[#522B80]/60 rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:border-[#8B44F7]"
+                                      className="w-full bg-[#120E14] border border-[#8C124A]/60 rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:border-[#E6196A]"
                                     >
                                       <option value="">Seleccionar del Roster...</option>
                                       {rosterMembers.map((m) => (
@@ -428,7 +428,7 @@ export const ScoreboardScannerModal: React.FC<ScoreboardScannerModalProps> = ({
                                       type="text"
                                       value={player.playerNick}
                                       onChange={(e) => handlePlayerChange(idx, 'playerNick', e.target.value)}
-                                      className="w-full bg-[#140b21] border border-[#522B80]/60 rounded-lg px-2 py-1 text-xs text-white"
+                                      className="w-full bg-[#120E14] border border-[#8C124A]/60 rounded-lg px-2 py-1 text-xs text-white"
                                     />
                                   )}
 
@@ -460,13 +460,13 @@ export const ScoreboardScannerModal: React.FC<ScoreboardScannerModalProps> = ({
                                     <img
                                       src={player.agentIcon}
                                       alt={player.agent || 'Agent'}
-                                      className="w-6 h-6 rounded bg-[#26143E] object-contain shrink-0"
+                                      className="w-6 h-6 rounded bg-[#24111D] object-contain shrink-0"
                                     />
                                   )}
                                   <select
                                     value={player.agent || ''}
                                     onChange={(e) => handlePlayerChange(idx, 'agent', e.target.value)}
-                                    className="w-full bg-[#140b21] border border-[#522B80]/60 rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:border-[#8B44F7]"
+                                    className="w-full bg-[#120E14] border border-[#8C124A]/60 rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:border-[#E6196A]"
                                   >
                                     <option value="">Selecciona Agente...</option>
                                     {agents.map((a) => (
@@ -485,7 +485,7 @@ export const ScoreboardScannerModal: React.FC<ScoreboardScannerModalProps> = ({
                                   min={0}
                                   value={player.kills}
                                   onChange={(e) => handlePlayerChange(idx, 'kills', Number(e.target.value))}
-                                  className="w-12 text-center bg-[#140b21] border border-[#522B80]/60 rounded px-1 py-1 text-xs font-bold text-white"
+                                  className="w-12 text-center bg-[#120E14] border border-[#8C124A]/60 rounded px-1 py-1 text-xs font-bold text-white"
                                 />
                               </td>
 
@@ -496,7 +496,7 @@ export const ScoreboardScannerModal: React.FC<ScoreboardScannerModalProps> = ({
                                   min={0}
                                   value={player.deaths}
                                   onChange={(e) => handlePlayerChange(idx, 'deaths', Number(e.target.value))}
-                                  className="w-12 text-center bg-[#140b21] border border-[#522B80]/60 rounded px-1 py-1 text-xs font-bold text-gray-300"
+                                  className="w-12 text-center bg-[#120E14] border border-[#8C124A]/60 rounded px-1 py-1 text-xs font-bold text-gray-300"
                                 />
                               </td>
 
@@ -507,7 +507,7 @@ export const ScoreboardScannerModal: React.FC<ScoreboardScannerModalProps> = ({
                                   min={0}
                                   value={player.assists}
                                   onChange={(e) => handlePlayerChange(idx, 'assists', Number(e.target.value))}
-                                  className="w-12 text-center bg-[#140b21] border border-[#522B80]/60 rounded px-1 py-1 text-xs font-bold text-gray-300"
+                                  className="w-12 text-center bg-[#120E14] border border-[#8C124A]/60 rounded px-1 py-1 text-xs font-bold text-gray-300"
                                 />
                               </td>
 
@@ -518,12 +518,12 @@ export const ScoreboardScannerModal: React.FC<ScoreboardScannerModalProps> = ({
                                   min={0}
                                   value={player.firstKills || 0}
                                   onChange={(e) => handlePlayerChange(idx, 'firstKills', Number(e.target.value))}
-                                  className="w-12 text-center bg-[#140b21] border border-[#522B80]/60 rounded px-1 py-1 text-xs font-bold text-[#E2B86E]"
+                                  className="w-12 text-center bg-[#120E14] border border-[#8C124A]/60 rounded px-1 py-1 text-xs font-bold text-[#FF5C9E]"
                                 />
                               </td>
 
                               {/* KDA Ratio */}
-                              <td className="py-2 px-2 text-center w-16 font-extrabold text-[#E2B86E]">
+                              <td className="py-2 px-2 text-center w-16 font-extrabold text-[#FF5C9E]">
                                 {(
                                   player.kdaRatio ??
                                   (player.deaths > 0
@@ -556,7 +556,7 @@ export const ScoreboardScannerModal: React.FC<ScoreboardScannerModalProps> = ({
         </div>
 
         {/* MODAL FOOTER */}
-        <div className="p-4 bg-[#180d29] border-t border-[#26143E] flex items-center justify-between">
+        <div className="p-4 bg-[#18121B] border-t border-[#24111D] flex items-center justify-between">
           <Button type="button" variant="ghost" size="sm" onClick={onClose}>
             Cancelar
           </Button>
@@ -566,7 +566,7 @@ export const ScoreboardScannerModal: React.FC<ScoreboardScannerModalProps> = ({
             variant="secondary"
             onClick={handleApply}
             disabled={isScanning}
-            leftIcon={<CheckCircle className="w-4 h-4 text-[#1c0c32]" />}
+            leftIcon={<CheckCircle className="w-4 h-4 text-[#1E1120]" />}
           >
             Aplicar Datos al Partido
           </Button>
