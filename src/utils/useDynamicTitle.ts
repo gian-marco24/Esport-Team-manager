@@ -5,6 +5,8 @@ const ROUTE_TITLES: Record<string, string> = {
   '/': 'Completos Gaming - Official Team Portal',
   '/login': 'Iniciar Sesión - Completos Gaming',
   '/register': 'Registro Privado - Completos Gaming',
+  '/forgot-password': 'Restablecer Contraseña - Completos Gaming',
+  '/reset-password': 'Nueva Contraseña - Completos Gaming',
   '/dashboard': 'Visión General - Completos Gaming',
   '/dashboard/team': 'Plantilla & Roles - Completos Gaming',
   '/dashboard/scrims': 'Scrims & Torneos - Completos Gaming',

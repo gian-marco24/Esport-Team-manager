@@ -5,6 +5,9 @@ import {
   onAuthStateChanged as firebaseOnAuthStateChanged,
   updateProfile,
   deleteUser,
+  sendPasswordResetEmail,
+  verifyPasswordResetCode as firebaseVerifyPasswordResetCode,
+  confirmPasswordReset as firebaseConfirmPasswordReset,
 } from 'firebase/auth';
 import {
   doc,
@@ -335,6 +338,98 @@ export class FirebaseAuthAdapter implements IAuthPort {
       return this.fallbackAdapter.logout();
     }
     await firebaseSignOut(auth);
+  }
+
+  async sendPasswordReset(email: string): Promise<void> {
+    if (!isFirebaseConfigured || !auth) {
+      return this.fallbackAdapter.sendPasswordReset(email);
+    }
+
+    const cleanEmail = email.trim();
+    const emailLower = cleanEmail.toLowerCase();
+    const isCeo = emailLower === 'gianm2405@gmail.com';
+
+    if (!isCeo && (await isUserRevoked(undefined, emailLower))) {
+      throw new Error('Esta cuenta ha sido eliminada del equipo y ya no tiene acceso a la plataforma.');
+    }
+
+    try {
+      auth.languageCode = 'es';
+      try {
+        await sendPasswordResetEmail(auth, cleanEmail, {
+          url: `${window.location.origin}/login`,
+          handleCodeInApp: false,
+        });
+      } catch (innerError: unknown) {
+        const innerCode = (innerError as { code?: string })?.code;
+        if (
+          innerCode === 'auth/unauthorized-continue-uri' ||
+          innerCode === 'auth/invalid-continue-uri' ||
+          innerCode === 'auth/missing-continue-uri'
+        ) {
+          await sendPasswordResetEmail(auth, cleanEmail);
+        } else {
+          throw innerError;
+        }
+      }
+    } catch (error: unknown) {
+      const fbError = error as { code?: string; message?: string };
+      if (fbError.code === 'auth/invalid-api-key' || fbError.code === 'auth/api-key-not-valid') {
+        return this.fallbackAdapter.sendPasswordReset(cleanEmail);
+      }
+
+      const message =
+        fbError.code === 'auth/invalid-email'
+          ? 'Ingresa un correo electrónico válido.'
+          : fbError.code === 'auth/user-not-found'
+          ? 'No encontramos una cuenta registrada con ese correo electrónico.'
+          : fbError.code === 'auth/too-many-requests'
+          ? 'Demasiados intentos recientes. Espera unos minutos antes de volver a intentarlo.'
+          : fbError.code === 'auth/network-request-failed'
+          ? 'Error de conexión. Verifica tu internet e inténtalo de nuevo.'
+          : (error as Error).message || 'No se pudo enviar el correo de recuperación.';
+      throw new Error(message, { cause: error });
+    }
+  }
+
+  async verifyPasswordResetCode(code: string): Promise<string> {
+    if (!isFirebaseConfigured || !auth) {
+      return this.fallbackAdapter.verifyPasswordResetCode(code);
+    }
+
+    try {
+      return await firebaseVerifyPasswordResetCode(auth, code);
+    } catch (error: unknown) {
+      const fbError = error as { code?: string; message?: string };
+      const message =
+        fbError.code === 'auth/expired-action-code'
+          ? 'El enlace de recuperación ha expirado. Solicita uno nuevo.'
+          : fbError.code === 'auth/invalid-action-code'
+          ? 'El enlace de recuperación es inválido o ya fue utilizado.'
+          : (error as Error).message || 'No se pudo verificar el enlace de recuperación.';
+      throw new Error(message, { cause: error });
+    }
+  }
+
+  async confirmPasswordReset(code: string, newPassword: string): Promise<void> {
+    if (!isFirebaseConfigured || !auth) {
+      return this.fallbackAdapter.confirmPasswordReset(code, newPassword);
+    }
+
+    try {
+      await firebaseConfirmPasswordReset(auth, code, newPassword);
+    } catch (error: unknown) {
+      const fbError = error as { code?: string; message?: string };
+      const message =
+        fbError.code === 'auth/expired-action-code'
+          ? 'El enlace de recuperación ha expirado. Solicita uno nuevo.'
+          : fbError.code === 'auth/invalid-action-code'
+          ? 'El enlace de recuperación es inválido o ya fue utilizado.'
+          : fbError.code === 'auth/weak-password'
+          ? 'La nueva contraseña es demasiado débil. Usa al menos 6 caracteres.'
+          : (error as Error).message || 'No se pudo restablecer la contraseña.';
+      throw new Error(message, { cause: error });
+    }
   }
 
   async getCurrentUser(): Promise<User | null> {

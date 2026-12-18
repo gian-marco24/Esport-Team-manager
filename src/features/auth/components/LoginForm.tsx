@@ -1,11 +1,13 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Mail, Lock, AlertCircle, ArrowRight } from 'lucide-react';
 import { useLoginForm } from '../hooks/useLoginForm';
 import { Input } from '../../../components/ui/Input';
 import { Button } from '../../../components/ui/Button';
 
 export const LoginForm: React.FC = () => {
-  const { register, handleSubmit, errors, isSubmitting, authError } = useLoginForm();
+  const { register, handleSubmit, watch, errors, isSubmitting, authError } = useLoginForm();
+  const currentEmail = watch('email');
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
@@ -43,9 +45,13 @@ export const LoginForm: React.FC = () => {
           />
           <span>Recordarme</span>
         </label>
-        <a href="#forgot" className="text-[#FF5C9E] hover:underline font-medium">
+        <Link
+          to="/forgot-password"
+          state={{ email: currentEmail }}
+          className="text-[#FF5C9E] hover:underline font-medium"
+        >
           ¿Olvidaste tu contraseña?
-        </a>
+        </Link>
       </div>
 
       <Button

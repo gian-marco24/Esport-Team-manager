@@ -12,16 +12,19 @@ export const useLoginForm = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const from = (location.state as { from?: { pathname?: string } } | null)?.from?.pathname || '/dashboard';
+  const locationState = location.state as { from?: { pathname?: string }; email?: string } | null;
+  const from = locationState?.from?.pathname || '/dashboard';
+  const prefilledEmail = locationState?.email || '';
 
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormData>({
     resolver: customZodResolver(loginSchema),
     defaultValues: {
-      email: '',
+      email: prefilledEmail,
       password: '',
       rememberMe: true,
     },
@@ -42,6 +45,7 @@ export const useLoginForm = () => {
   return {
     register,
     handleSubmit: handleSubmit(onSubmit),
+    watch,
     errors,
     isSubmitting,
     authError,

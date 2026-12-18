@@ -229,6 +229,43 @@ export class MockAuthAdapter implements IAuthPort {
     this.setStoredSession(null);
   }
 
+  async sendPasswordReset(email: string): Promise<void> {
+    await new Promise((res) => setTimeout(res, 500));
+    const emailLower = email.trim().toLowerCase();
+    const isCeo = emailLower === 'gianm2405@gmail.com';
+
+    const revokedStr = localStorage.getItem('urs_gamara_revoked_users');
+    if (revokedStr) {
+      const revokedList: string[] = JSON.parse(revokedStr);
+      if (!isCeo && revokedList.includes(emailLower)) {
+        throw new Error('Esta cuenta ha sido eliminada del equipo y ya no tiene acceso a la plataforma.');
+      }
+    }
+
+    const users = this.getStoredUsers();
+    if (!isCeo && !users[emailLower]) {
+      throw new Error('No encontramos una cuenta registrada con ese correo electrónico.');
+    }
+  }
+
+  async verifyPasswordResetCode(code: string): Promise<string> {
+    await new Promise((res) => setTimeout(res, 300));
+    if (!code || code.trim().length < 4) {
+      throw new Error('El enlace de recuperación es inválido o ya fue utilizado.');
+    }
+    return 'jugador@completosgaming.gg';
+  }
+
+  async confirmPasswordReset(code: string, newPassword: string): Promise<void> {
+    await new Promise((res) => setTimeout(res, 400));
+    if (!code || code.trim().length < 4) {
+      throw new Error('El enlace de recuperación es inválido o ya fue utilizado.');
+    }
+    if (newPassword.length < 6) {
+      throw new Error('La nueva contraseña debe tener al menos 6 caracteres.');
+    }
+  }
+
   async getCurrentUser(): Promise<User | null> {
     return this.getStoredSession();
   }
