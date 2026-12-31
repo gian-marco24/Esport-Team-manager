@@ -51,14 +51,14 @@ export interface VodAnnotation {
 }
 
 const USER_COLORS = [
-  '#FF5C9E', // Gold
-  '#E6196A', // Vibrant Purple
+  '#72FD00', // Gold
+  '#12B35B', // Vibrant Purple
   '#10B981', // Emerald Green
   '#3B82F6', // Royal Blue
-  '#EC4899', // Pink
+  '#12B35B', // Pink
   '#F59E0B', // Amber
   '#06B6D4', // Cyan
-  '#F43F85', // Light Purple
+  '#5CE600', // Light Purple
   '#F97316', // Bright Orange
   '#14B8A6', // Teal
 ];

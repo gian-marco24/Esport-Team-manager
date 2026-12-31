@@ -131,16 +131,16 @@ export const ResetPasswordPage: React.FC = () => {
         <div className="flex flex-col gap-2.5 pt-2">
           <Link
             to="/forgot-password"
-            className="w-full inline-flex items-center justify-center space-x-2 py-3 px-4 bg-[#E6196A] hover:bg-[#C8125B] text-white text-sm font-semibold rounded-xl shadow-lg shadow-[#E6196A]/25 transition-all"
+            className="w-full inline-flex items-center justify-center space-x-2 py-3 px-4 bg-[#12B35B] hover:bg-[#0D9952] text-white text-sm font-semibold rounded-xl shadow-lg shadow-[#12B35B]/25 transition-all"
           >
             <span>Solicitar un nuevo enlace</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
             to="/login"
-            className="w-full inline-flex items-center justify-center space-x-2 py-2.5 px-4 bg-[#120E14] hover:bg-[#24111D] border border-[#8C124A]/40 text-xs text-gray-300 hover:text-white rounded-xl transition-colors"
+            className="w-full inline-flex items-center justify-center space-x-2 py-2.5 px-4 bg-[#0D1410] hover:bg-[#182D20] border border-[#126B3F]/40 text-xs text-gray-300 hover:text-white rounded-xl transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-[#FF5C9E]" />
+            <ArrowLeft className="w-3.5 h-3.5 text-[#72FD00]" />
             <span>Volver a Iniciar Sesión</span>
           </Link>
         </div>
@@ -163,7 +163,7 @@ export const ResetPasswordPage: React.FC = () => {
         <Link
           to="/login"
           state={{ email: verifiedEmail || '' }}
-          className="w-full inline-flex items-center justify-center space-x-2 py-3 px-4 bg-[#E6196A] hover:bg-[#C8125B] text-white text-sm font-semibold rounded-xl shadow-lg shadow-[#E6196A]/25 transition-all"
+          className="w-full inline-flex items-center justify-center space-x-2 py-3 px-4 bg-[#12B35B] hover:bg-[#0D9952] text-white text-sm font-semibold rounded-xl shadow-lg shadow-[#12B35B]/25 transition-all"
         >
           <span>Ir a Iniciar Sesión</span>
           <ArrowRight className="w-4 h-4" />
@@ -177,22 +177,22 @@ export const ResetPasswordPage: React.FC = () => {
       <div className="flex justify-start">
         <Link
           to="/login"
-          className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#120E14] hover:bg-[#24111D] border border-[#8C124A]/40 text-xs text-gray-400 hover:text-white transition-colors"
+          className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#0D1410] hover:bg-[#182D20] border border-[#126B3F]/40 text-xs text-gray-400 hover:text-white transition-colors"
         >
-          <ArrowLeft className="w-3.5 h-3.5 text-[#FF5C9E]" />
+          <ArrowLeft className="w-3.5 h-3.5 text-[#72FD00]" />
           <span>Volver a Iniciar Sesión</span>
         </Link>
       </div>
 
       <div className="text-center space-y-1">
-        <div className="inline-flex items-center space-x-1.5 px-3 py-1 bg-[#8C124A]/40 border border-[#E6196A]/30 rounded-full text-[11px] font-semibold text-[#FF5C9E] uppercase tracking-wider mb-2">
+        <div className="inline-flex items-center space-x-1.5 px-3 py-1 bg-[#126B3F]/40 border border-[#12B35B]/30 rounded-full text-[11px] font-semibold text-[#72FD00] uppercase tracking-wider mb-2">
           <KeyRound className="w-3.5 h-3.5" />
           <span>Nueva Contraseña</span>
         </div>
         <h2 className="text-2xl font-black text-white tracking-wide">Crea tu Nueva Contraseña</h2>
         {verifiedEmail && (
           <p className="text-xs text-gray-400">
-            Cuenta: <span className="text-[#FF5C9E] font-semibold">{verifiedEmail}</span>
+            Cuenta: <span className="text-[#72FD00] font-semibold">{verifiedEmail}</span>
           </p>
         )}
       </div>

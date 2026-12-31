@@ -50,11 +50,11 @@ export const AddAnnotationModal: React.FC<AddAnnotationModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-[#120E14] border border-[#E6196A]/40 rounded-2xl p-6 max-w-md w-full space-y-4 shadow-2xl relative animate-fadeIn">
+      <div className="bg-[#0D1410] border border-[#12B35B]/40 rounded-2xl p-6 max-w-md w-full space-y-4 shadow-2xl relative animate-fadeIn">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#24111D] pb-3">
+        <div className="flex items-center justify-between border-b border-[#182D20] pb-3">
           <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-xl bg-[#8C124A] border border-[#FF5C9E]/40 flex items-center justify-center text-[#FF5C9E]">
+            <div className="w-9 h-9 rounded-xl bg-[#126B3F] border border-[#72FD00]/40 flex items-center justify-center text-[#72FD00]">
               {type === 'marker' ? <Bookmark className="w-5 h-5" /> : <MessageSquare className="w-5 h-5" />}
             </div>
             <div>
@@ -68,24 +68,24 @@ export const AddAnnotationModal: React.FC<AddAnnotationModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1 text-gray-400 hover:text-white rounded-lg hover:bg-[#24111D]"
+            className="p-1 text-gray-400 hover:text-white rounded-lg hover:bg-[#182D20]"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Type Selector Tabs */}
-        <div className="grid grid-cols-2 gap-2 p-1 bg-[#0A090C] rounded-xl border border-[#24111D]">
+        <div className="grid grid-cols-2 gap-2 p-1 bg-[#080B09] rounded-xl border border-[#182D20]">
           <button
             type="button"
             onClick={() => setType('marker')}
             className={`flex items-center justify-center space-x-2 py-2 px-3 rounded-lg text-xs font-bold transition-all ${
               type === 'marker'
-                ? 'bg-[#8C124A] text-white shadow border border-[#E6196A]/60'
+                ? 'bg-[#126B3F] text-white shadow border border-[#12B35B]/60'
                 : 'text-gray-400 hover:text-gray-200'
             }`}
           >
-            <Bookmark className="w-3.5 h-3.5 text-[#FF5C9E]" />
+            <Bookmark className="w-3.5 h-3.5 text-[#72FD00]" />
             <span>Marcador (Punto)</span>
           </button>
 
@@ -94,11 +94,11 @@ export const AddAnnotationModal: React.FC<AddAnnotationModalProps> = ({
             onClick={() => setType('annotation')}
             className={`flex items-center justify-center space-x-2 py-2 px-3 rounded-lg text-xs font-bold transition-all ${
               type === 'annotation'
-                ? 'bg-[#8C124A] text-white shadow border border-[#E6196A]/60'
+                ? 'bg-[#126B3F] text-white shadow border border-[#12B35B]/60'
                 : 'text-gray-400 hover:text-gray-200'
             }`}
           >
-            <MessageSquare className="w-3.5 h-3.5 text-[#E6196A]" />
+            <MessageSquare className="w-3.5 h-3.5 text-[#12B35B]" />
             <span>Anotación (Hilo)</span>
           </button>
         </div>
@@ -106,7 +106,7 @@ export const AddAnnotationModal: React.FC<AddAnnotationModalProps> = ({
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Timestamp Fine-Tuner Inputs */}
-          <div className="p-3 bg-[#0A090C] border border-[#24111D] rounded-xl flex items-center justify-between gap-3">
+          <div className="p-3 bg-[#080B09] border border-[#182D20] rounded-xl flex items-center justify-between gap-3">
             <span className="text-xs font-semibold uppercase text-gray-300">Minuto / Segundo:</span>
             <div className="flex items-center space-x-1.5">
               <div className="flex items-center space-x-1">
@@ -116,7 +116,7 @@ export const AddAnnotationModal: React.FC<AddAnnotationModalProps> = ({
                   max={999}
                   value={minutes}
                   onChange={(e) => setMinutes(Math.max(0, parseInt(e.target.value) || 0))}
-                  className="w-14 bg-[#18121B] border border-[#8C124A]/60 rounded-lg py-1 px-2 text-center text-xs font-mono font-bold text-[#FF5C9E] focus:outline-none focus:border-[#E6196A]"
+                  className="w-14 bg-[#121C16] border border-[#126B3F]/60 rounded-lg py-1 px-2 text-center text-xs font-mono font-bold text-[#72FD00] focus:outline-none focus:border-[#12B35B]"
                 />
                 <span className="text-xs text-gray-400">m</span>
               </div>
@@ -128,7 +128,7 @@ export const AddAnnotationModal: React.FC<AddAnnotationModalProps> = ({
                   max={59}
                   value={secs}
                   onChange={(e) => setSecs(Math.max(0, Math.min(59, parseInt(e.target.value) || 0)))}
-                  className="w-14 bg-[#18121B] border border-[#8C124A]/60 rounded-lg py-1 px-2 text-center text-xs font-mono font-bold text-[#FF5C9E] focus:outline-none focus:border-[#E6196A]"
+                  className="w-14 bg-[#121C16] border border-[#126B3F]/60 rounded-lg py-1 px-2 text-center text-xs font-mono font-bold text-[#72FD00] focus:outline-none focus:border-[#12B35B]"
                 />
                 <span className="text-xs text-gray-400">s</span>
               </div>
@@ -150,7 +150,7 @@ export const AddAnnotationModal: React.FC<AddAnnotationModalProps> = ({
               }
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full bg-[#0A090C] border border-[#8C124A]/60 rounded-xl p-3 text-xs text-gray-100 placeholder-gray-500 focus:outline-none focus:border-[#E6196A] focus:ring-1 focus:ring-[#E6196A]"
+              className="w-full bg-[#080B09] border border-[#126B3F]/60 rounded-xl p-3 text-xs text-gray-100 placeholder-gray-500 focus:outline-none focus:border-[#12B35B] focus:ring-1 focus:ring-[#12B35B]"
             />
             <p className="text-[10px] text-gray-400 italic">
               {type === 'marker'

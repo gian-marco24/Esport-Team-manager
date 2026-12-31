@@ -8,11 +8,11 @@ interface BadgeProps {
 
 export const Badge: React.FC<BadgeProps> = ({ children, variant = 'purple', className = '' }) => {
   const variantStyles = {
-    purple: 'bg-[#8C124A]/55 text-[#FF7EB3] border border-[#E6196A]/45',
-    magenta: 'bg-[#8C124A]/55 text-[#FF7EB3] border border-[#E6196A]/45',
+    purple: 'bg-[#126B3F]/55 text-[#9BFF4D] border border-[#12B35B]/45',
+    magenta: 'bg-[#126B3F]/55 text-[#9BFF4D] border border-[#12B35B]/45',
     gold: 'bg-white/12 text-white border border-white/35',
     white: 'bg-white/12 text-white border border-white/35',
-    dark: 'bg-[#0A090C] text-gray-300 border border-[#24111D]',
+    dark: 'bg-[#080B09] text-gray-300 border border-[#182D20]',
     outline: 'border border-gray-600 text-gray-300',
     success: 'bg-emerald-950/60 text-emerald-400 border border-emerald-500/30',
     danger: 'bg-red-950/60 text-red-400 border border-red-500/30',

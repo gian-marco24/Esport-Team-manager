@@ -1,6 +1,6 @@
 import type { IAuthPort } from './authPort';
 import type { User, LoginFormData, RegisterFormData, UserRole } from '../types';
-import { COMPLETOS_GAMING_TEAM } from '../../teams/config/currentTeam.config';
+import { NAJLEPSZYS_TEAM } from '../../teams/config/currentTeam.config';
 import { teamService } from '../../teams/services/teamService';
 import type { TeamMember, TeamRole } from '../../teams/types';
 
@@ -103,8 +103,8 @@ export class MockAuthAdapter implements IAuthPort {
           teamRole: 'CEO',
           birthDate: '2007-05-24',
           country: 'Venezuela',
-          teamId: COMPLETOS_GAMING_TEAM.id,
-          teamName: COMPLETOS_GAMING_TEAM.name,
+          teamId: NAJLEPSZYS_TEAM.id,
+          teamName: NAJLEPSZYS_TEAM.name,
           position: 'CEO / Propietario',
           stats: defaultStats,
           createdAt: new Date().toISOString(),
@@ -171,8 +171,8 @@ export class MockAuthAdapter implements IAuthPort {
       country: data.country,
       rosterAssignments: [],
       globalSubrole: roleToAssign === 'CEO' ? 'CEO / Propietario' : undefined,
-      teamId: COMPLETOS_GAMING_TEAM.id,
-      teamName: COMPLETOS_GAMING_TEAM.name,
+      teamId: NAJLEPSZYS_TEAM.id,
+      teamName: NAJLEPSZYS_TEAM.name,
       position: `${roleToAssign} del equipo`,
       stats: defaultStats,
       createdAt: new Date().toISOString(),
@@ -253,7 +253,7 @@ export class MockAuthAdapter implements IAuthPort {
     if (!code || code.trim().length < 4) {
       throw new Error('El enlace de recuperación es inválido o ya fue utilizado.');
     }
-    return 'jugador@completosgaming.gg';
+    return 'jugador@najlepszys.gg';
   }
 
   async confirmPasswordReset(code: string, newPassword: string): Promise<void> {

@@ -83,6 +83,7 @@ export const UniversalVideoPlayer: React.FC<UniversalVideoPlayerProps> = ({
   playerRef,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const ytIframeRef = useRef<HTMLIFrameElement>(null);
   const ytPlayerRef = useRef<any>(null);
   const videoElementRef = useRef<HTMLVideoElement>(null);
   const timerRef = useRef<any>(null);
@@ -109,14 +110,14 @@ export const UniversalVideoPlayer: React.FC<UniversalVideoPlayerProps> = ({
     }
   }, [playerRef, ytId, driveFileId, useDriveIframeFallback]);
 
-  // YouTube Iframe API initialization
+  // YouTube Iframe API initialization (attaches directly to React-rendered <iframe>)
   useEffect(() => {
     if (!ytId) return;
 
     let isMounted = true;
 
     const initYT = () => {
-      if (!(window as any).YT || !(window as any).YT.Player) return;
+      if (!(window as any).YT || !(window as any).YT.Player || !ytIframeRef.current) return;
 
       if (ytPlayerRef.current) {
         try {
@@ -124,16 +125,7 @@ export const UniversalVideoPlayer: React.FC<UniversalVideoPlayerProps> = ({
         } catch {}
       }
 
-      ytPlayerRef.current = new (window as any).YT.Player(`yt-player-${ytId}`, {
-        videoId: ytId,
-        playerVars: {
-          autoplay: 0,
-          controls: 1,
-          rel: 0,
-          modestbranding: 1,
-          enablejsapi: 1,
-          origin: typeof window !== 'undefined' ? window.location.origin : undefined,
-        },
+      ytPlayerRef.current = new (window as any).YT.Player(ytIframeRef.current, {
         events: {
           onReady: (event: any) => {
             if (!isMounted) return;
@@ -158,11 +150,16 @@ export const UniversalVideoPlayer: React.FC<UniversalVideoPlayerProps> = ({
     if ((window as any).YT && (window as any).YT.Player) {
       initYT();
     } else {
-      const tag = document.createElement('script');
-      tag.src = 'https://www.youtube.com/iframe_api';
-      const firstScriptTag = document.getElementsByTagName('script')[0];
-      firstScriptTag?.parentNode?.insertBefore(tag, firstScriptTag);
+      const existingScript = document.querySelector('script[src="https://www.youtube.com/iframe_api"]');
+      if (!existingScript) {
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        const firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag?.parentNode?.insertBefore(tag, firstScriptTag);
+      }
+      const prevCallback = (window as any).onYouTubeIframeAPIReady;
       (window as any).onYouTubeIframeAPIReady = () => {
+        if (typeof prevCallback === 'function') prevCallback();
         initYT();
       };
     }
@@ -186,12 +183,7 @@ export const UniversalVideoPlayer: React.FC<UniversalVideoPlayerProps> = ({
     return () => {
       isMounted = false;
       if (timerRef.current) clearInterval(timerRef.current);
-      if (ytPlayerRef.current) {
-        try {
-          ytPlayerRef.current.destroy();
-        } catch {}
-        ytPlayerRef.current = null;
-      }
+      ytPlayerRef.current = null;
     };
   }, [ytId]);
 
@@ -215,11 +207,29 @@ export const UniversalVideoPlayer: React.FC<UniversalVideoPlayerProps> = ({
     }
   }, [useDriveIframeFallback, twitchEmbedUrl, onDuration]);
 
-  // 1. Render YouTube Player
+  // 1. Render YouTube Player directly as a responsive <iframe> with JS API enabled
   if (ytId) {
+    const originParam =
+      typeof window !== 'undefined' ? `&origin=${encodeURIComponent(window.location.origin)}` : '';
+    const ytEmbedSrc = `https://www.youtube.com/embed/${ytId}?enablejsapi=1&playsinline=1&rel=0&modestbranding=1&controls=1${originParam}`;
+
     return (
-      <div ref={containerRef} className="w-full h-full relative bg-black">
-        <div key={ytId} id={`yt-player-${ytId}`} className="w-full h-full absolute inset-0" />
+      <div
+        ref={containerRef}
+        className="yt-player-wrapper absolute inset-0 w-full h-full bg-black overflow-hidden"
+      >
+        <iframe
+          key={ytId}
+          ref={ytIframeRef}
+          id={`yt-player-${ytId}`}
+          width="100%"
+          height="100%"
+          src={ytEmbedSrc}
+          title="YouTube VOD Player"
+          className="absolute inset-0 w-full h-full border-0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+          allowFullScreen
+        />
       </div>
     );
   }
@@ -228,7 +238,7 @@ export const UniversalVideoPlayer: React.FC<UniversalVideoPlayerProps> = ({
   if (driveFileId && !useDriveIframeFallback) {
     const directStreamUrl = `https://docs.google.com/uc?export=download&id=${driveFileId}`;
     return (
-      <div className="w-full h-full relative bg-black flex items-center justify-center">
+      <div className="absolute inset-0 w-full h-full bg-black flex items-center justify-center">
         <video
           ref={videoElementRef}
           src={directStreamUrl}
@@ -260,7 +270,7 @@ export const UniversalVideoPlayer: React.FC<UniversalVideoPlayerProps> = ({
   // 3. Render Google Drive Iframe Preview (Fallback if direct HTML5 stream is blocked by Google)
   if (driveEmbedUrl) {
     return (
-      <div className="w-full h-full relative bg-black flex items-center justify-center">
+      <div className="absolute inset-0 w-full h-full bg-black flex items-center justify-center">
         <iframe
           src={driveEmbedUrl}
           className="w-full h-full border-0 rounded-2xl"
@@ -275,7 +285,7 @@ export const UniversalVideoPlayer: React.FC<UniversalVideoPlayerProps> = ({
   // 4. Render Twitch Embed
   if (twitchEmbedUrl) {
     return (
-      <div className="w-full h-full relative bg-black flex items-center justify-center">
+      <div className="absolute inset-0 w-full h-full bg-black flex items-center justify-center">
         <iframe
           src={twitchEmbedUrl}
           className="w-full h-full border-0 rounded-2xl"
@@ -288,7 +298,7 @@ export const UniversalVideoPlayer: React.FC<UniversalVideoPlayerProps> = ({
 
   // 5. Render Fallback HTML5 Player
   return (
-    <div className="w-full h-full relative bg-black flex items-center justify-center">
+    <div className="absolute inset-0 w-full h-full bg-black flex items-center justify-center">
       <video
         ref={videoElementRef}
         src={url}

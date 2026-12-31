@@ -80,21 +80,21 @@ export const EditNicknameModal: React.FC<EditNicknameModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-md bg-[#120E14] border border-[#8C124A] rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+      <div className="relative w-full max-w-md bg-[#0D1410] border border-[#126B3F] rounded-2xl shadow-2xl overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="p-5 border-b border-[#24111D] flex items-center justify-between bg-[#1F1221]">
+        <div className="p-5 border-b border-[#182D20] flex items-center justify-between bg-[#16251C]">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-[#8C124A]/60 border border-[#E6196A]/40 flex items-center justify-center text-[#FF5C9E]">
+            <div className="w-10 h-10 rounded-xl bg-[#126B3F]/60 border border-[#12B35B]/40 flex items-center justify-center text-[#72FD00]">
               <Edit3 className="w-5 h-5" />
             </div>
             <div>
               <h3 className="text-base font-black text-white tracking-wide">Editar Nickname & Tag</h3>
-              <p className="text-xs text-gray-400">Actualiza tu identidad competitiva en COMPLETOS GAMING</p>
+              <p className="text-xs text-gray-400">Actualiza tu identidad competitiva en NAJLEPSZYS</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-[#24111D] transition-colors"
+            className="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-[#182D20] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -122,15 +122,15 @@ export const EditNicknameModal: React.FC<EditNicknameModalProps> = ({
           <Input
             label="Tag de Juego (Opcional)"
             type="text"
-            leftIcon={<Tag className="w-4 h-4 text-[#FF5C9E]" />}
+            leftIcon={<Tag className="w-4 h-4 text-[#72FD00]" />}
             placeholder="Ej: #LAN, #LAS, #1234"
             value={gameTag}
             onChange={(e) => setGameTag(e.target.value)}
             helperText="Tag del juego para emparejamiento OCR en partidas y scrims."
           />
 
-          <div className="p-3 bg-[#1F1221] border border-[#8C124A]/40 rounded-xl text-xs text-gray-400 flex items-start space-x-2">
-            <Info className="w-4 h-4 text-[#E6196A] shrink-0 mt-0.5" />
+          <div className="p-3 bg-[#16251C] border border-[#126B3F]/40 rounded-xl text-xs text-gray-400 flex items-start space-x-2">
+            <Info className="w-4 h-4 text-[#12B35B] shrink-0 mt-0.5" />
             <span>
               Al cambiar tu nick, se actualizará instantáneamente en tu perfil, la barra lateral y en los reportes del equipo.
             </span>

@@ -61,10 +61,12 @@ export const FALLBACK_VALORANT_AGENTS: ValorantAgent[] = [
   { uuid: 'dade69b4-4f5a-8528-247b-219e5a1facd6', displayName: 'Fade', description: '', developerName: 'Fade', displayIcon: 'https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/displayicon.png' },
   { uuid: 'e370fa57-4757-3604-3648-499e1f642d3f', displayName: 'Gekko', description: '', developerName: 'Gekko', displayIcon: 'https://media.valorant-api.com/agents/e370fa57-4757-3604-3648-499e1f642d3f/displayicon.png' },
   { uuid: '95b78ed7-4637-86d9-7e41-71ba8c293152', displayName: 'Harbor', description: '', developerName: 'Harbor', displayIcon: 'https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/displayicon.png' },
+  { uuid: 'ddd5a15c-4fbe-42fa-3789-11a55ca5ee04', displayName: 'Hush', description: '', developerName: 'Paprika', displayIcon: 'https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/displayicon.png' },
   { uuid: '0e38b510-41a8-5780-5e8f-568b2a4f2d6c', displayName: 'Iso', description: '', developerName: 'Iso', displayIcon: 'https://media.valorant-api.com/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c/displayicon.png' },
   { uuid: 'add6443a-41bd-e414-f6ad-e58d267f4e95', displayName: 'Jett', description: '', developerName: 'Jett', displayIcon: 'https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/displayicon.png' },
   { uuid: '601db835-4377-80f1-ddae-071164169335', displayName: 'KAY/O', description: '', developerName: 'KAY/O', displayIcon: 'https://media.valorant-api.com/agents/601db835-4377-80f1-ddae-071164169335/displayicon.png' },
   { uuid: '1e58de9c-4950-5125-93e9-a0aee9f98746', displayName: 'Killjoy', description: '', developerName: 'Killjoy', displayIcon: 'https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/displayicon.png' },
+  { uuid: '7c8a4701-4de6-9355-b254-e09bc2a34b72', displayName: 'Miks', description: '', developerName: 'Iris', displayIcon: 'https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/displayicon.png' },
   { uuid: 'bb2a4830-4684-914e-d303-3297bce0158a', displayName: 'Neon', description: '', developerName: 'Neon', displayIcon: 'https://media.valorant-api.com/agents/bb2a4830-4684-914e-d303-3297bce0158a/displayicon.png' },
   { uuid: '8e252d04-4643-3281-92c4-84c277f2069d', displayName: 'Omen', description: '', developerName: 'Omen', displayIcon: 'https://media.valorant-api.com/agents/8e252d04-4643-3281-92c4-84c277f2069d/displayicon.png' },
   { uuid: 'eb93336a-449b-9c1b-0a54-a891f7921d69', displayName: 'Phoenix', description: '', developerName: 'Phoenix', displayIcon: 'https://media.valorant-api.com/agents/eb93336a-449b-9c1b-0a54-a891f7921d69/displayicon.png' },
@@ -74,8 +76,10 @@ export const FALLBACK_VALORANT_AGENTS: ValorantAgent[] = [
   { uuid: '6f2a04ca-43e0-be17-7f36-b39086d30f5b', displayName: 'Skye', description: '', developerName: 'Skye', displayIcon: 'https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b39086d30f5b/displayicon.png' },
   { uuid: '3207dd43-4637-30d6-86ca-136302f80025', displayName: 'Sova', description: '', developerName: 'Sova', displayIcon: 'https://media.valorant-api.com/agents/3207dd43-4637-30d6-86ca-136302f80025/displayicon.png' },
   { uuid: 'b444168b-4aa4-d4fb-8e1e-db9fb5ba3017', displayName: 'Tejo', description: '', developerName: 'Tejo', displayIcon: 'https://media.valorant-api.com/agents/b444168b-4aa4-d4fb-8e1e-db9fb5ba3017/displayicon.png' },
+  { uuid: '92eeef5d-43b5-1d4a-8d03-b3927a0934b7', displayName: 'Veto', description: '', developerName: 'Pine', displayIcon: 'https://media.valorant-api.com/agents/92eeef5d-43b5-1d4a-8d03-b3927a0934b7/displayicon.png' },
   { uuid: '707eab51-4836-f488-046a-cda6bf494859', displayName: 'Viper', description: '', developerName: 'Viper', displayIcon: 'https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/displayicon.png' },
   { uuid: 'efba5359-4016-a1e5-7626-b1ae76895940', displayName: 'Vyse', description: '', developerName: 'Vyse', displayIcon: 'https://media.valorant-api.com/agents/efba5359-4016-a1e5-7626-b1ae76895940/displayicon.png' },
+  { uuid: 'df1cb487-4902-002e-5c17-d28e83e78588', displayName: 'Waylay', description: '', developerName: 'Terra', displayIcon: 'https://media.valorant-api.com/agents/df1cb487-4902-002e-5c17-d28e83e78588/displayicon.png' },
   { uuid: '7f94d92c-4234-0a36-9646-3a87eb8b5c89', displayName: 'Yoru', description: '', developerName: 'Yoru', displayIcon: 'https://media.valorant-api.com/agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89/displayicon.png' },
 ].sort((a, b) => a.displayName.localeCompare(b.displayName));
 

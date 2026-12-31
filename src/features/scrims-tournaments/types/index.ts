@@ -13,7 +13,24 @@ export const VALORANT_MAP_ROTATION = [
   'Sunset',
 ] as const;
 
+export const ALL_VALORANT_MAPS = [
+  'Abyss',
+  'Ascent',
+  'Bind',
+  'Breeze',
+  'Corrode',
+  'Fracture',
+  'Haven',
+  'Icebox',
+  'Lotus',
+  'Pearl',
+  'Split',
+  'Summit',
+  'Sunset',
+] as const;
+
 export type ValorantMap = (typeof VALORANT_MAP_ROTATION)[number];
+export type AnyValorantMap = (typeof ALL_VALORANT_MAPS)[number];
 
 export interface MatchPlayerStats {
   playerId?: string;
@@ -75,7 +92,7 @@ export const createMatchSchema = z
       .array(
         z.object({
           mapName: z.string().min(1, 'Selecciona un mapa'),
-          teamScore: z.number().min(0, 'Puntaje de COMPLETOS GAMING debe ser 0 o superior'),
+          teamScore: z.number().min(0, 'Puntaje de NAJLEPSZYS debe ser 0 o superior'),
           opponentScore: z.number().min(0, 'Puntaje del rival debe ser 0 o superior'),
           playerStats: z
             .array(

@@ -14,7 +14,7 @@ import { AddEventModal } from '../components/AddEventModal';
 import { Card } from '../../../components/ui/Card';
 import { Button } from '../../../components/ui/Button';
 import { Badge } from '../../../components/ui/Badge';
-import { COMPLETOS_GAMING_TEAM } from '../../teams/config/currentTeam.config';
+import { NAJLEPSZYS_TEAM } from '../../teams/config/currentTeam.config';
 import { teamService } from '../../teams/services/teamService';
 import type { TeamMember, Roster } from '../../teams/types';
 
@@ -40,8 +40,8 @@ export const SchedulePage: React.FC = () => {
     async function loadData() {
       try {
         const [membersData, rostersData] = await Promise.all([
-          teamService.getMembers(COMPLETOS_GAMING_TEAM.id),
-          teamService.getRosters(COMPLETOS_GAMING_TEAM.id),
+          teamService.getMembers(NAJLEPSZYS_TEAM.id),
+          teamService.getRosters(NAJLEPSZYS_TEAM.id),
         ]);
         setMembers(membersData);
         setRosters(rostersData);
@@ -68,20 +68,20 @@ export const SchedulePage: React.FC = () => {
   return (
     <div className="space-y-6 w-full pb-10">
       {/* HEADER BANNER */}
-      <div className="bg-gradient-to-r from-[#24111D] via-[#8C124A]/80 to-[#24111D] border border-[#E6196A]/30 rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+      <div className="bg-gradient-to-r from-[#182D20] via-[#126B3F]/80 to-[#182D20] border border-[#12B35B]/30 rounded-2xl p-4 sm:p-8 shadow-xl relative overflow-hidden">
         <div className="absolute right-4 bottom-0 opacity-10 pointer-events-none">
-          <CalendarIcon className="w-64 h-64 text-[#FF5C9E]" />
+          <CalendarIcon className="w-48 h-48 sm:w-64 sm:h-64 text-[#72FD00]" />
         </div>
 
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
           <div className="space-y-1.5">
-            <div className="flex items-center space-x-2.5">
+            <div className="flex items-center flex-wrap gap-2">
               <Badge variant="gold" className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5">
                 Calendario & Agenda
               </Badge>
-              <span className="text-xs sm:text-sm text-[#FF5C9E] font-bold">• {COMPLETOS_GAMING_TEAM.name}</span>
+              <span className="text-xs sm:text-sm text-[#72FD00] font-bold">• {NAJLEPSZYS_TEAM.name}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-wide">
+            <h1 className="text-xl sm:text-3xl lg:text-4xl font-black text-white tracking-wide">
               Calendario de Eventos & Ausencias
             </h1>
             <p className="text-xs sm:text-sm text-gray-300 max-w-xl">
@@ -89,12 +89,12 @@ export const SchedulePage: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center space-x-3 shrink-0">
+          <div className="flex items-center space-x-3 w-full md:w-auto shrink-0">
             <Button
               onClick={() => handleOpenModal(selectedDate)}
               variant="primary"
               size="lg"
-              className="font-bold shadow-lg shadow-[#E6196A]/30"
+              className="w-full md:w-auto font-bold shadow-lg shadow-[#12B35B]/30"
               leftIcon={<Plus className="w-5 h-5" />}
             >
               Programar Evento
@@ -104,9 +104,9 @@ export const SchedulePage: React.FC = () => {
       </div>
 
       {/* METRICS ROW */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
         <Card glow="purple" className="flex items-center space-x-4 p-5 sm:p-6">
-          <div className="w-14 h-14 rounded-2xl bg-[#8C124A]/60 border border-[#E6196A]/40 flex items-center justify-center text-[#E6196A] shrink-0">
+          <div className="w-14 h-14 rounded-2xl bg-[#126B3F]/60 border border-[#12B35B]/40 flex items-center justify-center text-[#12B35B] shrink-0">
             <CalendarIcon className="w-7 h-7" />
           </div>
           <div>
@@ -119,24 +119,24 @@ export const SchedulePage: React.FC = () => {
         </Card>
 
         <Card glow="gold" className="flex items-center space-x-4 p-5 sm:p-6">
-          <div className="w-14 h-14 rounded-2xl bg-[#B81458]/30 border border-[#FF5C9E]/40 flex items-center justify-center text-[#FF5C9E] shrink-0">
+          <div className="w-14 h-14 rounded-2xl bg-[#0E8F4E]/30 border border-[#72FD00]/40 flex items-center justify-center text-[#72FD00] shrink-0">
             <Trophy className="w-7 h-7" />
           </div>
           <div>
             <p className="text-xs sm:text-sm text-gray-400 font-semibold">Partidos de Torneo</p>
             <p className="text-2xl sm:text-3xl font-black text-white">{tournamentCount}</p>
-            <p className="text-xs text-[#FF5C9E] font-semibold mt-0.5">Oficiales agendados</p>
+            <p className="text-xs text-[#72FD00] font-semibold mt-0.5">Oficiales agendados</p>
           </div>
         </Card>
 
         <Card glow="purple" className="flex items-center space-x-4 p-5 sm:p-6">
-          <div className="w-14 h-14 rounded-2xl bg-[#8C124A]/60 border border-[#E6196A]/40 flex items-center justify-center text-[#E6196A] shrink-0">
+          <div className="w-14 h-14 rounded-2xl bg-[#126B3F]/60 border border-[#12B35B]/40 flex items-center justify-center text-[#12B35B] shrink-0">
             <Users className="w-7 h-7" />
           </div>
           <div>
             <p className="text-xs sm:text-sm text-gray-400 font-semibold">Reuniones de Equipo</p>
             <p className="text-2xl sm:text-3xl font-black text-white">{meetingCount}</p>
-            <p className="text-xs text-pink-300 font-semibold mt-0.5">Charlas & Alineaciones</p>
+            <p className="text-xs text-lime-300 font-semibold mt-0.5">Charlas & Alineaciones</p>
           </div>
         </Card>
 

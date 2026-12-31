@@ -18,14 +18,14 @@ import { Button } from '../../../components/ui/Button';
 
 const COLOR_CLASSES: Record<PersonalNote['color'], { bg: string; border: string; accent: string }> = {
   purple: {
-    bg: 'bg-[#18121B]',
-    border: 'border-[#8C124A]',
-    accent: 'text-[#E6196A]',
+    bg: 'bg-[#121C16]',
+    border: 'border-[#126B3F]',
+    accent: 'text-[#12B35B]',
   },
   gold: {
     bg: 'bg-amber-950/20',
     border: 'border-amber-500/40',
-    accent: 'text-[#FF5C9E]',
+    accent: 'text-[#72FD00]',
   },
   emerald: {
     bg: 'bg-emerald-950/20',
@@ -132,11 +132,11 @@ export const PersonalNotesBlock: React.FC = () => {
   });
 
   return (
-    <div className="bg-[#120E14] border border-[#24111D] rounded-2xl p-5 shadow-xl space-y-4 min-h-[580px] flex flex-col">
+    <div className="bg-[#0D1410] border border-[#182D20] rounded-2xl p-5 shadow-xl space-y-4 min-h-[580px] flex flex-col">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-[#24111D] shrink-0">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-[#182D20] shrink-0">
         <div className="flex items-center space-x-3">
-          <div className="w-9 h-9 rounded-xl bg-[#8C124A]/40 border border-[#E6196A]/40 flex items-center justify-center text-[#FF5C9E]">
+          <div className="w-9 h-9 rounded-xl bg-[#126B3F]/40 border border-[#12B35B]/40 flex items-center justify-center text-[#72FD00]">
             <FileText className="w-5 h-5" />
           </div>
           <div>
@@ -168,14 +168,14 @@ export const PersonalNotesBlock: React.FC = () => {
             placeholder="Buscar en mis notas..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-[#18121B] border border-[#8C124A]/60 rounded-xl pl-8 pr-3 py-1.5 text-xs text-gray-100 placeholder-gray-500 focus:outline-none focus:border-[#E6196A]"
+            className="w-full bg-[#121C16] border border-[#126B3F]/60 rounded-xl pl-8 pr-3 py-1.5 text-xs text-gray-100 placeholder-gray-500 focus:outline-none focus:border-[#12B35B]"
           />
         </div>
 
         {selectedTag && (
           <button
             onClick={() => setSelectedTag(null)}
-            className="px-2.5 py-1 bg-[#8C124A] text-[#FF5C9E] border border-[#FF5C9E]/40 rounded-lg text-xs font-semibold flex items-center space-x-1"
+            className="px-2.5 py-1 bg-[#126B3F] text-[#72FD00] border border-[#72FD00]/40 rounded-lg text-xs font-semibold flex items-center space-x-1"
           >
             <span>Tag: {selectedTag}</span>
             <X className="w-3 h-3" />
@@ -189,7 +189,7 @@ export const PersonalNotesBlock: React.FC = () => {
           Cargando tus notas...
         </div>
       ) : sortedNotes.length === 0 ? (
-        <div className="flex-1 min-h-[360px] flex flex-col items-center justify-center text-center text-gray-500 space-y-2 border border-dashed border-[#24111D] rounded-xl p-6">
+        <div className="flex-1 min-h-[360px] flex flex-col items-center justify-center text-center text-gray-500 space-y-2 border border-dashed border-[#182D20] rounded-xl p-6">
           <Sparkles className="w-8 h-8 text-gray-600 mx-auto" />
           <p className="text-xs text-gray-400 font-medium">No tienes notas personales todavía.</p>
           <p className="text-[11px] max-w-xs text-gray-500">
@@ -272,8 +272,8 @@ export const PersonalNotesBlock: React.FC = () => {
       {/* Create / Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-          <div className="relative w-full max-w-lg bg-[#120E14] border border-[#8C124A] rounded-2xl shadow-2xl overflow-hidden">
-            <div className="p-4 bg-[#1F1221] border-b border-[#24111D] flex items-center justify-between">
+          <div className="relative w-full max-w-lg bg-[#0D1410] border border-[#126B3F] rounded-2xl shadow-2xl overflow-hidden">
+            <div className="p-4 bg-[#16251C] border-b border-[#182D20] flex items-center justify-between">
               <h3 className="text-sm font-bold text-white">
                 {editingNote ? 'Editar Nota Personal' : 'Nueva Nota Personal'}
               </h3>
@@ -295,7 +295,7 @@ export const PersonalNotesBlock: React.FC = () => {
                   placeholder="Ej: Rutina de calentamiento en The Range..."
                   value={formTitle}
                   onChange={(e) => setFormTitle(e.target.value)}
-                  className="w-full bg-[#18121B] border border-[#8C124A]/60 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#E6196A]"
+                  className="w-full bg-[#121C16] border border-[#126B3F]/60 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#12B35B]"
                 />
               </div>
 
@@ -307,7 +307,7 @@ export const PersonalNotesBlock: React.FC = () => {
                   placeholder="Escribe tus apuntes, rutinas, enlaces o tácticas personales..."
                   value={formContent}
                   onChange={(e) => setFormContent(e.target.value)}
-                  className="w-full bg-[#18121B] border border-[#8C124A]/60 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-[#E6196A] resize-none"
+                  className="w-full bg-[#121C16] border border-[#126B3F]/60 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-[#12B35B] resize-none"
                 />
               </div>
 
@@ -323,9 +323,9 @@ export const PersonalNotesBlock: React.FC = () => {
                         onClick={() => setFormColor(colorKey)}
                         className={`w-7 h-7 rounded-full border-2 transition-all flex items-center justify-center ${
                           colorKey === 'purple'
-                            ? 'bg-[#E6196A]'
+                            ? 'bg-[#12B35B]'
                             : colorKey === 'gold'
-                            ? 'bg-[#FF5C9E]'
+                            ? 'bg-[#72FD00]'
                             : colorKey === 'emerald'
                             ? 'bg-emerald-500'
                             : colorKey === 'rose'
@@ -351,8 +351,8 @@ export const PersonalNotesBlock: React.FC = () => {
                       onClick={() => handleAddTag(tag)}
                       className={`px-2 py-0.5 rounded text-[10px] font-bold border transition-colors ${
                         formTags.includes(tag)
-                          ? 'bg-[#E6196A] text-white border-[#FF5C9E]'
-                          : 'bg-[#18121B] text-gray-400 border-[#24111D] hover:text-white'
+                          ? 'bg-[#12B35B] text-white border-[#72FD00]'
+                          : 'bg-[#121C16] text-gray-400 border-[#182D20] hover:text-white'
                       }`}
                     >
                       +{tag}
@@ -361,11 +361,11 @@ export const PersonalNotesBlock: React.FC = () => {
                 </div>
 
                 {/* Selected Tags Display with Remove */}
-                <div className="flex flex-wrap items-center gap-1.5 p-2 bg-[#18121B] rounded-xl border border-[#8C124A]/40">
+                <div className="flex flex-wrap items-center gap-1.5 p-2 bg-[#121C16] rounded-xl border border-[#126B3F]/40">
                   {formTags.map((t) => (
                     <span
                       key={t}
-                      className="inline-flex items-center space-x-1 px-2 py-0.5 bg-[#8C124A] rounded text-[10px] text-[#FF5C9E] font-bold"
+                      className="inline-flex items-center space-x-1 px-2 py-0.5 bg-[#126B3F] rounded text-[10px] text-[#72FD00] font-bold"
                     >
                       <span>#{t}</span>
                       <button
@@ -401,7 +401,7 @@ export const PersonalNotesBlock: React.FC = () => {
                   id="pinCheckbox"
                   checked={formIsPinned}
                   onChange={(e) => setFormIsPinned(e.target.checked)}
-                  className="rounded border-[#8C124A] text-[#E6196A] focus:ring-0 bg-[#18121B]"
+                  className="rounded border-[#126B3F] text-[#12B35B] focus:ring-0 bg-[#121C16]"
                 />
                 <label
                   htmlFor="pinCheckbox"
@@ -413,7 +413,7 @@ export const PersonalNotesBlock: React.FC = () => {
               </div>
 
               {/* Modal Actions */}
-              <div className="pt-3 flex justify-end space-x-2 border-t border-[#24111D]">
+              <div className="pt-3 flex justify-end space-x-2 border-t border-[#182D20]">
                 <Button variant="ghost" type="button" onClick={() => setIsModalOpen(false)}>
                   Cancelar
                 </Button>

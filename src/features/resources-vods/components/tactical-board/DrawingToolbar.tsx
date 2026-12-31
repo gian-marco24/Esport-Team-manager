@@ -28,8 +28,8 @@ interface DrawingToolbarProps {
 }
 
 const COLORS = [
-  { name: 'Magenta Completos', value: '#FF5C9E' },
-  { name: 'Púrpura', value: '#E6196A' },
+  { name: 'Verde Najlepszys', value: '#72FD00' },
+  { name: 'Púrpura', value: '#12B35B' },
   { name: 'Cyan (Defensa)', value: '#06B6D4' },
   { name: 'Rojo (Ataque)', value: '#EF4444' },
   { name: 'Verde Utilidad', value: '#10B981' },
@@ -57,17 +57,17 @@ export const DrawingToolbar: React.FC<DrawingToolbarProps> = ({
   isFlipped180,
 }) => {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-[#0A090C] border border-[#24111D] rounded-xl shadow-lg text-xs">
+    <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-[#080B09] border border-[#182D20] rounded-xl shadow-lg text-xs">
       {/* Herramientas Principales */}
-      <div className="flex items-center space-x-1.5 border-r border-[#24111D] pr-3">
+      <div className="flex items-center space-x-1.5 border-r border-[#182D20] pr-3">
         <button
           type="button"
           onClick={() => onSelectTool('select')}
           title="Mover Agentes y Fichas (Modo por defecto)"
           className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg font-semibold transition-all ${
             currentTool === 'select'
-              ? 'bg-[#E6196A] text-white shadow-md shadow-[#E6196A]/40 ring-1 ring-[#FF5C9E]/50'
-              : 'text-gray-400 hover:text-white hover:bg-[#24111D]'
+              ? 'bg-[#12B35B] text-white shadow-md shadow-[#12B35B]/40 ring-1 ring-[#72FD00]/50'
+              : 'text-gray-400 hover:text-white hover:bg-[#182D20]'
           }`}
         >
           <MousePointer className="w-3.5 h-3.5" />
@@ -80,8 +80,8 @@ export const DrawingToolbar: React.FC<DrawingToolbarProps> = ({
           title="Lápiz de Trazo Libre [Q] (Presiona Q de nuevo para volver a Mover)"
           className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg font-semibold transition-all ${
             currentTool === 'pen'
-              ? 'bg-[#E6196A] text-white shadow-md shadow-[#E6196A]/40 ring-1 ring-[#FF5C9E]/50'
-              : 'text-gray-400 hover:text-white hover:bg-[#24111D]'
+              ? 'bg-[#12B35B] text-white shadow-md shadow-[#12B35B]/40 ring-1 ring-[#72FD00]/50'
+              : 'text-gray-400 hover:text-white hover:bg-[#182D20]'
           }`}
         >
           <Pencil className="w-3.5 h-3.5" />
@@ -95,8 +95,8 @@ export const DrawingToolbar: React.FC<DrawingToolbarProps> = ({
           title="Flecha Táctica de Trayectoria [T] (Presiona T de nuevo para volver a Mover)"
           className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg font-semibold transition-all ${
             currentTool === 'arrow'
-              ? 'bg-[#E6196A] text-white shadow-md shadow-[#E6196A]/40 ring-1 ring-[#FF5C9E]/50'
-              : 'text-gray-400 hover:text-white hover:bg-[#24111D]'
+              ? 'bg-[#12B35B] text-white shadow-md shadow-[#12B35B]/40 ring-1 ring-[#72FD00]/50'
+              : 'text-gray-400 hover:text-white hover:bg-[#182D20]'
           }`}
         >
           <ArrowUpRight className="w-3.5 h-3.5" />
@@ -110,8 +110,8 @@ export const DrawingToolbar: React.FC<DrawingToolbarProps> = ({
           title="Modo Borrador [W] (Presiona W de nuevo para volver a Mover)"
           className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg font-semibold transition-all ${
             currentTool === 'eraser'
-              ? 'bg-[#E6196A] text-white shadow-md shadow-[#E6196A]/40 ring-1 ring-[#FF5C9E]/50'
-              : 'text-gray-400 hover:text-white hover:bg-[#24111D]'
+              ? 'bg-[#12B35B] text-white shadow-md shadow-[#12B35B]/40 ring-1 ring-[#72FD00]/50'
+              : 'text-gray-400 hover:text-white hover:bg-[#182D20]'
           }`}
         >
           <Eraser className="w-3.5 h-3.5" />
@@ -125,8 +125,8 @@ export const DrawingToolbar: React.FC<DrawingToolbarProps> = ({
           title="Crear Cuadro de Texto Táctico (Haz click en el mapa para escribir)"
           className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg font-semibold transition-all ${
             currentTool === 'text'
-              ? 'bg-[#E6196A] text-white shadow-md shadow-[#E6196A]/40 ring-1 ring-[#FF5C9E]/50'
-              : 'text-gray-400 hover:text-white hover:bg-[#24111D]'
+              ? 'bg-[#12B35B] text-white shadow-md shadow-[#12B35B]/40 ring-1 ring-[#72FD00]/50'
+              : 'text-gray-400 hover:text-white hover:bg-[#182D20]'
           }`}
         >
           <Type className="w-3.5 h-3.5" />
@@ -135,7 +135,7 @@ export const DrawingToolbar: React.FC<DrawingToolbarProps> = ({
       </div>
 
       {/* Paleta de Colores de Trazo */}
-      <div className="flex items-center space-x-2 border-r border-[#24111D] pr-3">
+      <div className="flex items-center space-x-2 border-r border-[#182D20] pr-3">
         <span className="text-[10px] text-gray-400 font-bold uppercase hidden sm:inline">Color:</span>
         <div className="flex items-center space-x-1.5">
           {COLORS.map((c) => (
@@ -146,7 +146,7 @@ export const DrawingToolbar: React.FC<DrawingToolbarProps> = ({
               title={c.name}
               className={`w-5 h-5 rounded-full border transition-transform ${
                 currentColor === c.value
-                  ? 'scale-125 border-white ring-2 ring-[#FF5C9E]'
+                  ? 'scale-125 border-white ring-2 ring-[#72FD00]'
                   : 'border-transparent hover:scale-110 opacity-70 hover:opacity-100'
               }`}
               style={{ backgroundColor: c.value }}
@@ -156,7 +156,7 @@ export const DrawingToolbar: React.FC<DrawingToolbarProps> = ({
       </div>
 
       {/* Grosor de Trazo */}
-      <div className="flex items-center space-x-1.5 border-r border-[#24111D] pr-3">
+      <div className="flex items-center space-x-1.5 border-r border-[#182D20] pr-3">
         {STROKE_WIDTHS.map((sw) => (
           <button
             type="button"
@@ -165,7 +165,7 @@ export const DrawingToolbar: React.FC<DrawingToolbarProps> = ({
             title={`Grosor ${sw.label}`}
             className={`px-2 py-1 rounded text-[11px] font-semibold transition-all ${
               currentWidth === sw.value
-                ? 'bg-[#8C124A] text-[#FF5C9E] border border-[#E6196A]/60'
+                ? 'bg-[#126B3F] text-[#72FD00] border border-[#12B35B]/60'
                 : 'text-gray-400 hover:text-white'
             }`}
           >
@@ -183,8 +183,8 @@ export const DrawingToolbar: React.FC<DrawingToolbarProps> = ({
             title="Girar perspectiva 180° (invierte vista entre atacantes y defensores)"
             className={`flex items-center space-x-1 px-2.5 py-1.5 rounded-lg border transition-all cursor-pointer ${
               isFlipped180
-                ? 'bg-[#8C124A] border-[#FF5C9E] text-[#FF5C9E] shadow-sm'
-                : 'bg-[#120E14] border-[#24111D] text-gray-300 hover:text-white hover:border-[#E6196A]'
+                ? 'bg-[#126B3F] border-[#72FD00] text-[#72FD00] shadow-sm'
+                : 'bg-[#0D1410] border-[#182D20] text-gray-300 hover:text-white hover:border-[#12B35B]'
             }`}
           >
             <RotateCw className="w-3.5 h-3.5" />
@@ -197,7 +197,7 @@ export const DrawingToolbar: React.FC<DrawingToolbarProps> = ({
           onClick={onUndo}
           disabled={!canUndo}
           title="Deshacer último trazo"
-          className="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-[#120E14] border border-[#24111D] text-gray-300 hover:text-white disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer"
+          className="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-[#0D1410] border border-[#182D20] text-gray-300 hover:text-white disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer"
         >
           <Undo2 className="w-3.5 h-3.5" />
           <span className="hidden md:inline">Deshacer</span>
@@ -207,7 +207,7 @@ export const DrawingToolbar: React.FC<DrawingToolbarProps> = ({
           type="button"
           onClick={onClearLines}
           title="Borrar todos los dibujos del mapa"
-          className="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-[#120E14] border border-[#24111D] text-amber-300 hover:bg-amber-950/40 hover:text-amber-200 transition-all"
+          className="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-[#0D1410] border border-[#182D20] text-amber-300 hover:bg-amber-950/40 hover:text-amber-200 transition-all"
         >
           <Brush className="w-3.5 h-3.5" />
           <span className="hidden md:inline">Limpiar Trazos</span>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, MapPin, Film, ChevronDown } from 'lucide-react';
 import { useVodPlayer } from '../hooks/useVodPlayer';
@@ -37,6 +37,18 @@ export const VodDetailPage: React.FC = () => {
   const [activeAnnotation, setActiveAnnotation] = useState<VodAnnotation | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [modalType, setModalType] = useState<'annotation' | 'marker'>('marker');
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   if (isLoading) {
     return <LoadingSpinner label="Cargando reproductor VOD y anotaciones..." />;
@@ -47,7 +59,7 @@ export const VodDetailPage: React.FC = () => {
       <div className="p-8 text-center space-y-4">
         <p className="text-sm text-red-400 font-semibold">{error || 'VOD no encontrada.'}</p>
         <Link to="/dashboard/vods">
-          <button className="px-4 py-2 bg-[#8C124A] text-white text-xs font-bold rounded-lg">
+          <button className="px-4 py-2 bg-[#126B3F] text-white text-xs font-bold rounded-lg">
             Volver a la Biblioteca de VODs
           </button>
         </Link>
@@ -58,18 +70,18 @@ export const VodDetailPage: React.FC = () => {
   return (
     <div className="space-y-4 max-w-[2400px] mx-auto">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#24111D] pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#182D20] pb-3">
         <div className="flex items-center space-x-3 min-w-0">
           <Link
             to="/dashboard/vods"
-            className="p-2 rounded-lg bg-[#120E14] border border-[#24111D] text-gray-400 hover:text-[#FF5C9E] transition-colors shrink-0"
+            className="p-2 rounded-lg bg-[#0D1410] border border-[#182D20] text-gray-400 hover:text-[#72FD00] transition-colors shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div className="min-w-0">
-            <h1 className="text-lg font-extrabold text-white truncate">{vod.title}</h1>
+            <h1 className="text-base sm:text-lg font-extrabold text-white line-clamp-2 sm:truncate">{vod.title}</h1>
             <div className="flex items-center space-x-2 text-xs text-gray-400 mt-0.5 flex-wrap gap-1">
-              <span className="uppercase text-[10px] font-bold text-[#FF5C9E] px-1.5 py-0.5 bg-[#8C124A]/40 rounded border border-[#FF5C9E]/30">
+              <span className="uppercase text-[10px] font-bold text-[#72FD00] px-1.5 py-0.5 bg-[#126B3F]/40 rounded border border-[#72FD00]/30">
                 {activeSubVod?.provider || vod.provider}
               </span>
               {vod.matchType && (
@@ -96,8 +108,8 @@ export const VodDetailPage: React.FC = () => {
               )}
               {vod.opponentName && <span className="font-semibold text-gray-200">vs {vod.opponentName}</span>}
               {(activeSubVod?.mapName || vod.mapName) && (
-                <span className="flex items-center gap-1 text-[#FF5C9E] font-semibold">
-                  <MapPin className="w-3 h-3 text-[#FF5C9E]" /> {activeSubVod?.mapName || vod.mapName}
+                <span className="flex items-center gap-1 text-[#72FD00] font-semibold">
+                  <MapPin className="w-3 h-3 text-[#72FD00]" /> {activeSubVod?.mapName || vod.mapName}
                 </span>
               )}
               {vod.outcome && (
@@ -124,9 +136,9 @@ export const VodDetailPage: React.FC = () => {
         <div className="lg:col-span-8 flex flex-col gap-4 min-w-0">
           {/* VOD Selector (when multiple VODs or POVs belong to this match) */}
           {vod.vods && vod.vods.length > 1 && (
-            <div className="bg-[#120E14] border border-[#8C124A]/60 rounded-xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
+            <div className="bg-[#0D1410] border border-[#126B3F]/60 rounded-xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
               <div className="flex items-center space-x-3 min-w-0">
-                <div className="p-2 rounded-lg bg-[#24111D] border border-[#E6196A]/40 text-[#FF5C9E] shrink-0">
+                <div className="p-2 rounded-lg bg-[#182D20] border border-[#12B35B]/40 text-[#72FD00] shrink-0">
                   <Film className="w-4.5 h-4.5" />
                 </div>
                 <div className="min-w-0">
@@ -140,10 +152,10 @@ export const VodDetailPage: React.FC = () => {
                         setActiveAnnotation(null);
                         switchSubVod(e.target.value);
                       }}
-                      className="w-full sm:w-auto min-w-[260px] bg-[#0A090C] border border-[#E6196A]/60 text-white font-bold text-xs sm:text-sm rounded-xl py-2 px-3.5 pr-8 focus:outline-none focus:border-[#FF5C9E] cursor-pointer appearance-none shadow-md transition-colors"
+                      className="w-full sm:w-auto sm:min-w-[260px] bg-[#080B09] border border-[#12B35B]/60 text-white font-bold text-xs sm:text-sm rounded-xl py-2 px-3.5 pr-8 focus:outline-none focus:border-[#72FD00] cursor-pointer appearance-none shadow-md transition-colors"
                     >
                       {vod.vods.map((sub, idx) => (
-                        <option key={sub.id} value={sub.id} className="bg-[#120E14] text-white">
+                        <option key={sub.id} value={sub.id} className="bg-[#0D1410] text-white">
                           {sub.title || (sub.isFullMatch ? 'Partido Completo' : sub.mapName ? `Mapa: ${sub.mapName}` : `VOD ${idx + 1}`)}
                           {sub.mapName && !sub.title?.toLowerCase().includes(sub.mapName.toLowerCase()) ? ` (${sub.mapName})` : ''}
                           {` • [${sub.provider.toUpperCase()}]`}
@@ -163,14 +175,14 @@ export const VodDetailPage: React.FC = () => {
                   </Badge>
                 )}
                 {activeSubVod?.mapName && (
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded bg-[#24111D] text-[#FF5C9E] border border-[#E6196A]/30 flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#FF5C9E]" /> {activeSubVod.mapName}
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded bg-[#182D20] text-[#72FD00] border border-[#12B35B]/30 flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-[#72FD00]" /> {activeSubVod.mapName}
                   </span>
                 )}
                 <span className="text-xs font-bold px-2.5 py-1 rounded border uppercase tracking-wider bg-red-950/80 text-red-400 border-red-500/40">
                   {activeSubVod?.provider || vod.provider}
                 </span>
-                <span className="text-xs font-semibold text-gray-300 bg-[#0A090C] px-2.5 py-1 rounded-lg border border-[#24111D]">
+                <span className="text-xs font-semibold text-gray-300 bg-[#080B09] px-2.5 py-1 rounded-lg border border-[#182D20]">
                   {annotations.length} {annotations.length === 1 ? 'Anotación' : 'Anotaciones'}
                 </span>
               </div>
@@ -178,7 +190,7 @@ export const VodDetailPage: React.FC = () => {
           )}
 
           {/* Universal Video Player Box */}
-          <div className="relative aspect-video bg-black rounded-2xl overflow-hidden border border-[#E6196A]/40 shadow-2xl">
+          <div className="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-[#12B35B]/40 shadow-2xl">
             <UniversalVideoPlayer
               key={activeSubVod?.url || vod.videoUrl}
               playerRef={playerRef}
@@ -211,7 +223,7 @@ export const VodDetailPage: React.FC = () => {
         </div>
 
         {/* Right Side Panel Container (4 cols): occupies remaining width, matching left height exactly without ever expanding */}
-        <div className="lg:col-span-4 relative h-[520px] lg:h-auto min-h-0">
+        <div className="lg:col-span-4 relative h-[460px] sm:h-[520px] lg:h-auto min-h-0">
           <div className="h-full lg:h-auto lg:absolute lg:inset-0 flex flex-col min-h-0">
             {activeAnnotation ? (
               <AnnotationThreadChat
@@ -237,8 +249,12 @@ export const VodDetailPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Pizarra Táctica de Análisis (Valoplant propio a todo el ancho centrado debajo) */}
-      <TacticalBoardSection vodId={activeSubVodId || vod.id} initialMapName={activeSubVod?.mapName || vod.mapName} />
+      {/* Pizarra Táctica de Análisis (solo disponible en PC / Laptop >= 1024px) */}
+      {isDesktop && (
+        <div className="hidden lg:block">
+          <TacticalBoardSection vodId={activeSubVodId || vod.id} initialMapName={activeSubVod?.mapName || vod.mapName} />
+        </div>
+      )}
 
       {/* Custom Modal for Adding Annotation Marker */}
       <AddAnnotationModal

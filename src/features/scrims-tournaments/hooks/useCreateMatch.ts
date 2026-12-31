@@ -10,7 +10,7 @@ import {
 import { matchService } from '../services/matchService';
 import { uploadImageToBackend } from '../services/uploadService';
 import { teamService } from '../../teams/services/teamService';
-import { COMPLETOS_GAMING_TEAM } from '../../teams/config/currentTeam.config';
+import { NAJLEPSZYS_TEAM } from '../../teams/config/currentTeam.config';
 import type { Roster, TeamMember } from '../../teams/types';
 
 export const useCreateMatch = (matchId?: string) => {
@@ -61,8 +61,8 @@ export const useCreateMatch = (matchId?: string) => {
     const loadTeamData = async () => {
       try {
         const [rosterList, memberList] = await Promise.all([
-          teamService.getRosters(COMPLETOS_GAMING_TEAM.id),
-          teamService.getMembers(COMPLETOS_GAMING_TEAM.id),
+          teamService.getRosters(NAJLEPSZYS_TEAM.id),
+          teamService.getMembers(NAJLEPSZYS_TEAM.id),
         ]);
         setRosters(rosterList);
         setAllMembers(memberList);

@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -50,6 +50,15 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
   const now = new Date();
   const isCurrentRealMonth = now.getFullYear() === year && now.getMonth() + 1 === month;
   const currentRealDay = now.getDate();
+
+  // Mobile selected day state
+  const [mobileDay, setMobileDay] = useState<number>(() => (isCurrentRealMonth ? currentRealDay : 1));
+
+  useEffect(() => {
+    setMobileDay(isCurrentRealMonth ? currentRealDay : 1);
+  }, [yearMonth, isCurrentRealMonth, currentRealDay]);
+
+  const safeMobileDay = Math.min(Math.max(1, mobileDay), daysInMonth);
 
   // Spanish month names
   const monthNames = [
@@ -106,15 +115,15 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
     totalPossibleChecks > 0 ? Math.round((totalChecked / totalPossibleChecks) * 100) : 0;
 
   return (
-    <div className="bg-[#120E14] border border-[#24111D] rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5 flex flex-col">
+    <div className="bg-[#0D1410] border border-[#182D20] rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 shadow-2xl space-y-4 sm:space-y-5 flex flex-col">
       {/* Grid Top Bar */}
-      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-[#24111D]">
+      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-[#182D20]">
         {/* Left: User & Routine Info */}
         <div className="space-y-1">
           <div className="flex items-center space-x-2">
             <span className="text-sm font-black text-white flex items-center gap-1.5">
               <span>Registro de Check-in:</span>
-              <strong className="text-[#FF5C9E]">
+              <strong className="text-[#72FD00]">
                 {isSelfView ? 'Yo (Mis Registros)' : selectedUser?.displayName || 'Integrante'}
               </strong>
             </span>
@@ -124,7 +133,7 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
               </Badge>
             )}
             {!isSelfView && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-gray-400 bg-[#0A090C] px-2 py-0.5 rounded-md border border-[#8C124A]/60">
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-gray-400 bg-[#080B09] px-2 py-0.5 rounded-md border border-[#126B3F]/60">
                 <Lock className="w-3 h-3 text-amber-400" />
                 <span>Modo Lectura</span>
               </span>
@@ -141,8 +150,8 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
         <div className="flex flex-wrap items-center gap-3">
           {/* Routine Selector Dropdown (Entire container is interactive with seamless styling) */}
           {canAssignRoutine && routines.length > 0 ? (
-            <div className="relative group flex items-center bg-[#0A090C] hover:bg-[#18121B] border border-[#8C124A]/80 hover:border-[#FF5C9E] rounded-xl px-3.5 py-2 transition-all shadow-md cursor-pointer">
-              <Dumbbell className="w-4 h-4 text-[#FF5C9E] mr-2.5 shrink-0 pointer-events-none group-hover:scale-110 transition-transform" />
+            <div className="relative group flex items-center bg-[#080B09] hover:bg-[#121C16] border border-[#126B3F]/80 hover:border-[#72FD00] rounded-xl px-3.5 py-2 transition-all shadow-md cursor-pointer">
+              <Dumbbell className="w-4 h-4 text-[#72FD00] mr-2.5 shrink-0 pointer-events-none group-hover:scale-110 transition-transform" />
               <div className="flex flex-col pr-6 min-w-[170px] sm:min-w-[210px] pointer-events-none">
                 <span className="text-[9px] uppercase tracking-wider text-gray-400 font-bold leading-none mb-1">
                   Rutina del Mes (Coach / CEO)
@@ -151,7 +160,7 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
                   {activeRoutine?.title || routines[0]?.title || 'Seleccionar Rutina'}
                 </span>
               </div>
-              <ChevronDown className="w-4 h-4 text-[#FF5C9E] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none group-hover:translate-y-[-40%] transition-transform" />
+              <ChevronDown className="w-4 h-4 text-[#72FD00] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none group-hover:translate-y-[-40%] transition-transform" />
               <select
                 value={activeRoutine?.id || routines[0]?.id}
                 onChange={(e) => onAssignRoutineToUserMonth?.(e.target.value)}
@@ -159,15 +168,15 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
                 title="Cambiar rutina asignada al jugador"
               >
                 {routines.map((r) => (
-                  <option key={r.id} value={r.id} className="bg-[#120E14] text-white py-2">
+                  <option key={r.id} value={r.id} className="bg-[#0D1410] text-white py-2">
                     {r.title} ({r.exercises.length} ejercicios)
                   </option>
                 ))}
               </select>
             </div>
           ) : activeRoutine ? (
-            <div className="flex items-center space-x-2 bg-[#0A090C] border border-[#8C124A]/60 rounded-xl px-3.5 py-2">
-              <Dumbbell className="w-4 h-4 text-[#FF5C9E] shrink-0" />
+            <div className="flex items-center space-x-2 bg-[#080B09] border border-[#126B3F]/60 rounded-xl px-3.5 py-2">
+              <Dumbbell className="w-4 h-4 text-[#72FD00] shrink-0" />
               <div className="flex flex-col min-w-[140px] max-w-[220px]">
                 <span className="text-[9px] uppercase tracking-wider text-gray-400 font-bold leading-none mb-1">
                   Rutina Asignada
@@ -180,10 +189,10 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
           ) : null}
 
           {/* Month Selector */}
-          <div className="flex items-center space-x-1.5 bg-[#0A090C] border border-[#8C124A]/60 rounded-xl p-1.5">
+          <div className="flex items-center space-x-1.5 bg-[#080B09] border border-[#126B3F]/60 rounded-xl p-1.5">
             <button
               onClick={handlePrevMonth}
-              className="p-1.5 rounded-lg hover:bg-[#24111D] text-gray-300 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg hover:bg-[#182D20] text-gray-300 hover:text-white transition-colors cursor-pointer"
               title="Mes anterior"
             >
               <ChevronLeft className="w-4.5 h-4.5" />
@@ -195,7 +204,7 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
             </div>
             <button
               onClick={handleNextMonth}
-              className="p-1.5 rounded-lg hover:bg-[#24111D] text-gray-300 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg hover:bg-[#182D20] text-gray-300 hover:text-white transition-colors cursor-pointer"
               title="Mes siguiente"
             >
               <ChevronRight className="w-4.5 h-4.5" />
@@ -203,7 +212,7 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
           </div>
 
           {/* Quick Stats Pill */}
-          <div className="flex items-center space-x-2.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#8C124A]/40 to-[#24111D]/40 border border-[#E6196A]/40 text-xs sm:text-sm">
+          <div className="flex items-center space-x-2.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#126B3F]/40 to-[#182D20]/40 border border-[#12B35B]/40 text-xs sm:text-sm">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
             <div>
               <span className="text-[10px] text-gray-400 uppercase tracking-wider block font-bold">
@@ -220,14 +229,147 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
         </div>
       </div>
 
-      {/* Main Custom Excel Table Container */}
-      <div className="relative rounded-2xl border border-[#24111D] bg-[#0A090C] overflow-hidden shadow-inner flex flex-col">
+      {/* Mobile Daily Check-in View (replaces cramped Excel table on phones) */}
+      <div className="md:hidden space-y-3.5">
+        {/* Day Navigator Bar */}
+        <div className="bg-[#080B09] border border-[#182D20] rounded-2xl p-3 space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => setMobileDay((d) => Math.max(1, d - 1))}
+              disabled={safeMobileDay <= 1}
+              className="p-2 rounded-xl bg-[#0D1410] border border-[#182D20] text-gray-300 hover:text-white disabled:opacity-40"
+              aria-label="Día anterior"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <div className="text-center">
+              <div className="flex items-center justify-center gap-1.5">
+                <span className="text-sm font-black text-white">
+                  Día {safeMobileDay} de {currentMonthName}
+                </span>
+                {isCurrentRealMonth && safeMobileDay === currentRealDay && (
+                  <span className="text-[10px] font-black uppercase px-1.5 py-0.5 rounded bg-[#126B3F] text-[#72FD00]">
+                    Hoy
+                  </span>
+                )}
+              </div>
+              {activeRoutine && (
+                <p className="text-[11px] text-gray-400">
+                  {activeRoutine.exercises.filter((ex) => Boolean(monthCheckIn.checkIns[ex.id]?.[safeMobileDay])).length} /{' '}
+                  {activeRoutine.exercises.length} ejercicios completados
+                </p>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setMobileDay((d) => Math.min(daysInMonth, d + 1))}
+              disabled={safeMobileDay >= daysInMonth}
+              className="p-2 rounded-xl bg-[#0D1410] border border-[#182D20] text-gray-300 hover:text-white disabled:opacity-40"
+              aria-label="Día siguiente"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Horizontal Day Pills Strip */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+            {daysArray.map((d) => {
+              const isSelected = d === safeMobileDay;
+              const isToday = isCurrentRealMonth && d === currentRealDay;
+              const hasAnyCheck = activeRoutine?.exercises.some((ex) => Boolean(monthCheckIn.checkIns[ex.id]?.[d]));
+              return (
+                <button
+                  key={d}
+                  type="button"
+                  onClick={() => setMobileDay(d)}
+                  className={`min-w-[36px] h-9 rounded-xl text-xs font-mono font-bold flex flex-col items-center justify-center shrink-0 transition-all border ${
+                    isSelected
+                      ? 'bg-[#12B35B] text-white border-[#72FD00] shadow-md'
+                      : isToday
+                      ? 'bg-[#126B3F]/40 text-[#72FD00] border-[#12B35B]'
+                      : 'bg-[#0D1410] text-gray-400 border-[#182D20]'
+                  }`}
+                >
+                  <span>{d}</span>
+                  {hasAnyCheck && (
+                    <span className={`w-1.5 h-1.5 rounded-full mt-0.5 ${isSelected ? 'bg-white' : 'bg-[#72FD00]'}`} />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Grouped Exercises List for Selected Day */}
+        {!activeRoutine || Object.keys(groupedExercises).length === 0 ? (
+          <div className="p-8 text-center text-sm text-gray-500 italic bg-[#080B09] border border-[#182D20] rounded-2xl">
+            No hay ejercicios configurados en la rutina seleccionada.
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {Object.entries(groupedExercises).map(([category, exList]) => (
+              <div key={category} className="rounded-2xl border border-[#182D20] bg-[#080B09] overflow-hidden">
+                <div className="bg-gradient-to-r from-[#12633B] to-[#135333] py-2 px-3.5 border-b border-[#12B35B]/40 flex items-center space-x-2 text-xs font-black text-[#72FD00] uppercase tracking-wider">
+                  <span className="w-2 h-2 rounded-full bg-[#72FD00] shrink-0" />
+                  <span className="truncate">{category}</span>
+                </div>
+                <div className="divide-y divide-[#182D20]/60">
+                  {exList.map((ex) => {
+                    const isChecked = Boolean(monthCheckIn.checkIns[ex.id]?.[safeMobileDay]);
+                    return (
+                      <button
+                        key={ex.id}
+                        type="button"
+                        disabled={!isSelfView}
+                        onClick={() => {
+                          if (isSelfView) onToggleCheckIn(ex.id, safeMobileDay);
+                        }}
+                        className={`w-full p-3.5 flex items-center justify-between gap-3 text-left transition-colors ${
+                          isChecked ? 'bg-[#126B3F]/15' : 'bg-[#080B09]'
+                        } ${isSelfView ? 'active:bg-[#182D20]' : 'cursor-default'}`}
+                      >
+                        <div className="min-w-0 flex-1">
+                          <p className={`text-sm font-semibold leading-snug ${isChecked ? 'text-white' : 'text-gray-200'}`}>
+                            {ex.name}
+                          </p>
+                          {ex.target && (
+                            <span className="inline-block mt-1 text-[11px] text-[#72FD00] font-mono px-1.5 py-0.5 bg-[#121C16] rounded border border-[#126B3F]/40">
+                              {ex.target}
+                            </span>
+                          )}
+                        </div>
+                        <div
+                          className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-all ${
+                            isChecked
+                              ? 'bg-gradient-to-br from-[#72FD00] to-[#0FA357] text-black shadow-md font-black'
+                              : isSelfView
+                              ? 'bg-[#0D1410] border-2 border-[#126B3F]'
+                              : 'bg-[#0D1410]/50 border border-[#126B3F]/40'
+                          }`}
+                        >
+                          {isChecked && <Check className="w-4 h-4 stroke-[3]" />}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Main Custom Excel Table Container (Tablet / Desktop) */}
+      <div className="hidden md:flex relative rounded-2xl border border-[#182D20] bg-[#080B09] overflow-hidden shadow-inner flex-col">
         <div className="overflow-x-auto select-none no-scrollbar">
           <table className="w-full text-left border-collapse min-w-[1000px]">
             {/* Table Header: Day columns */}
             <thead>
-              <tr className="bg-[#18121B] border-b border-[#24111D] text-xs font-black text-gray-300 uppercase tracking-wider">
-                <th className="sticky left-0 z-20 bg-[#18121B] p-3.5 min-w-[260px] sm:min-w-[300px] border-r border-[#24111D] text-white">
+              <tr className="bg-[#121C16] border-b border-[#182D20] text-xs font-black text-gray-300 uppercase tracking-wider">
+                <th className="sticky left-0 z-20 bg-[#121C16] p-3.5 min-w-[260px] sm:min-w-[300px] border-r border-[#182D20] text-white">
                   EJERCICIOS / DÍAS
                 </th>
                 {daysArray.map((d) => {
@@ -235,9 +377,9 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
                   return (
                     <th
                       key={d}
-                      className={`py-2 px-1 text-center min-w-[38px] sm:min-w-[42px] font-mono border-r border-[#24111D]/60 transition-colors ${
+                      className={`py-2 px-1 text-center min-w-[38px] sm:min-w-[42px] font-mono border-r border-[#182D20]/60 transition-colors ${
                         isToday
-                          ? 'bg-[#8C124A] text-[#FF5C9E] font-black ring-1 ring-[#FF5C9E]/50'
+                          ? 'bg-[#126B3F] text-[#72FD00] font-black ring-1 ring-[#72FD00]/50'
                           : 'text-gray-400 hover:text-white'
                       }`}
                     >
@@ -263,11 +405,11 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
                 Object.entries(groupedExercises).map(([category, exList]) => (
                   <React.Fragment key={category}>
                     {/* Category Header Row (Sticky Left Title + Spanned Row Background) */}
-                    <tr className="border-y border-[#E6196A]/40">
+                    <tr className="border-y border-[#12B35B]/40">
                       {/* Sticky Left Column Category Title */}
-                      <td className="sticky left-0 z-10 bg-gradient-to-r from-[#730F3E] to-[#581032] py-2 px-4 border-r border-[#E6196A]/40 text-xs font-black text-[#FF5C9E] uppercase tracking-wider shadow-md">
+                      <td className="sticky left-0 z-10 bg-gradient-to-r from-[#12633B] to-[#135333] py-2 px-4 border-r border-[#12B35B]/40 text-xs font-black text-[#72FD00] uppercase tracking-wider shadow-md">
                         <div className="flex items-center space-x-2">
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5C9E] shadow-sm shadow-[#FF5C9E]/50 shrink-0" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#72FD00] shadow-sm shadow-[#72FD00]/50 shrink-0" />
                           <span className="truncate">{category}</span>
                         </div>
                       </td>
@@ -275,7 +417,7 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
                       {/* Spanning background across all day columns */}
                       <td
                         colSpan={daysInMonth}
-                        className="bg-gradient-to-r from-[#581032] to-[#201122] border-b border-[#E6196A]/20"
+                        className="bg-gradient-to-r from-[#135333] to-[#17271D] border-b border-[#12B35B]/20"
                       />
                     </tr>
 
@@ -283,16 +425,16 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
                     {exList.map((ex, exIdx) => (
                       <tr
                         key={ex.id}
-                        className={`border-b border-[#24111D]/40 hover:bg-[#18121B]/80 transition-colors ${
-                          exIdx % 2 === 0 ? 'bg-[#0A090C]' : 'bg-[#120E14]/60'
+                        className={`border-b border-[#182D20]/40 hover:bg-[#121C16]/80 transition-colors ${
+                          exIdx % 2 === 0 ? 'bg-[#080B09]' : 'bg-[#0D1410]/60'
                         }`}
                       >
                         {/* Exercise Name (Sticky Left Column) */}
-                        <td className="sticky left-0 z-10 bg-[#110D13] p-3 px-4 border-r border-[#24111D] text-xs sm:text-sm font-semibold text-gray-200">
+                        <td className="sticky left-0 z-10 bg-[#0C120E] p-3 px-4 border-r border-[#182D20] text-xs sm:text-sm font-semibold text-gray-200">
                           <div className="flex items-center justify-between gap-1.5">
                             <span className="truncate">{ex.name}</span>
                             {ex.target && (
-                              <span className="text-xs text-[#FF5C9E] font-mono shrink-0 px-1.5 py-0.5 bg-[#18121B] rounded border border-[#8C124A]/40">
+                              <span className="text-xs text-[#72FD00] font-mono shrink-0 px-1.5 py-0.5 bg-[#121C16] rounded border border-[#126B3F]/40">
                                 {ex.target}
                               </span>
                             )}
@@ -312,11 +454,11 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
                                   onToggleCheckIn(ex.id, day);
                                 }
                               }}
-                              className={`p-1 text-center border-r border-[#24111D]/40 transition-all ${
+                              className={`p-1 text-center border-r border-[#182D20]/40 transition-all ${
                                 isSelfView
-                                  ? 'cursor-pointer hover:bg-[#8C124A]/50'
+                                  ? 'cursor-pointer hover:bg-[#126B3F]/50'
                                   : 'cursor-default'
-                              } ${isToday ? 'bg-[#8C124A]/20' : ''}`}
+                              } ${isToday ? 'bg-[#126B3F]/20' : ''}`}
                               title={
                                 isSelfView
                                   ? `Día ${day}: ${ex.name} (${isChecked ? 'Completado' : 'Pendiente'}) - Clic para marcar/desmarcar`
@@ -326,10 +468,10 @@ export const RoutineCheckInGrid: React.FC<RoutineCheckInGridProps> = ({
                               <div
                                 className={`w-6 h-6 mx-auto rounded-lg flex items-center justify-center transition-all ${
                                   isChecked
-                                    ? 'bg-gradient-to-br from-[#FF5C9E] to-[#D11560] text-black shadow-md shadow-[#FF5C9E]/20 font-black scale-105'
+                                    ? 'bg-gradient-to-br from-[#72FD00] to-[#0FA357] text-black shadow-md shadow-[#72FD00]/20 font-black scale-105'
                                     : isSelfView
-                                    ? 'bg-[#120E14] border border-[#8C124A]/80 hover:border-[#FF5C9E]'
-                                    : 'bg-[#120E14]/50 border border-[#8C124A]/40'
+                                    ? 'bg-[#0D1410] border border-[#126B3F]/80 hover:border-[#72FD00]'
+                                    : 'bg-[#0D1410]/50 border border-[#126B3F]/40'
                                 }`}
                               >
                                 {isChecked && <Check className="w-4 h-4 stroke-[3]" />}

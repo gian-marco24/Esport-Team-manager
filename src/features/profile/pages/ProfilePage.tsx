@@ -21,7 +21,7 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import { useAuthContext } from '../../../app/providers/AuthProvider';
-import { COMPLETOS_GAMING_TEAM } from '../../teams/config/currentTeam.config';
+import { NAJLEPSZYS_TEAM } from '../../teams/config/currentTeam.config';
 import { teamService } from '../../teams/services/teamService';
 import { matchService } from '../../scrims-tournaments/services/matchService';
 import type { Roster, TeamMember, TeamRole } from '../../teams/types';
@@ -94,8 +94,8 @@ export const ProfilePage: React.FC = () => {
       setLoading(true);
       try {
         const [rosters, members, matchesData, agentList, mapList] = await Promise.all([
-          teamService.getRosters(COMPLETOS_GAMING_TEAM.id),
-          teamService.getMembers(COMPLETOS_GAMING_TEAM.id),
+          teamService.getRosters(NAJLEPSZYS_TEAM.id),
+          teamService.getMembers(NAJLEPSZYS_TEAM.id),
           matchService.getMatches(),
           valorantApiService.getAgents(),
           valorantApiService.getMaps(),
@@ -491,21 +491,21 @@ export const ProfilePage: React.FC = () => {
       )}
 
       {/* 1. HEADER HERO BANNER */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-[#1E1120] via-[#24111D] to-[#120E14] border border-[#8C124A]/60 rounded-2xl p-6 sm:p-8 shadow-xl">
+      <div className="relative overflow-hidden bg-gradient-to-r from-[#16241B] via-[#182D20] to-[#0D1410] border border-[#126B3F]/60 rounded-2xl p-6 sm:p-8 shadow-xl">
         <div className="absolute right-0 top-0 translate-x-12 -translate-y-6 opacity-10 pointer-events-none">
-          <Sparkles className="w-80 h-80 text-[#FF5C9E]" />
+          <Sparkles className="w-80 h-80 text-[#72FD00]" />
         </div>
 
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-center space-x-4 sm:space-x-6">
             {/* User Avatar */}
             <div className="relative">
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-[#E6196A] via-[#8C124A] to-[#24111D] p-1 shadow-lg shadow-[#E6196A]/30 flex items-center justify-center">
-                <div className="w-full h-full rounded-xl bg-[#120E14]/80 flex items-center justify-center text-3xl sm:text-4xl font-black text-white border border-[#FF5C9E]/40">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-[#12B35B] via-[#126B3F] to-[#182D20] p-1 shadow-lg shadow-[#12B35B]/30 flex items-center justify-center">
+                <div className="w-full h-full rounded-xl bg-[#0D1410]/80 flex items-center justify-center text-3xl sm:text-4xl font-black text-white border border-[#72FD00]/40">
                   {user?.displayName?.charAt(0).toUpperCase() || 'U'}
                 </div>
               </div>
-              <div className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-emerald-500 border-2 border-[#120E14] flex items-center justify-center shadow" title="Activo">
+              <div className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-emerald-500 border-2 border-[#0D1410] flex items-center justify-center shadow" title="Activo">
                 <CheckCircle2 className="w-4 h-4 text-black stroke-[3]" />
               </div>
             </div>
@@ -521,7 +521,7 @@ export const ProfilePage: React.FC = () => {
                     className={`text-sm sm:text-base font-extrabold px-3 py-1 rounded-lg border font-mono ${
                       isMissingGameTag
                         ? 'bg-amber-950/60 text-amber-300 border-amber-500/50'
-                        : 'bg-[#24111D] text-[#FF5C9E] border-[#E6196A]/40'
+                        : 'bg-[#182D20] text-[#72FD00] border-[#12B35B]/40'
                     }`}
                     title={isMissingGameTag ? 'Tag temporal generado automáticamente' : 'Tag oficial de juego'}
                   >
@@ -535,16 +535,16 @@ export const ProfilePage: React.FC = () => {
                   variant="ghost"
                   size="sm"
                   onClick={() => setIsEditNickModalOpen(true)}
-                  leftIcon={<Edit3 className="w-4 h-4 text-[#FF5C9E]" />}
-                  className="bg-[#24111D]/80 hover:bg-[#8C124A]/80 border border-[#E6196A]/40 text-xs sm:text-sm text-white px-3 py-1.5 ml-1"
+                  leftIcon={<Edit3 className="w-4 h-4 text-[#72FD00]" />}
+                  className="bg-[#182D20]/80 hover:bg-[#126B3F]/80 border border-[#12B35B]/40 text-xs sm:text-sm text-white px-3 py-1.5 ml-1"
                 >
                   Cambiar Nick
                 </Button>
               </div>
 
               <p className="text-sm text-gray-300 flex items-center gap-2">
-                <Shield className="w-4 h-4 text-[#FF5C9E]" />
-                <span className="font-semibold text-white">{COMPLETOS_GAMING_TEAM.name}</span>
+                <Shield className="w-4 h-4 text-[#72FD00]" />
+                <span className="font-semibold text-white">{NAJLEPSZYS_TEAM.name}</span>
                 <span className="text-gray-500">•</span>
                 <span className="text-gray-300">
                   {memberData?.globalSubrole || user?.globalSubrole || user?.position || (activeRole === 'CEO' ? 'CEO / Propietario' : `${activeRole} del equipo`)}
@@ -553,18 +553,18 @@ export const ProfilePage: React.FC = () => {
 
               <div className="flex flex-wrap items-center gap-4 pt-1 text-xs sm:text-sm text-gray-400">
                 <span className="flex items-center gap-1.5">
-                  <Mail className="w-4 h-4 text-[#E6196A]" />
+                  <Mail className="w-4 h-4 text-[#12B35B]" />
                   {user?.email}
                 </span>
                 {(memberData?.country || user?.country) && (
                   <span className="flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-[#FF5C9E]" />
+                    <MapPin className="w-4 h-4 text-[#72FD00]" />
                     {memberData?.country || user?.country}
                   </span>
                 )}
                 {age !== null && (
                   <span className="flex items-center gap-1.5 text-gray-300">
-                    <Calendar className="w-4 h-4 text-[#E6196A]" />
+                    <Calendar className="w-4 h-4 text-[#12B35B]" />
                     {age} años
                   </span>
                 )}
@@ -573,8 +573,8 @@ export const ProfilePage: React.FC = () => {
           </div>
 
           {/* Quick Team Status Tag */}
-          <div className="hidden lg:flex flex-col items-end justify-center bg-[#120E14]/70 border border-[#E6196A]/30 rounded-xl px-5 py-3 text-right space-y-1">
-            <span className="text-xs uppercase font-bold text-[#FF5C9E] tracking-wider">Estado en el Club</span>
+          <div className="hidden lg:flex flex-col items-end justify-center bg-[#0D1410]/70 border border-[#12B35B]/30 rounded-xl px-5 py-3 text-right space-y-1">
+            <span className="text-xs uppercase font-bold text-[#72FD00] tracking-wider">Estado en el Club</span>
             <span className="text-sm font-semibold text-white flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
               Miembro Activo
@@ -591,15 +591,15 @@ export const ProfilePage: React.FC = () => {
         {/* DATOS CARGADOS */}
         <div className="lg:col-span-5 space-y-4">
           <Card glow="purple" className="p-5 sm:p-6 space-y-5 h-full flex flex-col justify-between">
-            <CardHeader className="p-0 border-b border-[#24111D] pb-3.5 flex items-center justify-between">
+            <CardHeader className="p-0 border-b border-[#182D20] pb-3.5 flex items-center justify-between">
               <CardTitle className="text-base sm:text-lg font-bold text-white flex items-center gap-2.5">
-                <UserIcon className="w-5 h-5 text-[#E6196A]" />
+                <UserIcon className="w-5 h-5 text-[#12B35B]" />
                 <span>Datos del Perfil</span>
               </CardTitle>
               <div className="flex items-center space-x-2">
                 <button
                   onClick={() => setIsEditNickModalOpen(true)}
-                  className="text-xs sm:text-sm text-[#FF5C9E] hover:text-[#FF85B8] flex items-center gap-1.5 font-semibold transition-colors"
+                  className="text-xs sm:text-sm text-[#72FD00] hover:text-[#A6FF5E] flex items-center gap-1.5 font-semibold transition-colors"
                 >
                   <Edit3 className="w-4 h-4" />
                   <span>Editar Nick</span>
@@ -609,12 +609,12 @@ export const ProfilePage: React.FC = () => {
             </CardHeader>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm flex-1">
-              <div className="p-3.5 sm:p-4 bg-[#18121B]/70 border border-[#8C124A]/30 rounded-xl space-y-1 relative group">
+              <div className="p-3.5 sm:p-4 bg-[#121C16]/70 border border-[#126B3F]/30 rounded-xl space-y-1 relative group">
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-gray-400 uppercase font-semibold block">Nickname & Tag</span>
                   <button
                     onClick={() => setIsEditNickModalOpen(true)}
-                    className="text-gray-400 hover:text-[#FF5C9E] transition-colors p-0.5"
+                    className="text-gray-400 hover:text-[#72FD00] transition-colors p-0.5"
                     title="Editar Nickname"
                   >
                     <Edit3 className="w-4 h-4" />
@@ -623,27 +623,27 @@ export const ProfilePage: React.FC = () => {
                 <p className="font-bold text-white text-base truncate">
                   {user?.displayName}{' '}
                   {(memberData?.gameTag || user?.gameTag) && (
-                    <span className="text-[#FF5C9E] text-sm font-mono">{memberData?.gameTag || user?.gameTag}</span>
+                    <span className="text-[#72FD00] text-sm font-mono">{memberData?.gameTag || user?.gameTag}</span>
                   )}
                 </p>
               </div>
 
-              <div className="p-3.5 sm:p-4 bg-[#18121B]/70 border border-[#8C124A]/30 rounded-xl space-y-1">
+              <div className="p-3.5 sm:p-4 bg-[#121C16]/70 border border-[#126B3F]/30 rounded-xl space-y-1">
                 <span className="text-xs text-gray-400 uppercase font-semibold block">Rol Principal</span>
-                <p className="font-bold text-[#FF5C9E] text-base truncate">{activeRole}</p>
+                <p className="font-bold text-[#72FD00] text-base truncate">{activeRole}</p>
               </div>
 
-              <div className="p-3.5 sm:p-4 bg-[#18121B]/70 border border-[#8C124A]/30 rounded-xl space-y-1 sm:col-span-2">
+              <div className="p-3.5 sm:p-4 bg-[#121C16]/70 border border-[#126B3F]/30 rounded-xl space-y-1 sm:col-span-2">
                 <span className="text-xs text-gray-400 uppercase font-semibold block">Correo Electrónico</span>
                 <p className="font-medium text-gray-200 text-sm sm:text-base truncate">{user?.email}</p>
               </div>
 
-              <div className="p-3.5 sm:p-4 bg-[#18121B]/70 border border-[#8C124A]/30 rounded-xl space-y-1">
+              <div className="p-3.5 sm:p-4 bg-[#121C16]/70 border border-[#126B3F]/30 rounded-xl space-y-1">
                 <span className="text-xs text-gray-400 uppercase font-semibold block">País de Residencia</span>
                 <p className="font-semibold text-gray-200 text-sm sm:text-base truncate">{memberData?.country || user?.country || 'No especificado'}</p>
               </div>
 
-              <div className="p-3.5 sm:p-4 bg-[#18121B]/70 border border-[#8C124A]/30 rounded-xl space-y-1">
+              <div className="p-3.5 sm:p-4 bg-[#121C16]/70 border border-[#126B3F]/30 rounded-xl space-y-1">
                 <span className="text-xs text-gray-400 uppercase font-semibold block">Nacimiento / Edad</span>
                 <p className="font-semibold text-gray-200 text-sm sm:text-base truncate">
                   {birthDateValue ? (
@@ -656,7 +656,7 @@ export const ProfilePage: React.FC = () => {
                 </p>
               </div>
 
-              <div className="p-3.5 sm:p-4 bg-[#18121B]/70 border border-[#8C124A]/30 rounded-xl space-y-1 sm:col-span-2">
+              <div className="p-3.5 sm:p-4 bg-[#121C16]/70 border border-[#126B3F]/30 rounded-xl space-y-1 sm:col-span-2">
                 <span className="text-xs text-gray-400 uppercase font-semibold block">Función / Posición en Equipo</span>
                 <p className="font-semibold text-white text-sm sm:text-base truncate">
                   {memberData?.globalSubrole || user?.globalSubrole || user?.position || 'Miembro Oficial'}
@@ -669,9 +669,9 @@ export const ProfilePage: React.FC = () => {
         {/* ROSTER Y ROLES EN EL EQUIPO */}
         <div className="lg:col-span-7 space-y-4">
           <Card glow="gold" className="p-5 sm:p-6 space-y-5 h-full flex flex-col">
-            <CardHeader className="p-0 border-b border-[#24111D] pb-3.5 flex items-center justify-between">
+            <CardHeader className="p-0 border-b border-[#182D20] pb-3.5 flex items-center justify-between">
               <CardTitle className="text-base sm:text-lg font-bold text-white flex items-center gap-2.5">
-                <Layers className="w-5 h-5 text-[#FF5C9E]" />
+                <Layers className="w-5 h-5 text-[#72FD00]" />
                 <span>Rosters & Alineaciones en el Equipo</span>
               </CardTitle>
               <span className="text-xs text-gray-400 font-semibold">
@@ -685,14 +685,14 @@ export const ProfilePage: React.FC = () => {
                   {assignedRostersWithRoles.map((item, idx) => (
                     <div
                       key={item.rosterId || idx}
-                      className="p-4 bg-[#18121B]/80 border border-[#8C124A]/40 rounded-xl flex items-center justify-between gap-4 hover:border-[#E6196A]/60 transition-colors"
+                      className="p-4 bg-[#121C16]/80 border border-[#126B3F]/40 rounded-xl flex items-center justify-between gap-4 hover:border-[#12B35B]/60 transition-colors"
                     >
                       <div className="flex items-center space-x-3.5 min-w-0">
-                        <div className="w-12 h-12 rounded-xl bg-[#8C124A]/40 border border-[#E6196A]/40 flex items-center justify-center text-[#FF5C9E] shrink-0 font-bold text-sm">
+                        <div className="w-12 h-12 rounded-xl bg-[#126B3F]/40 border border-[#12B35B]/40 flex items-center justify-center text-[#72FD00] shrink-0 font-bold text-sm">
                           {item.roster?.logoUrl ? (
                             <img src={item.roster.logoUrl} alt={item.roster.name} className="w-full h-full object-contain rounded-lg p-1" />
                           ) : (
-                            <Gamepad2 className="w-6 h-6 text-[#E6196A]" />
+                            <Gamepad2 className="w-6 h-6 text-[#12B35B]" />
                           )}
                         </div>
                         <div className="min-w-0">
@@ -721,21 +721,21 @@ export const ProfilePage: React.FC = () => {
                   ))}
                 </div>
               ) : (
-                <div className="p-8 bg-[#18121B]/40 border border-dashed border-[#8C124A]/50 rounded-xl text-center space-y-2.5 my-auto">
-                  <div className="w-12 h-12 rounded-full bg-[#24111D] flex items-center justify-center mx-auto text-gray-400">
+                <div className="p-8 bg-[#121C16]/40 border border-dashed border-[#126B3F]/50 rounded-xl text-center space-y-2.5 my-auto">
+                  <div className="w-12 h-12 rounded-full bg-[#182D20] flex items-center justify-center mx-auto text-gray-400">
                     <Gamepad2 className="w-6 h-6" />
                   </div>
                   <p className="text-sm font-bold text-white">Plantilla General del Club</p>
                   <p className="text-xs text-gray-400 max-w-sm mx-auto">
-                    Formas parte de la organización COMPLETOS GAMING con acceso a las actividades y seguimiento competitivo.
+                    Formas parte de la organización NAJLEPSZYS con acceso a las actividades y seguimiento competitivo.
                   </p>
                 </div>
               )}
 
               {/* Roster footer note */}
-              <div className="pt-3.5 border-t border-[#24111D]/60 flex items-center justify-between text-xs text-gray-400 mt-3">
-                <span>Equipo Oficial: <strong className="text-white">{COMPLETOS_GAMING_TEAM.name}</strong></span>
-                <span>Tag: <strong className="text-[#FF5C9E]">{COMPLETOS_GAMING_TEAM.tag}</strong></span>
+              <div className="pt-3.5 border-t border-[#182D20]/60 flex items-center justify-between text-xs text-gray-400 mt-3">
+                <span>Equipo Oficial: <strong className="text-white">{NAJLEPSZYS_TEAM.name}</strong></span>
+                <span>Tag: <strong className="text-[#72FD00]">{NAJLEPSZYS_TEAM.tag}</strong></span>
               </div>
             </div>
           </Card>
@@ -744,10 +744,10 @@ export const ProfilePage: React.FC = () => {
 
       {/* 3. DETAILED STATS SECTION (GLOBAL KPIS) */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between border-b border-[#24111D] pb-3">
+        <div className="flex items-center justify-between border-b border-[#182D20] pb-3">
           <div className="space-y-1">
             <h2 className="text-lg sm:text-xl font-black text-white tracking-wide flex items-center gap-2.5">
-              <Activity className="w-5 h-5 text-[#E6196A]" />
+              <Activity className="w-5 h-5 text-[#12B35B]" />
               <span>Estadísticas Detalladas de Rendimiento</span>
             </h2>
             <p className="text-xs sm:text-sm text-gray-400">
@@ -762,28 +762,28 @@ export const ProfilePage: React.FC = () => {
         {/* Top KPI Cards Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {/* KDA Card */}
-          <Card glow="purple" className="p-4 sm:p-5 text-center space-y-1.5 bg-[#18121B]/90">
-            <div className="w-10 h-10 rounded-xl bg-[#8C124A]/50 flex items-center justify-center text-[#E6196A] mx-auto mb-2">
+          <Card glow="purple" className="p-4 sm:p-5 text-center space-y-1.5 bg-[#121C16]/90">
+            <div className="w-10 h-10 rounded-xl bg-[#126B3F]/50 flex items-center justify-center text-[#12B35B] mx-auto mb-2">
               <Crosshair className="w-5 h-5" />
             </div>
             <p className="text-xs text-gray-400 uppercase font-semibold">KDA Ratio</p>
             <p className="text-2xl sm:text-3xl font-black text-white">{detailedUserStats.kdaRatio.toFixed(2)}</p>
-            <p className="text-xs text-[#E6196A] font-semibold">{detailedUserStats.formattedKda}</p>
+            <p className="text-xs text-[#12B35B] font-semibold">{detailedUserStats.formattedKda}</p>
           </Card>
 
           {/* K/D/A Average Card */}
-          <Card glow="gold" className="p-4 sm:p-5 text-center space-y-1.5 bg-[#18121B]/90">
-            <div className="w-10 h-10 rounded-xl bg-[#B81458]/30 flex items-center justify-center text-[#FF5C9E] mx-auto mb-2">
+          <Card glow="gold" className="p-4 sm:p-5 text-center space-y-1.5 bg-[#121C16]/90">
+            <div className="w-10 h-10 rounded-xl bg-[#0E8F4E]/30 flex items-center justify-center text-[#72FD00] mx-auto mb-2">
               <Sparkles className="w-5 h-5" />
             </div>
             <p className="text-xs text-gray-400 uppercase font-semibold">K / D / A Prom.</p>
-            <p className="text-base sm:text-lg font-black text-[#FF5C9E] font-mono">{detailedUserStats.formattedKda}</p>
-            <p className="text-[11px] text-[#FF5C9E] font-medium">Bajas / Muertes / Asist.</p>
+            <p className="text-base sm:text-lg font-black text-[#72FD00] font-mono">{detailedUserStats.formattedKda}</p>
+            <p className="text-[11px] text-[#72FD00] font-medium">Bajas / Muertes / Asist.</p>
           </Card>
 
           {/* Winrate Card */}
-          <Card glow="purple" className="p-4 sm:p-5 text-center space-y-1.5 bg-[#18121B]/90">
-            <div className="w-10 h-10 rounded-xl bg-[#8C124A]/50 flex items-center justify-center text-[#E6196A] mx-auto mb-2">
+          <Card glow="purple" className="p-4 sm:p-5 text-center space-y-1.5 bg-[#121C16]/90">
+            <div className="w-10 h-10 rounded-xl bg-[#126B3F]/50 flex items-center justify-center text-[#12B35B] mx-auto mb-2">
               <Flame className="w-5 h-5" />
             </div>
             <p className="text-xs text-gray-400 uppercase font-semibold">Winrate</p>
@@ -794,8 +794,8 @@ export const ProfilePage: React.FC = () => {
           </Card>
 
           {/* Matches Played */}
-          <Card glow="purple" className="p-4 sm:p-5 text-center space-y-1.5 bg-[#18121B]/90">
-            <div className="w-10 h-10 rounded-xl bg-[#8C124A]/50 flex items-center justify-center text-[#E6196A] mx-auto mb-2">
+          <Card glow="purple" className="p-4 sm:p-5 text-center space-y-1.5 bg-[#121C16]/90">
+            <div className="w-10 h-10 rounded-xl bg-[#126B3F]/50 flex items-center justify-center text-[#12B35B] mx-auto mb-2">
               <Swords className="w-5 h-5" />
             </div>
             <p className="text-xs text-gray-400 uppercase font-semibold">Mapas</p>
@@ -804,25 +804,25 @@ export const ProfilePage: React.FC = () => {
           </Card>
 
           {/* First Bloods / FK */}
-          <Card glow="gold" className="p-4 sm:p-5 text-center space-y-1.5 bg-[#18121B]/90">
-            <div className="w-10 h-10 rounded-xl bg-[#B81458]/30 flex items-center justify-center text-[#FF5C9E] mx-auto mb-2">
+          <Card glow="gold" className="p-4 sm:p-5 text-center space-y-1.5 bg-[#121C16]/90">
+            <div className="w-10 h-10 rounded-xl bg-[#0E8F4E]/30 flex items-center justify-center text-[#72FD00] mx-auto mb-2">
               <Target className="w-5 h-5" />
             </div>
             <p className="text-xs text-gray-400 uppercase font-semibold">1st Kills (FK)</p>
-            <p className="text-2xl sm:text-3xl font-black text-[#FF5C9E]">{detailedUserStats.totalFirstKills}</p>
+            <p className="text-2xl sm:text-3xl font-black text-[#72FD00]">{detailedUserStats.totalFirstKills}</p>
             <p className="text-xs text-gray-400 font-medium">
               {detailedUserStats.avgFirstKills} por mapa
             </p>
           </Card>
 
           {/* Total Kills */}
-          <Card glow="purple" className="p-4 sm:p-5 text-center space-y-1.5 bg-[#18121B]/90">
-            <div className="w-10 h-10 rounded-xl bg-[#8C124A]/50 flex items-center justify-center text-[#E6196A] mx-auto mb-2">
+          <Card glow="purple" className="p-4 sm:p-5 text-center space-y-1.5 bg-[#121C16]/90">
+            <div className="w-10 h-10 rounded-xl bg-[#126B3F]/50 flex items-center justify-center text-[#12B35B] mx-auto mb-2">
               <Award className="w-5 h-5" />
             </div>
             <p className="text-xs text-gray-400 uppercase font-semibold">Bajas Totales</p>
             <p className="text-2xl sm:text-3xl font-black text-white">{detailedUserStats.totalKills}</p>
-            <p className="text-xs text-pink-300 font-medium">{detailedUserStats.totalDeaths} muertes</p>
+            <p className="text-xs text-lime-300 font-medium">{detailedUserStats.totalDeaths} muertes</p>
           </Card>
         </div>
 
@@ -830,9 +830,9 @@ export const ProfilePage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
           {/* Most Played Agents */}
           <Card glow="purple" className="p-5 sm:p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#24111D] pb-3">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#FF5C9E] flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#E6196A]" />
+            <div className="flex items-center justify-between border-b border-[#182D20] pb-3">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-[#72FD00] flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-[#12B35B]" />
                 <span>Agentes Más Jugados ({detailedUserStats.agentList.length})</span>
               </h3>
             </div>
@@ -842,17 +842,17 @@ export const ProfilePage: React.FC = () => {
                 {detailedUserStats.agentList.map((ag, idx) => (
                   <div
                     key={idx}
-                    className="p-3.5 sm:p-4 bg-[#18121B]/80 border border-[#8C124A]/40 rounded-xl flex items-center justify-between hover:border-[#E6196A] transition-colors"
+                    className="p-3.5 sm:p-4 bg-[#121C16]/80 border border-[#126B3F]/40 rounded-xl flex items-center justify-between hover:border-[#12B35B] transition-colors"
                   >
                     <div className="flex items-center space-x-3.5 min-w-0">
                       {ag.agentIcon ? (
                         <img
                           src={ag.agentIcon}
                           alt={ag.agentName}
-                          className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#24111D] p-1 border border-[#E6196A]/40 object-contain shrink-0"
+                          className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#182D20] p-1 border border-[#12B35B]/40 object-contain shrink-0"
                         />
                       ) : (
-                        <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#24111D] flex items-center justify-center text-sm font-bold text-gray-400 shrink-0">
+                        <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#182D20] flex items-center justify-center text-sm font-bold text-gray-400 shrink-0">
                           {ag.agentName.slice(0, 2)}
                         </div>
                       )}
@@ -865,7 +865,7 @@ export const ProfilePage: React.FC = () => {
                     </div>
 
                     <div className="text-right shrink-0 space-y-1">
-                      <p className="text-sm sm:text-base font-black text-[#FF5C9E]">{ag.kdaRatio.toFixed(2)} KDA</p>
+                      <p className="text-sm sm:text-base font-black text-[#72FD00]">{ag.kdaRatio.toFixed(2)} KDA</p>
                       <span className="text-xs font-bold text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/30">
                         {ag.winRate}% WR
                       </span>
@@ -882,9 +882,9 @@ export const ProfilePage: React.FC = () => {
 
           {/* Performance by Map */}
           <Card glow="gold" className="p-5 sm:p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#24111D] pb-3">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#FF5C9E] flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#FF5C9E]" />
+            <div className="flex items-center justify-between border-b border-[#182D20] pb-3">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-[#72FD00] flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-[#72FD00]" />
                 <span>Rendimiento por Mapa ({detailedUserStats.mapList.length})</span>
               </h3>
             </div>
@@ -894,17 +894,17 @@ export const ProfilePage: React.FC = () => {
                 {detailedUserStats.mapList.map((mapItem, idx) => (
                   <div
                     key={idx}
-                    className="p-3.5 sm:p-4 bg-[#18121B]/80 border border-[#8C124A]/40 rounded-xl flex items-center justify-between hover:border-[#FF5C9E]/60 transition-colors relative overflow-hidden"
+                    className="p-3.5 sm:p-4 bg-[#121C16]/80 border border-[#126B3F]/40 rounded-xl flex items-center justify-between hover:border-[#72FD00]/60 transition-colors relative overflow-hidden"
                   >
                     <div className="flex items-center space-x-3.5 min-w-0 z-10">
                       {mapItem.displayIcon ? (
                         <img
                           src={mapItem.displayIcon}
                           alt={mapItem.mapName}
-                          className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#24111D] p-1 border border-[#FF5C9E]/40 object-contain shrink-0"
+                          className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#182D20] p-1 border border-[#72FD00]/40 object-contain shrink-0"
                         />
                       ) : (
-                        <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#24111D] flex items-center justify-center text-sm font-bold text-[#FF5C9E] shrink-0">
+                        <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#182D20] flex items-center justify-center text-sm font-bold text-[#72FD00] shrink-0">
                           <MapPin className="w-5 h-5" />
                         </div>
                       )}
@@ -918,7 +918,7 @@ export const ProfilePage: React.FC = () => {
 
                     <div className="text-right shrink-0 space-y-1 z-10">
                       <p className="text-sm sm:text-base font-black text-white">{mapItem.kdaRatio.toFixed(2)} KDA</p>
-                      <span className="text-xs font-bold text-[#FF5C9E] bg-[#24111D] px-2 py-0.5 rounded border border-[#FF5C9E]/30">
+                      <span className="text-xs font-bold text-[#72FD00] bg-[#182D20] px-2 py-0.5 rounded border border-[#72FD00]/30">
                         {mapItem.winRate}% WR
                       </span>
                     </div>
@@ -936,59 +936,59 @@ export const ProfilePage: React.FC = () => {
         {/* 5. RECENT MATCHES PARTICIPATION TABLE */}
         {detailedUserStats.participationList.length > 0 && (
           <Card glow="purple" className="p-5 sm:p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#24111D] pb-3">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#FF5C9E] flex items-center gap-2">
-                <Swords className="w-5 h-5 text-[#E6196A]" />
+            <div className="flex items-center justify-between border-b border-[#182D20] pb-3">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-[#72FD00] flex items-center gap-2">
+                <Swords className="w-5 h-5 text-[#12B35B]" />
                 <span>Últimos Mapas Disputados ({detailedUserStats.participationList.length})</span>
               </h3>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-[#24111D] bg-[#120E14]">
-              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+            <div className="overflow-x-auto rounded-xl border border-[#182D20] bg-[#0D1410]">
+              <table className="w-full min-w-[780px] text-left border-collapse text-xs sm:text-sm">
                 <thead>
-                  <tr className="bg-[#18121B] text-gray-400 uppercase text-[11px] sm:text-xs font-bold border-b border-[#24111D]">
-                    <th className="py-3.5 px-4">Fecha & Rival</th>
-                    <th className="py-3.5 px-4">Mapa</th>
-                    <th className="py-3.5 px-4">Agente</th>
-                    <th className="py-3.5 px-4 text-center">Score Partido</th>
-                    <th className="py-3.5 px-4 text-center">K / D / A</th>
-                    <th className="py-3.5 px-4 text-center">KDA / FK</th>
-                    <th className="py-3.5 px-4 text-center">Resultado</th>
+                  <tr className="bg-[#121C16] text-gray-400 uppercase text-[11px] sm:text-xs font-bold border-b border-[#182D20]">
+                    <th className="py-3.5 px-4 whitespace-nowrap">Fecha & Rival</th>
+                    <th className="py-3.5 px-4 whitespace-nowrap">Mapa</th>
+                    <th className="py-3.5 px-4 whitespace-nowrap">Agente</th>
+                    <th className="py-3.5 px-4 text-center whitespace-nowrap">Score Partido</th>
+                    <th className="py-3.5 px-4 text-center whitespace-nowrap">K / D / A</th>
+                    <th className="py-3.5 px-4 text-center whitespace-nowrap">KDA / FK</th>
+                    <th className="py-3.5 px-4 text-center whitespace-nowrap">Resultado</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#24111D]/60 text-gray-300">
+                <tbody className="divide-y divide-[#182D20]/60 text-gray-300">
                   {detailedUserStats.participationList.map((item, idx) => (
-                    <tr key={idx} className="hover:bg-[#211223]/60 transition-colors">
-                      <td className="py-3.5 px-4">
+                    <tr key={idx} className="hover:bg-[#17281E]/60 transition-colors">
+                      <td className="py-3.5 px-4 whitespace-nowrap">
                         <p className="font-bold text-white text-sm">{item.opponentName}</p>
                         <p className="text-xs text-gray-400">{item.date} • {item.type === 'tournament' ? 'Torneo' : item.type === 'tryout' ? 'Tryouts' : 'Scrim'}</p>
                       </td>
-                      <td className="py-3.5 px-4 font-semibold text-gray-200">{item.mapName}</td>
-                      <td className="py-3.5 px-4">
+                      <td className="py-3.5 px-4 font-semibold text-gray-200 whitespace-nowrap">{item.mapName}</td>
+                      <td className="py-3.5 px-4 whitespace-nowrap">
                         <div className="flex items-center space-x-2">
                           {item.agentIcon && (
                             <img
                               src={item.agentIcon}
                               alt={item.agent || 'Agente'}
-                              className="w-6 h-6 rounded-md bg-[#24111D] object-contain p-0.5 border border-[#E6196A]/40 shrink-0"
+                              className="w-6 h-6 rounded-md bg-[#182D20] object-contain p-0.5 border border-[#12B35B]/40 shrink-0"
                             />
                           )}
                           <span className="font-bold text-xs sm:text-sm text-white">{item.agent || 'N/A'}</span>
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 text-center font-extrabold text-sm sm:text-base text-[#FF5C9E]">{item.overallScore}</td>
-                      <td className="py-3.5 px-4 text-center font-mono font-bold text-white text-xs sm:text-sm">
+                      <td className="py-3.5 px-4 text-center font-extrabold text-sm sm:text-base text-[#72FD00] whitespace-nowrap">{item.overallScore}</td>
+                      <td className="py-3.5 px-4 text-center font-mono font-bold text-white text-xs sm:text-sm whitespace-nowrap">
                         {item.kills} / {item.deaths} / {item.assists}
                       </td>
-                      <td className="py-3.5 px-4 text-center">
+                      <td className="py-3.5 px-4 text-center whitespace-nowrap">
                         <span className="font-bold text-white">{item.kdaRatio.toFixed(2)}</span>
                         {item.firstKills > 0 && (
-                          <span className="text-amber-400 font-bold ml-1 text-xs">({item.firstKills} FK)</span>
+                          <span className="text-amber-400 font-bold ml-1.5 text-xs">({item.firstKills} FK)</span>
                         )}
                       </td>
-                      <td className="py-3.5 px-4 text-center">
+                      <td className="py-3.5 px-4 text-center whitespace-nowrap">
                         <span
-                          className={`text-xs font-black px-2.5 py-1 rounded uppercase ${
+                          className={`inline-block text-xs font-black px-2.5 py-1 rounded uppercase ${
                             item.outcome === 'win'
                               ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/40'
                               : item.outcome === 'loss'

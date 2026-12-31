@@ -29,7 +29,7 @@ export const ForgotPasswordForm: React.FC = () => {
           </div>
         )}
 
-        <div className="p-5 bg-[#120E14] border border-emerald-500/40 rounded-xl text-center space-y-3">
+        <div className="p-5 bg-[#0D1410] border border-emerald-500/40 rounded-xl text-center space-y-3">
           <div className="w-12 h-12 rounded-full bg-emerald-950/80 border border-emerald-500/50 flex items-center justify-center mx-auto text-emerald-400 shadow-lg shadow-emerald-500/15">
             <MailCheck className="w-6 h-6" />
           </div>
@@ -37,11 +37,11 @@ export const ForgotPasswordForm: React.FC = () => {
             <h3 className="text-base font-bold text-white">Enlace Enviado</h3>
             <p className="text-xs text-gray-300 leading-relaxed">
               Si existe una cuenta asociada a{' '}
-              <span className="text-[#FF5C9E] font-semibold break-all">{sentEmail}</span>, recibirás
+              <span className="text-[#72FD00] font-semibold break-all">{sentEmail}</span>, recibirás
               un correo con las instrucciones para restablecer tu contraseña.
             </p>
           </div>
-          <p className="text-[11px] text-gray-400 bg-[#181018] border border-[#8C124A]/40 rounded-lg p-2.5">
+          <p className="text-[11px] text-gray-400 bg-[#111B15] border border-[#126B3F]/40 rounded-lg p-2.5">
             Revisa tu bandeja de entrada y también la carpeta de{' '}
             <strong className="text-gray-200">Spam / Correo no deseado</strong>.
           </p>
@@ -62,7 +62,7 @@ export const ForgotPasswordForm: React.FC = () => {
 
           <Link
             to="/login"
-            className="w-full inline-flex items-center justify-center space-x-2 py-3 px-4 bg-[#E6196A] hover:bg-[#C8125B] text-white text-sm font-semibold rounded-xl shadow-lg shadow-[#E6196A]/25 transition-all"
+            className="w-full inline-flex items-center justify-center space-x-2 py-3 px-4 bg-[#12B35B] hover:bg-[#0D9952] text-white text-sm font-semibold rounded-xl shadow-lg shadow-[#12B35B]/25 transition-all"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Volver a Iniciar Sesión</span>
@@ -72,7 +72,7 @@ export const ForgotPasswordForm: React.FC = () => {
             <button
               type="button"
               onClick={resetView}
-              className="text-xs text-gray-400 hover:text-[#FF5C9E] hover:underline transition-colors cursor-pointer"
+              className="text-xs text-gray-400 hover:text-[#72FD00] hover:underline transition-colors cursor-pointer"
             >
               ¿Te equivocaste de correo? Probar con otro
             </button>
@@ -94,7 +94,7 @@ export const ForgotPasswordForm: React.FC = () => {
       <Input
         label="Correo Electrónico"
         type="email"
-        placeholder="jugador@completosgaming.gg"
+        placeholder="jugador@najlepszys.gg"
         leftIcon={<Mail className="w-4 h-4" />}
         error={errors.email?.message}
         autoFocus

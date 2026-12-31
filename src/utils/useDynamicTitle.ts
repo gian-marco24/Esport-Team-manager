@@ -2,24 +2,24 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const ROUTE_TITLES: Record<string, string> = {
-  '/': 'Completos Gaming - Official Team Portal',
-  '/login': 'Iniciar Sesión - Completos Gaming',
-  '/register': 'Registro Privado - Completos Gaming',
-  '/forgot-password': 'Restablecer Contraseña - Completos Gaming',
-  '/reset-password': 'Nueva Contraseña - Completos Gaming',
-  '/dashboard': 'Visión General - Completos Gaming',
-  '/dashboard/team': 'Plantilla & Roles - Completos Gaming',
-  '/dashboard/scrims': 'Scrims & Torneos - Completos Gaming',
-  '/dashboard/scrims/new': 'Nuevo Resultado - Completos Gaming',
-  '/dashboard/vods': 'VODs & Estudio - Completos Gaming',
-  '/dashboard/schedule': 'Calendario & Entrenos - Completos Gaming',
-  '/dashboard/calendar': 'Calendario & Entrenos - Completos Gaming',
-  '/dashboard/calendario': 'Calendario & Entrenos - Completos Gaming',
-  '/dashboard/routines': 'Check-in Rutina - Completos Gaming',
-  '/dashboard/profile': 'Mi Perfil - Completos Gaming',
-  '/dashboard/perfil': 'Mi Perfil - Completos Gaming',
-  '/dashboard/notes': 'Estrategias & Notas - Completos Gaming',
-  '/dashboard/stats': 'Estadísticas & Análisis - Completos Gaming',
+  '/': 'Najlepszys - Official Team Portal',
+  '/login': 'Iniciar Sesión - Najlepszys',
+  '/register': 'Registro Privado - Najlepszys',
+  '/forgot-password': 'Restablecer Contraseña - Najlepszys',
+  '/reset-password': 'Nueva Contraseña - Najlepszys',
+  '/dashboard': 'Visión General - Najlepszys',
+  '/dashboard/team': 'Plantilla & Roles - Najlepszys',
+  '/dashboard/scrims': 'Scrims & Torneos - Najlepszys',
+  '/dashboard/scrims/new': 'Nuevo Resultado - Najlepszys',
+  '/dashboard/vods': 'VODs & Estudio - Najlepszys',
+  '/dashboard/schedule': 'Calendario & Entrenos - Najlepszys',
+  '/dashboard/calendar': 'Calendario & Entrenos - Najlepszys',
+  '/dashboard/calendario': 'Calendario & Entrenos - Najlepszys',
+  '/dashboard/routines': 'Check-in Rutina - Najlepszys',
+  '/dashboard/profile': 'Mi Perfil - Najlepszys',
+  '/dashboard/perfil': 'Mi Perfil - Najlepszys',
+  '/dashboard/notes': 'Estrategias & Notas - Najlepszys',
+  '/dashboard/stats': 'Estadísticas & Análisis - Najlepszys',
 };
 
 export const useDynamicTitle = () => {
@@ -32,13 +32,13 @@ export const useDynamicTitle = () => {
 
     if (!title) {
       if (pathname.startsWith('/dashboard/scrims/edit/')) {
-        title = 'Editar Resultado - Completos Gaming';
+        title = 'Editar Resultado - Najlepszys';
       } else if (pathname.startsWith('/dashboard/vods/')) {
-        title = 'Detalle de VOD - Completos Gaming';
+        title = 'Detalle de VOD - Najlepszys';
       } else if (pathname.startsWith('/dashboard')) {
-        title = 'Dashboard - Completos Gaming';
+        title = 'Dashboard - Najlepszys';
       } else {
-        title = 'Completos Gaming - Official Team Portal';
+        title = 'Najlepszys - Official Team Portal';
       }
     }
 

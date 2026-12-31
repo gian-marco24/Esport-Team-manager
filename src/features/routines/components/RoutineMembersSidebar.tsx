@@ -153,7 +153,7 @@ export const RoutineMembersSidebar: React.FC<RoutineMembersSidebarProps> = ({
   const isSelfSelected = selectedUserId === 'self' || selectedUserId === user?.id;
 
   return (
-    <div className="bg-[#0A090C] border border-[#24111D] rounded-3xl p-4 flex flex-col space-y-3 h-full shadow-inner">
+    <div className="bg-[#080B09] border border-[#182D20] rounded-3xl p-4 flex flex-col space-y-3 h-full shadow-inner">
       {/* Search Input */}
       <div className="relative">
         <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -162,7 +162,7 @@ export const RoutineMembersSidebar: React.FC<RoutineMembersSidebarProps> = ({
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Buscar integrante..."
-          className="w-full bg-[#120E14] border border-[#24111D] rounded-xl pl-9 pr-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#E6196A]"
+          className="w-full bg-[#0D1410] border border-[#182D20] rounded-xl pl-9 pr-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#12B35B]"
         />
       </div>
 
@@ -173,16 +173,16 @@ export const RoutineMembersSidebar: React.FC<RoutineMembersSidebarProps> = ({
           onClick={() => onSelectUser('self')}
           className={`w-full p-3.5 rounded-2xl text-left flex items-center justify-between border transition-all cursor-pointer ${
             isSelfSelected
-              ? 'bg-gradient-to-r from-[#8C124A] to-[#24111D] border-[#FF5C9E] text-white shadow-lg shadow-[#E6196A]/25 ring-1 ring-[#FF5C9E]/50'
-              : 'bg-[#18121B] border-[#8C124A]/40 text-gray-200 hover:bg-[#24111D]'
+              ? 'bg-gradient-to-r from-[#126B3F] to-[#182D20] border-[#72FD00] text-white shadow-lg shadow-[#12B35B]/25 ring-1 ring-[#72FD00]/50'
+              : 'bg-[#121C16] border-[#126B3F]/40 text-gray-200 hover:bg-[#182D20]'
           }`}
         >
           <div className="flex items-center space-x-3 min-w-0">
             <div
               className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center font-black text-sm shrink-0 shadow ${
                 isSelfSelected
-                  ? 'bg-[#FF5C9E] text-black'
-                  : 'bg-gradient-to-br from-[#E6196A] to-[#FF5C9E] text-white'
+                  ? 'bg-[#72FD00] text-black'
+                  : 'bg-gradient-to-br from-[#12B35B] to-[#72FD00] text-white'
               }`}
             >
               <Sparkles className="w-4 h-4" />
@@ -190,7 +190,7 @@ export const RoutineMembersSidebar: React.FC<RoutineMembersSidebarProps> = ({
             <div className="min-w-0">
               <div className="flex items-center space-x-2">
                 <span className="text-sm font-black truncate text-white">Yo</span>
-                <span className="text-xs text-[#FF5C9E] font-bold">(Tú)</span>
+                <span className="text-xs text-[#72FD00] font-bold">(Tú)</span>
               </div>
               <span className="text-xs text-gray-400 block truncate">
                 Mi check-in y entrenamiento propio
@@ -199,7 +199,7 @@ export const RoutineMembersSidebar: React.FC<RoutineMembersSidebarProps> = ({
           </div>
 
           {isSelfSelected ? (
-            <span className="w-2.5 h-2.5 rounded-full bg-[#FF5C9E] animate-pulse shrink-0" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#72FD00] animate-pulse shrink-0" />
           ) : (
             <Badge variant="gold" className="text-xs px-2 py-0.5 font-bold shrink-0">
               Personal
@@ -227,11 +227,11 @@ export const RoutineMembersSidebar: React.FC<RoutineMembersSidebarProps> = ({
             return (
               <React.Fragment key={item.member.id}>
                 {showGroupHeader && !searchQuery && (
-                  <div className="pt-2.5 pb-1 px-1 text-xs font-bold text-[#FF5C9E] uppercase tracking-wider flex items-center space-x-1.5">
-                    {item.rank === 1 && <Crown className="w-3.5 h-3.5 text-[#FF5C9E]" />}
-                    {item.rank === 2 && <Shield className="w-3.5 h-3.5 text-[#FF5C9E]" />}
+                  <div className="pt-2.5 pb-1 px-1 text-xs font-bold text-[#72FD00] uppercase tracking-wider flex items-center space-x-1.5">
+                    {item.rank === 1 && <Crown className="w-3.5 h-3.5 text-[#72FD00]" />}
+                    {item.rank === 2 && <Shield className="w-3.5 h-3.5 text-[#72FD00]" />}
                     {item.rank === 4 && <UserCog className="w-3.5 h-3.5 text-blue-400" />}
-                    {item.rank === 5 && <UserCheck className="w-3.5 h-3.5 text-[#E6196A]" />}
+                    {item.rank === 5 && <UserCheck className="w-3.5 h-3.5 text-[#12B35B]" />}
                     {item.rank === 6 && <Video className="w-3.5 h-3.5 text-emerald-400" />}
                     <span>{item.categoryLabel}</span>
                   </div>
@@ -241,18 +241,18 @@ export const RoutineMembersSidebar: React.FC<RoutineMembersSidebarProps> = ({
                   onClick={() => onSelectUser(item.member.id)}
                   className={`w-full p-3 rounded-2xl text-left flex items-center justify-between border transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-gradient-to-r from-[#8C124A] to-[#24111D] border-[#FF5C9E] text-white shadow-md shadow-[#E6196A]/25 ring-1 ring-[#FF5C9E]/40'
-                      : 'bg-[#120E14]/70 border-[#24111D] text-gray-300 hover:bg-[#18121B] hover:border-[#8C124A]'
+                      ? 'bg-gradient-to-r from-[#126B3F] to-[#182D20] border-[#72FD00] text-white shadow-md shadow-[#12B35B]/25 ring-1 ring-[#72FD00]/40'
+                      : 'bg-[#0D1410]/70 border-[#182D20] text-gray-300 hover:bg-[#121C16] hover:border-[#126B3F]'
                   }`}
                 >
                   <div className="flex items-center space-x-3 min-w-0">
                     <div
                       className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 ${
                         isActive
-                          ? 'bg-[#FF5C9E] text-black'
+                          ? 'bg-[#72FD00] text-black'
                           : item.rank === 1
                           ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                          : 'bg-gradient-to-br from-[#E6196A] to-[#8C124A] text-white'
+                          : 'bg-gradient-to-br from-[#12B35B] to-[#126B3F] text-white'
                       }`}
                     >
                       {item.member.displayName.charAt(0).toUpperCase()}
@@ -273,7 +273,7 @@ export const RoutineMembersSidebar: React.FC<RoutineMembersSidebarProps> = ({
                   </div>
 
                   {isActive ? (
-                    <ChevronRight className="w-4 h-4 text-[#FF5C9E] shrink-0" />
+                    <ChevronRight className="w-4 h-4 text-[#72FD00] shrink-0" />
                   ) : null}
                 </button>
               </React.Fragment>

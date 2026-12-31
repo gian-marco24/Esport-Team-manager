@@ -45,7 +45,7 @@ export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = ({
             Capturas del Resultado ({screenshotUrls.length}/{maxAllowed})
           </label>
           {isValorant && (
-            <span className="inline-flex items-center space-x-1 px-2 py-0.5 bg-[#E6196A]/20 border border-[#E6196A]/50 rounded-full text-[10px] font-bold text-[#FF5C9E]">
+            <span className="inline-flex items-center space-x-1 px-2 py-0.5 bg-[#12B35B]/20 border border-[#12B35B]/50 rounded-full text-[10px] font-bold text-[#72FD00]">
               <Sparkles className="w-3 h-3" />
               <span>OCR IA Habilitado</span>
             </span>
@@ -58,8 +58,8 @@ export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = ({
             onClick={() => setTab('file')}
             className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
               tab === 'file'
-                ? 'bg-[#E6196A] text-white font-semibold'
-                : 'bg-[#18121B] text-gray-400 hover:text-white'
+                ? 'bg-[#12B35B] text-white font-semibold'
+                : 'bg-[#121C16] text-gray-400 hover:text-white'
             }`}
           >
             Subir Archivo
@@ -69,8 +69,8 @@ export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = ({
             onClick={() => setTab('url')}
             className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
               tab === 'url'
-                ? 'bg-[#E6196A] text-white font-semibold'
-                : 'bg-[#18121B] text-gray-400 hover:text-white'
+                ? 'bg-[#12B35B] text-white font-semibold'
+                : 'bg-[#121C16] text-gray-400 hover:text-white'
             }`}
           >
             URL Externa
@@ -84,7 +84,7 @@ export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = ({
           {screenshotUrls.map((url, idx) => (
             <div
               key={idx}
-              className="relative rounded-xl overflow-hidden border border-[#E6196A]/40 bg-[#0A090C] h-36 flex justify-center items-center group shadow-md"
+              className="relative rounded-xl overflow-hidden border border-[#12B35B]/40 bg-[#080B09] h-36 flex justify-center items-center group shadow-md"
             >
               <img src={url} alt={`Captura ${idx + 1}`} className="object-cover w-full h-full" />
               
@@ -105,14 +105,14 @@ export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = ({
                   onClick={() => onScanScreenshot(idx)}
                   className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center space-y-1 transition-opacity text-white font-bold text-xs backdrop-blur-xs"
                 >
-                  <Scan className="w-6 h-6 text-[#FF5C9E] animate-pulse" />
-                  <span className="text-[#FF5C9E] bg-[#24111D]/90 px-2 py-1 rounded-md border border-[#E6196A]/60 text-[11px]">
+                  <Scan className="w-6 h-6 text-[#72FD00] animate-pulse" />
+                  <span className="text-[#72FD00] bg-[#182D20]/90 px-2 py-1 rounded-md border border-[#12B35B]/60 text-[11px]">
                     Procesar con OCR
                   </span>
                 </button>
               )}
 
-              <span className="absolute bottom-1.5 left-1.5 px-2 py-0.5 bg-black/70 text-[10px] text-[#FF5C9E] font-bold rounded">
+              <span className="absolute bottom-1.5 left-1.5 px-2 py-0.5 bg-black/70 text-[10px] text-[#72FD00] font-bold rounded">
                 Captura #{idx + 1}
               </span>
             </div>
@@ -124,13 +124,13 @@ export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = ({
       {canAddMore && (
         <>
           {isUploading ? (
-            <div className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-[#E6196A] rounded-xl bg-[#18121B]/80 space-y-2">
-              <Loader2 className="w-6 h-6 text-[#FF5C9E] animate-spin" />
+            <div className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-[#12B35B] rounded-xl bg-[#121C16]/80 space-y-2">
+              <Loader2 className="w-6 h-6 text-[#72FD00] animate-spin" />
               <p className="text-xs font-bold text-white">Subiendo y preparando captura...</p>
             </div>
           ) : tab === 'file' ? (
-            <label className="flex flex-col items-center justify-center p-5 border-2 border-dashed border-[#8C124A]/60 hover:border-[#E6196A] rounded-xl bg-[#18121B]/60 cursor-pointer transition-colors group">
-              <div className="w-10 h-10 rounded-full bg-[#8C124A]/40 flex items-center justify-center text-[#FF5C9E] mb-1.5 group-hover:scale-110 transition-transform">
+            <label className="flex flex-col items-center justify-center p-5 border-2 border-dashed border-[#126B3F]/60 hover:border-[#12B35B] rounded-xl bg-[#121C16]/60 cursor-pointer transition-colors group">
+              <div className="w-10 h-10 rounded-full bg-[#126B3F]/40 flex items-center justify-center text-[#72FD00] mb-1.5 group-hover:scale-110 transition-transform">
                 <Upload className="w-5 h-5" />
               </div>
               <p className="text-xs font-semibold text-gray-200">
@@ -153,7 +153,7 @@ export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = ({
               <button
                 type="button"
                 onClick={handleUrlSubmit}
-                className="px-4 py-2.5 bg-[#8C124A] hover:bg-[#E6196A] text-white text-xs font-semibold rounded-lg shrink-0 transition-colors"
+                className="px-4 py-2.5 bg-[#126B3F] hover:bg-[#12B35B] text-white text-xs font-semibold rounded-lg shrink-0 transition-colors"
               >
                 Agregar URL
               </button>

@@ -10,6 +10,7 @@ export const useMatches = () => {
   // Filter States
   const [selectedType, setSelectedType] = useState<MatchType | 'all'>('all');
   const [selectedOutcome, setSelectedOutcome] = useState<MatchResultOutcome | 'all'>('all');
+  const [selectedMap, setSelectedMap] = useState<string>('all');
   const [selectedDate, setSelectedDate] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
@@ -62,6 +63,11 @@ export const useMatches = () => {
     return matches.filter((m) => {
       if (selectedType !== 'all' && m.type !== selectedType) return false;
       if (selectedOutcome !== 'all' && m.outcome !== selectedOutcome) return false;
+      if (selectedMap !== 'all') {
+        const targetMap = selectedMap.toLowerCase();
+        const hasMap = m.maps?.some((map) => map.mapName?.trim().toLowerCase() === targetMap);
+        if (!hasMap) return false;
+      }
       if (selectedDate && m.date !== selectedDate) return false;
       if (searchQuery.trim()) {
         const query = searchQuery.toLowerCase();
@@ -71,7 +77,7 @@ export const useMatches = () => {
       }
       return true;
     });
-  }, [matches, selectedType, selectedOutcome, selectedDate, searchQuery]);
+  }, [matches, selectedType, selectedOutcome, selectedMap, selectedDate, searchQuery]);
 
   const stats = useMemo(() => {
     const competitive = matches.filter((m) => m.type !== 'tryout');
@@ -116,6 +122,8 @@ export const useMatches = () => {
     setSelectedType,
     selectedOutcome,
     setSelectedOutcome,
+    selectedMap,
+    setSelectedMap,
     selectedDate,
     setSelectedDate,
     searchQuery,

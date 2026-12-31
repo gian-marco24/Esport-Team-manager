@@ -39,8 +39,8 @@ export const NotesPage: React.FC = () => {
       setIsLoading(true);
       try {
         const [fetchedRosters, fetchedMembers] = await Promise.all([
-          teamService.getRosters(user?.teamId || 'completos-gaming'),
-          teamService.getMembers(user?.teamId || 'completos-gaming'),
+          teamService.getRosters(user?.teamId || 'najlepszys'),
+          teamService.getMembers(user?.teamId || 'najlepszys'),
         ]);
 
         setRosters(fetchedRosters);
@@ -103,7 +103,7 @@ export const NotesPage: React.FC = () => {
   if (isLoading) {
     return (
       <div className="py-24 text-center space-y-3">
-        <div className="w-8 h-8 border-2 border-[#E6196A] border-t-transparent rounded-full animate-spin mx-auto" />
+        <div className="w-8 h-8 border-2 border-[#12B35B] border-t-transparent rounded-full animate-spin mx-auto" />
         <p className="text-xs text-gray-400">Cargando módulo táctico y notas...</p>
       </div>
     );
@@ -112,10 +112,10 @@ export const NotesPage: React.FC = () => {
   return (
     <div className="space-y-6 animate-fade-in pb-12">
       {/* Page Top Header Banner */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-[#18121B] via-[#24111D] to-[#120E14] border border-[#8C124A]/60 rounded-3xl p-6 sm:p-8 shadow-2xl">
-        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="relative overflow-hidden bg-gradient-to-r from-[#121C16] via-[#182D20] to-[#0D1410] border border-[#126B3F]/60 rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-2xl">
+        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6">
           <div className="space-y-1.5">
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center flex-wrap gap-2">
               <Badge variant="gold" className="text-xs font-bold px-2.5 py-0.5">
                 Módulo Táctico & Notas
               </Badge>
@@ -126,29 +126,29 @@ export const NotesPage: React.FC = () => {
                 Vista de {user?.teamRole || (isCeo ? 'CEO' : user?.role)}
               </Badge>
             </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-wide flex items-center space-x-2">
+            <h1 className="text-xl sm:text-3xl lg:text-4xl font-black text-white tracking-wide flex items-center space-x-2">
               <span>Estrategias, Playbooks & Anotaciones</span>
             </h1>
-            <p className="text-sm text-gray-300 max-w-3xl">
+            <p className="text-xs sm:text-sm text-gray-300 max-w-3xl">
               Canales tácticos en tiempo real, anotaciones individuales 1 a 1, libretas de jugadas por mapa y tareas de análisis.
             </p>
           </div>
 
           {/* Roster Selector (for multi-roster, coaches, players with rosters, or CEO) */}
           {rosters.length > 0 && canSeeCompetitive && (
-            <div className="bg-[#120E14]/90 border border-[#8C124A] rounded-2xl p-3 flex items-center space-x-2.5 shadow-xl">
-              <Gamepad2 className="w-5 h-5 text-[#FF5C9E] shrink-0" />
-              <div className="flex flex-col">
+            <div className="w-full md:w-auto bg-[#0D1410]/90 border border-[#126B3F] rounded-2xl p-3 flex items-center space-x-2.5 shadow-xl">
+              <Gamepad2 className="w-5 h-5 text-[#72FD00] shrink-0" />
+              <div className="flex flex-col flex-1 min-w-0">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
                   Escuadra Activa
                 </span>
                 <select
                   value={selectedRosterId}
                   onChange={(e) => setSelectedRosterId(e.target.value)}
-                  className="bg-transparent text-sm font-bold text-white focus:outline-none cursor-pointer pr-4"
+                  className="w-full bg-transparent text-sm font-bold text-white focus:outline-none cursor-pointer pr-6"
                 >
                   {rosters.map((r) => (
-                    <option key={r.id} value={r.id} className="bg-[#120E14] text-white">
+                    <option key={r.id} value={r.id} className="bg-[#0D1410] text-white">
                       {r.name} ({r.game})
                     </option>
                   ))}
@@ -160,17 +160,17 @@ export const NotesPage: React.FC = () => {
       </div>
 
       {/* Main Top Navigation Tabs (Unified across roles with permission checks) */}
-      <div className="flex items-center space-x-2 p-2 bg-[#120E14] border border-[#24111D] rounded-2xl overflow-x-auto no-scrollbar">
+      <div className="flex items-center space-x-2 p-2 bg-[#0D1410] border border-[#182D20] rounded-2xl overflow-x-auto no-scrollbar">
         {/* Tab 1: Individuales (EVERYONE HAS ACCESS) */}
         <button
           onClick={() => setActiveTab('individuales')}
           className={`flex-1 min-w-[150px] py-3 sm:py-3.5 px-4 sm:px-6 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center space-x-2 cursor-pointer ${
             activeTab === 'individuales'
-              ? 'bg-[#8C124A] text-white shadow-lg shadow-[#E6196A]/25 border border-[#FF5C9E]/40'
-              : 'text-gray-400 hover:text-white hover:bg-[#18121B]'
+              ? 'bg-[#126B3F] text-white shadow-lg shadow-[#12B35B]/25 border border-[#72FD00]/40'
+              : 'text-gray-400 hover:text-white hover:bg-[#121C16]'
           }`}
         >
-          <MessageSquare className="w-4.5 h-4.5 text-[#FF5C9E]" />
+          <MessageSquare className="w-4.5 h-4.5 text-[#72FD00]" />
           <span>Individuales</span>
         </button>
 
@@ -180,11 +180,11 @@ export const NotesPage: React.FC = () => {
             onClick={() => setActiveTab('competitive')}
             className={`flex-1 min-w-[180px] py-3 sm:py-3.5 px-4 sm:px-6 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center space-x-2 cursor-pointer ${
               activeTab === 'competitive'
-                ? 'bg-[#8C124A] text-white shadow-lg shadow-[#E6196A]/25 border border-[#FF5C9E]/40'
-                : 'text-gray-400 hover:text-white hover:bg-[#18121B]'
+                ? 'bg-[#126B3F] text-white shadow-lg shadow-[#12B35B]/25 border border-[#72FD00]/40'
+                : 'text-gray-400 hover:text-white hover:bg-[#121C16]'
             }`}
           >
-            <Shield className="w-4.5 h-4.5 text-[#FF5C9E]" />
+            <Shield className="w-4.5 h-4.5 text-[#72FD00]" />
             <span>Escuadras & Competitivo</span>
           </button>
         )}
@@ -195,11 +195,11 @@ export const NotesPage: React.FC = () => {
             onClick={() => setActiveTab('creators')}
             className={`flex-1 min-w-[180px] py-3 sm:py-3.5 px-4 sm:px-6 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center space-x-2 cursor-pointer ${
               activeTab === 'creators'
-                ? 'bg-[#8C124A] text-white shadow-lg shadow-[#E6196A]/25 border border-[#FF5C9E]/40'
-                : 'text-gray-400 hover:text-white hover:bg-[#18121B]'
+                ? 'bg-[#126B3F] text-white shadow-lg shadow-[#12B35B]/25 border border-[#72FD00]/40'
+                : 'text-gray-400 hover:text-white hover:bg-[#121C16]'
             }`}
           >
-            <Video className="w-4.5 h-4.5 text-[#FF5C9E]" />
+            <Video className="w-4.5 h-4.5 text-[#72FD00]" />
             <span>Creadores & Contenido</span>
           </button>
         )}
@@ -210,11 +210,11 @@ export const NotesPage: React.FC = () => {
             onClick={() => setActiveTab('management')}
             className={`flex-1 min-w-[150px] py-3 sm:py-3.5 px-4 sm:px-6 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center space-x-2 cursor-pointer ${
               activeTab === 'management'
-                ? 'bg-[#8C124A] text-white shadow-lg shadow-[#E6196A]/25 border border-[#FF5C9E]/40'
-                : 'text-gray-400 hover:text-white hover:bg-[#18121B]'
+                ? 'bg-[#126B3F] text-white shadow-lg shadow-[#12B35B]/25 border border-[#72FD00]/40'
+                : 'text-gray-400 hover:text-white hover:bg-[#121C16]'
             }`}
           >
-            <Crown className="w-4.5 h-4.5 text-[#FF5C9E]" />
+            <Crown className="w-4.5 h-4.5 text-[#72FD00]" />
             <span>Directiva & Staff</span>
           </button>
         )}
@@ -224,11 +224,11 @@ export const NotesPage: React.FC = () => {
           onClick={() => setActiveTab('personal')}
           className={`flex-1 min-w-[160px] py-3 sm:py-3.5 px-4 sm:px-6 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center space-x-2 cursor-pointer ${
             activeTab === 'personal'
-              ? 'bg-[#8C124A] text-white shadow-lg shadow-[#E6196A]/25 border border-[#FF5C9E]/40'
-              : 'text-gray-400 hover:text-white hover:bg-[#18121B]'
+              ? 'bg-[#126B3F] text-white shadow-lg shadow-[#12B35B]/25 border border-[#72FD00]/40'
+              : 'text-gray-400 hover:text-white hover:bg-[#121C16]'
           }`}
         >
-          <Sparkles className="w-4.5 h-4.5 text-[#FF5C9E]" />
+          <Sparkles className="w-4.5 h-4.5 text-[#72FD00]" />
           <span>Mi Libreta & Metas</span>
         </button>
       </div>
@@ -254,25 +254,25 @@ export const NotesPage: React.FC = () => {
           {/* Roster General & Coaches-Managers Side-by-Side */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Roster General Chat */}
-            <div className="h-[680px] sm:h-[740px] lg:h-[780px]">
+            <div className="h-[520px] sm:h-[740px] lg:h-[780px]">
               <TacticalChatView
                 channelId={`roster-${activeRosterId}-general`}
                 title={`Anotaciones de Escuadra: ${activeRoster?.name || 'Roster General'}`}
                 subtitle="Canal general de la escuadra seleccionada."
                 badgeLabel="Roster Completo"
-                icon={<Users className="w-4 h-4 text-[#E6196A]" />}
+                icon={<Users className="w-4 h-4 text-[#12B35B]" />}
                 emptyPlaceholderMessage="Canal general de la escuadra listo para directrices grupales."
               />
             </div>
 
             {/* Coaches <-> Managers */}
-            <div className="h-[680px] sm:h-[740px] lg:h-[780px]">
+            <div className="h-[520px] sm:h-[740px] lg:h-[780px]">
               <TacticalChatView
                 channelId={`roster-${activeRosterId}-coaches-managers`}
                 title={`Coaches & Gerencia: ${activeRoster?.name || 'Escuadra'}`}
                 subtitle="Supervisión y coordinación entre cuerpo técnico y managers."
                 badgeLabel="Coaches & Managers"
-                icon={<Shield className="w-4 h-4 text-[#FF5C9E]" />}
+                icon={<Shield className="w-4 h-4 text-[#72FD00]" />}
                 emptyPlaceholderMessage="No hay mensajes entre el cuerpo técnico y los managers aún."
               />
             </div>
@@ -295,7 +295,7 @@ export const NotesPage: React.FC = () => {
               title="Canal General: Staff & Creadores de Contenido"
               subtitle="Canal grupal para planificación de transmisiones, eventos de creadores y difusión."
               badgeLabel="Staff & Creadores"
-              icon={<Video className="w-4 h-4 text-[#E6196A]" />}
+              icon={<Video className="w-4 h-4 text-[#12B35B]" />}
             />
           </div>
 
@@ -307,13 +307,13 @@ export const NotesPage: React.FC = () => {
                 title="Canal Directo con el CEO / Dirección"
                 subtitle="Espacio confidencial para propuestas, acuerdos y patrocinios."
                 badgeLabel="Creador & CEO"
-                icon={<Crown className="w-4 h-4 text-[#FF5C9E]" />}
-                emptyPlaceholderMessage="Espacio privado con la dirección de COMPLETOS GAMING."
+                icon={<Crown className="w-4 h-4 text-[#72FD00]" />}
+                emptyPlaceholderMessage="Espacio privado con la dirección de NAJLEPSZYS."
               />
             </div>
           ) : (
-            <div className="bg-[#120E14] border border-[#24111D] rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#24111D]">
+            <div className="bg-[#0D1410] border border-[#182D20] rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-[#182D20]">
                 <div>
                   <h3 className="text-base font-black text-white flex items-center space-x-2">
                     <span>Canales Directos con Creadores de Contenido</span>
@@ -322,7 +322,7 @@ export const NotesPage: React.FC = () => {
                     </Badge>
                   </h3>
                   <p className="text-xs text-gray-400">
-                    Conversaciones privadas 1 a 1 con cada creador de contenido de COMPLETOS GAMING.
+                    Conversaciones privadas 1 a 1 con cada creador de contenido de NAJLEPSZYS.
                   </p>
                 </div>
               </div>
@@ -332,8 +332,8 @@ export const NotesPage: React.FC = () => {
                   No hay creadores de contenido registrados en el club actualmente.
                 </p>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-4 h-[480px]">
-                  <div className="md:col-span-4 lg:col-span-3 bg-[#0A090C] border border-[#24111D] rounded-xl p-2.5 flex flex-col space-y-1.5 overflow-y-auto">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:h-[480px]">
+                  <div className="md:col-span-4 lg:col-span-3 bg-[#080B09] border border-[#182D20] rounded-xl p-2.5 flex flex-col space-y-1.5 overflow-y-auto max-h-[240px] md:max-h-none">
                     <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider px-2 py-1">
                       Creadores ({contentCreators.length})
                     </span>
@@ -345,25 +345,25 @@ export const NotesPage: React.FC = () => {
                           onClick={() => setSelectedCreatorId(creator.id)}
                           className={`w-full p-2.5 rounded-xl text-left flex items-center justify-between border transition-all ${
                             isActive
-                              ? 'bg-gradient-to-r from-[#8C124A] to-[#24111D] border-[#FF5C9E] text-white'
-                              : 'bg-[#120E14]/70 border-[#24111D] text-gray-300 hover:bg-[#18121B]'
+                              ? 'bg-gradient-to-r from-[#126B3F] to-[#182D20] border-[#72FD00] text-white'
+                              : 'bg-[#0D1410]/70 border-[#182D20] text-gray-300 hover:bg-[#121C16]'
                           }`}
                         >
                           <div className="flex items-center space-x-2 truncate">
-                            <div className="w-7 h-7 rounded-full bg-[#8C124A] flex items-center justify-center text-xs font-bold text-white shrink-0">
+                            <div className="w-7 h-7 rounded-full bg-[#126B3F] flex items-center justify-center text-xs font-bold text-white shrink-0">
                               {creator.displayName.charAt(0).toUpperCase()}
                             </div>
                             <span className="text-xs font-bold truncate">
                               {creator.displayName}
                             </span>
                           </div>
-                          {isActive && <ChevronRight className="w-3.5 h-3.5 text-[#FF5C9E]" />}
+                          {isActive && <ChevronRight className="w-3.5 h-3.5 text-[#72FD00]" />}
                         </button>
                       );
                     })}
                   </div>
 
-                  <div className="md:col-span-8 lg:col-span-9 h-full">
+                  <div className="md:col-span-8 lg:col-span-9 h-[460px] md:h-full">
                     {selectedCreatorId ? (
                       <TacticalChatView
                         key={`creator-${selectedCreatorId}-ceo`}
@@ -374,7 +374,7 @@ export const NotesPage: React.FC = () => {
                         }`}
                         subtitle="Canal 1 a 1 entre dirección/staff y el creador de contenido."
                         badgeLabel="Directo Creador"
-                        icon={<Crown className="w-4 h-4 text-[#FF5C9E]" />}
+                        icon={<Crown className="w-4 h-4 text-[#72FD00]" />}
                       />
                     ) : (
                       <div className="flex items-center justify-center h-full text-xs text-gray-500">
@@ -398,9 +398,9 @@ export const NotesPage: React.FC = () => {
             <TacticalChatView
               channelId="management-directiva"
               title="Mesa Directiva & Operaciones del Club"
-              subtitle="Canal de alta dirección con managers generales, directiva y staff operativo de COMPLETOS GAMING."
+              subtitle="Canal de alta dirección con managers generales, directiva y staff operativo de NAJLEPSZYS."
               badgeLabel="Directiva"
-              icon={<Crown className="w-4 h-4 text-[#FF5C9E]" />}
+              icon={<Crown className="w-4 h-4 text-[#72FD00]" />}
               emptyPlaceholderMessage="Canal central de toma de decisiones directivas y estratégicas del club."
             />
           </div>
